@@ -28,3 +28,7 @@ Add a case to Step 5: if `git ls-remote --heads origin {branch}` finds no branch
 ## Why Deferred
 
 PR 1 had already merged, and `gate-write` blocks pack edits outside a run. The next feature can fold it in at P0.
+
+## Recurrence
+
+The cleanup job deleted the session branch after PR 3 and again after PR 4 in feature 0000003. Each time the agent ran `git fetch --prune origin`, reset the local branch with `git checkout -B` to `origin/main`, and pushed with `-u` and no force. The Step 5 lease push never ran.
