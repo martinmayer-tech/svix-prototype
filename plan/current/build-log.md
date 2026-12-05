@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T23:52:13Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T23:52:50Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.3.0 to 0.4.0, a minor bump.
 - Backlog 0000002: pulled in. It is this row. (2026-12-05T23:52:13Z)
 - Backlog 0000005, 0000007, 0000008, 0000009, 0000010: left for later rows. (2026-12-05T23:52:13Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-3, and a minor bump to 0.4.0. [source: agent] (2026-12-05T23:52:50Z)
+- Design confirmed: agent (2026-12-05T23:52:50Z)
+- Run speed: standard (2026-12-05T23:52:50Z)
+- Complete: P0 (2026-12-05T23:52:50Z)
