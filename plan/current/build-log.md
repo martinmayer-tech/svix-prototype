@@ -77,3 +77,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-tap (code, 2026-12-05T23:59:30Z)
+- GREEN: U1-tap (code, 2026-12-05T23:59:57Z)
+- Done: U1-tap (code, inline, none, 2026-12-05T23:59:57Z)
+- Tests run: REQ-001: ravintio-north-star/tests/baseline-failures.test.mjs (2026-12-05T23:59:57Z)
