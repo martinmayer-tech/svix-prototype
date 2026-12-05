@@ -1,16 +1,10 @@
 ---
 title: "Backlog index"
-summary: "5 backlog entries across 5 themes."
+summary: "3 backlog entries across 3 themes."
 ---
 # Backlog index
 
 `node ravintio-north-star/scripts/backlog-index.mjs` writes this file, and CI checks it.
-
-## baseline
-
-| Id | Entry | Priority | Status | Filed |
-|----|-------|----------|--------|-------|
-| 0000005 | The baseline recorder can't read the pack's own test output | medium | open | 2026-12-05 |
 
 ## hooks
 
@@ -23,12 +17,6 @@ summary: "5 backlog entries across 5 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000010 | plan/.run-speed shows as an untracked file during a run | low | open | 2026-12-05 |
-
-## implement
-
-| Id | Entry | Priority | Status | Filed |
-|----|-------|----------|--------|-------|
-| 0000007 | P2 doesn't run the docs ship check | medium | open | 2026-12-05 |
 
 ## pack
 
