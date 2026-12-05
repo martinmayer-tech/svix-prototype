@@ -69,23 +69,11 @@ try {
   const logText = read(p("plan", "current", "build-log.md"));
   const log = logText === null ? [] : logText.split(/\r?\n/).map((l) => l.replace(/^- /, ""));
 
-  // 7. Run mode, open stop, gate.
+  // 7. Open stop.
   if (sentinel || artifacts) {
-    const rm = read(p("plan", ".run-mode"));
-    let mode = "missing";
-    if (rm !== null) {
-      const v = rm.trim();
-      mode = v === "gated" || v === "autonomous" ? v : "invalid";
-    }
-    out.push(`run mode: ${mode}`);
     const last = (prefix) => log.reduce((acc, l, i) => (l.startsWith(prefix) ? i : acc), -1);
     const b = last("Blocked:");
     if (b >= 0 && b > last("Resolved:")) out.push("open stop: Blocked with no Resolved");
-    if (mode === "gated") {
-      const complete = log.filter((l) => /^P[0-4] [A-Za-z]+: Complete:/.test(l)).length;
-      const accepted = log.filter((l) => l.startsWith("Gate accepted:")).length;
-      if (complete > accepted) out.push("gate not accepted");
-    }
   }
 
   // 8. Units in progress.
@@ -116,6 +104,33 @@ try {
     const reports = ["verification-report.md", "security-report.md", "acceptance-evidence.md"].map((n) => `plan/current/${n}`);
     const status = git("status", "--porcelain", "--untracked-files=all", "--", ...reports);
     if (status !== null && status.split("\n").some((l) => l.startsWith("??"))) out.push("untracked P3 report: no P3 block");
+  }
+  // 11. North star and roadmap (ADR-0002, ADR-0003).
+  const ns = read(p("plan", "north-star.md"));
+  const body = ns === null ? "" : ns.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+  const goal = /^## Goal\s*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(body)?.[1] ?? body;
+  if (goal.trim() === "" || goal.includes("{{")) {
+    out.push("north star missing");
+  } else if (/^status:\s*"?achieved"?\s*$/m.test(ns)) {
+    out.push("north star achieved");
+  } else {
+    out.push("north star active");
+    const roadmap = read(p("plan", "roadmap.md"));
+    if (roadmap === null) {
+      out.push("no roadmap");
+    } else {
+      const idOk = /^\d{7}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+      const rows = roadmap.split(/\r?\n/)
+        .filter((l) => /^\|\s*\d+\s*\|/.test(l))
+        .map((l) => l.split("|").map((c) => c.trim().replace(/`/g, "")))
+        .map((c) => ({ id: c[2], status: c[5] }));
+      const name = (r) => (idOk.test(r.id) ? r.id : "unreadable");
+      const active = rows.find((r) => r.status === "active");
+      const planned = rows.find((r) => r.status === "planned");
+      if (active) out.push(`roadmap: feature active: ${name(active)}`);
+      else if (planned) out.push(`roadmap: next feature: ${name(planned)}`);
+      else out.push("roadmap: no planned feature");
+    }
   }
 } catch {
   // Report what was found so far.

@@ -17,6 +17,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { designConfirmed } from "./design-confirmation.mjs";
 import { readStdin } from "./read-stdin.mjs";
 
 // Headings that introduce the scope section in design.md
@@ -79,6 +80,13 @@ try {
     designContent = readFileSync(designPath, "utf-8");
   } catch {
     emit("");
+  }
+
+  if (!designConfirmed(designContent)) {
+    emit(
+      "[RAVINTIO] plan/current/design.md is not confirmed. gate-write blocks code until " +
+        "the design carries 'Agent confirmed against plan/north-star.md: yes'.",
+    );
   }
 
   const scopeSection = extractScope(designContent);

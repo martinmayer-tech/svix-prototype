@@ -41,6 +41,8 @@
  *  10. Living docs unit (feature 0000384, ADR-002) — a Concurrency plan holds
  *      a unit that writes a path under docs/. A missing execution-plan.md, or
  *      one with no Concurrency plan table, skips the check.
+ *  11. ADR decider (ADR-0005): each docs/adr ADR that the run references,
+ *      and each proposed one, holds a "**Decided by:** agent | human" line.
  *
  * A finding that echoes a story map row label prints at most 200 characters of
  * it, with a trailing marker if it cut the label (feature 0000198).
@@ -264,9 +266,11 @@ const docsAdrNums = new Set(
     .filter(Boolean),
 );
 
+const referencedDocsAdrs = new Set();
 function scanAdrRefs(relPath, text) {
   for (const ref of new Set(text.match(/ADR-\d{3,4}(?!\d)/g) ?? [])) {
     const num = ref.slice(4).padStart(4, "0");
+    if (docsAdrNums.has(num)) referencedDocsAdrs.add(num);
     if (!adrIds.has(ref) && !docsAdrNums.has(num)) {
       findings.push(`${relPath}: references ${ref} but no such file exists in adr/`);
     }
@@ -280,6 +284,22 @@ for (const f of ["design.md", "execution-plan.md", "scope.md"]) {
 // ADRs may reference each other too
 for (const f of existsSync(adrDir) ? readdirSync(adrDir).filter((x) => x.endsWith(".md")) : []) {
   scanAdrRefs(`adr/${f}`, read(join(adrDir, f)) ?? "");
+}
+
+// ---- 11: ADR decider (ADR-0005) ---------------------------------------------
+// Each ADR the run references, and each proposed ADR, names its decider.
+const DECIDER_RE = /^\*\*Decided by:\*\*\s*(agent|human)\b/m;
+for (const f of existsSync(docsAdrDir) ? readdirSync(docsAdrDir).filter((x) => /^\d{4}-.*\.md$/.test(x)) : []) {
+  const t = read(join(docsAdrDir, f)) ?? "";
+  const proposed = /^status:\s*"?proposed"?\s*$/m.test(t);
+  if ((referencedDocsAdrs.has(f.slice(0, 4)) || proposed) && !DECIDER_RE.test(t)) {
+    findings.push(`docs/adr/${f}: no '**Decided by:** agent | human' line`);
+  }
+}
+for (const f of existsSync(adrDir) ? readdirSync(adrDir).filter((x) => x.endsWith(".md")) : []) {
+  if (!DECIDER_RE.test(read(join(adrDir, f)) ?? "")) {
+    findings.push(`adr/${f}: no '**Decided by:** agent | human' line`);
+  }
 }
 
 // ---- 9: shell version (feature 0000384, ADR-002) ----------------------------

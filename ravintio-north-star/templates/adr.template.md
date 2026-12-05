@@ -10,6 +10,7 @@ version: "0.1.0"
 **Skill:** [plan](../skills/ravintio-plan/SKILL.md)
 **Feature:** {{feature-id}}
 **Component:** {{component-id}} (if scoped to one)
+**Decided by:** agent | human. The agent decides every choice in a North Star run and names the options it weighed below.
 <!-- rule: ob-adr-file-location --> **File:** `docs/adr/{NNNN}-{slug}.md`. The number is repo-wide, four digits, reserved with `node ravintio-north-star/scripts/reserve-id.mjs --file docs/adr/.next-id`.
 **Date:** {{ISO-8601}}
 

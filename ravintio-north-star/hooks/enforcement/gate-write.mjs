@@ -42,6 +42,7 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
+import { designConfirmed } from "./design-confirmation.mjs";
 import { manifestRelFor, SCHEMA_REL } from "./docs-rules.mjs";
 import { readStdin } from "./read-stdin.mjs";
 
@@ -471,6 +472,14 @@ function checkTarget(cwd, rawTarget) {
     designContent = readFileSync(designPath, "utf-8");
   } catch {
     return; // Can't read design → pass through (ADR-005)
+  }
+
+  // Check 2b: the design carries a confirmation line (ADR-0004).
+  if (!designConfirmed(designContent)) {
+    block(
+      "[RAVINTIO] plan/current/design.md is not confirmed. Finish the P0 self-check, then write " +
+      "'Agent confirmed against plan/north-star.md: yes' with the time under '## Confirmation'.\n"
+    );
   }
 
   const componentPaths = extractComponentPaths(designContent);

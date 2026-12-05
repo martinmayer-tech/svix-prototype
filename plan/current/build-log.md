@@ -92,3 +92,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-skill (2026-12-05T20:12:25Z)
 - Done: U3-skill (content, inline, none, 2026-12-05T20:12:25Z)
 - Tests run: REQ-001, REQ-002, REQ-006: ravintio-north-star/tests/north-star.test.mjs (2026-12-05T20:12:25Z)
+- RED: U5-checks (2026-12-05T20:13:07Z)
+- GREEN: U5-checks (2026-12-05T20:14:22Z)
+- Done: U5-checks (code, inline, none, 2026-12-05T20:14:22Z)
+- Tests run: REQ-001, REQ-003, REQ-004, REQ-006: ravintio-north-star/tests/checks.test.mjs (2026-12-05T20:14:22Z)
+- Deviation: no hook checked the confirmation line before this run. gate-write now blocks code under an unconfirmed design, through the new hooks/enforcement/design-confirmation.mjs. (2026-12-05T20:14:22Z)

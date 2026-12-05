@@ -61,4 +61,4 @@
 {Contents of ravintio-overrides/instructions/ files, or "None"}
 
 ## Confirmation
-Human confirmed this design before proceeding: yes / no // Date and Time confirmed: {DD MMM YYYY} @ {HH:MM AM/PM} {timezone abbreviation}
+Agent confirmed against plan/north-star.md: yes / no // Date and Time confirmed: {DD MMM YYYY} @ {HH:MM AM/PM} {timezone abbreviation}
