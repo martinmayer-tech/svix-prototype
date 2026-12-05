@@ -85,3 +85,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs: component.yml gains the context exception and version 0.2.0. docs/architecture-overview.md names no context rule, so it stays unchanged. (2026-12-05T22:17:50Z)
 - Tests run: full suite: 84 passed, 0 failed (2026-12-05T22:18:00Z)
 - Complete: P2 (2026-12-05T22:18:00Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T22:18:30Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
