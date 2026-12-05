@@ -22,6 +22,7 @@
 | [ADR-0014](adr/0014-roadmap-review-backlog.md) | Four-feature roadmap for the review backlog | accepted |
 | [ADR-0015](adr/0015-ship-step-order.md) | Ship sets the version first and writes post-PR records after the merge | accepted |
 | [ADR-0016](adr/0016-deleted-branch-reset.md) | Reset the session branch after the cleanup run | accepted |
+| [ADR-0017](adr/0017-check-automation.md) | Read TAP in the baseline script and check docs at the P2 close | proposed |
 
 ## Status key
 
