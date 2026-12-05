@@ -166,6 +166,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 71 passed, 0 failed (2026-12-05T20:27:36Z)
 - Complete: P4 (2026-12-05T20:27:36Z)
 
+- Blocked: P4: CI check validate-branch fails on PR 1. The host appends an attribution footer to the PR body on every write, and check-attribution.mjs rejects it. (2026-12-05T20:29:32Z)
+
 ---
 
 ## Summary
