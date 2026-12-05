@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -9,11 +9,13 @@ speed: "standard"
 
 ## Goal
 
-A short test run of the loop. Fix the context hygiene wording in the orchestrator skill. The rule tells the agent to issue `/clear`, which an agent can't do. The rule should say what the agent does instead, and it must never ask the human to clear context.
+Deliver every open backlog item from the 0000003 workflow review: 0000002, 0000004, 0000005, 0000006, 0000007, 0000008, 0000009, and 0000010.
+
+The first goal, now achieved, was a short test run that fixed the context hygiene wording. PR 3 shipped it.
 
 ## Limits
 
-Keep the change to the context-clear wording and the records it needs. Change no other pipeline behaviour.
+None.
 
 ## Quality bar
 
