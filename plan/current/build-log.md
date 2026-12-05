@@ -69,8 +69,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T23:47:13Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T23:48:41Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -86,3 +86,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2-metrics (code, inline, none, 2026-12-05T23:48:20Z)
 - Tests run: REQ-001, REQ-002: ravintio-north-star/tests/ship-order.test.mjs (2026-12-05T23:48:20Z)
 - Docs: component.yml at 0.3.0 with the ship order. architecture-overview.md gains the ship order and post-merge commit. (2026-12-05T23:48:30Z)
+- Tests run: full suite: 91 passed, 0 failed (2026-12-05T23:48:41Z)
+- Complete: P2 (2026-12-05T23:48:41Z)
