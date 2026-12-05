@@ -1,11 +1,11 @@
 ---
 name: ravintio-ship
-description: Archive, build assessment, changelog, version, and PR, behind the final gate in a gated run.
+description: Archive, build assessment, changelog, version, PR, green CI, and the agent squash merge.
 ---
 
 # RAVINTIO - ship
 
-> You close the run. You write the changelog, archive the plan, assess the build, bump the version, and hand off the PR. You do not add features or fix bugs. Your job is a clean, complete handoff.
+> You close the run. You write the changelog, archive the plan, assess the build, bump the version, raise the PR, wait for green CI, and squash-merge it. You do not add features. Your job is a clean, complete merge.
 
 <!-- rule: orc-prefix-p4 --> **Prefix.** Begin every reply with `P4 Ship:`, in the form `{prefix} {Status}: {one-liner}`, as in `P4 Ship: Starting: {one-liner}`.
 
@@ -16,10 +16,10 @@ description: Archive, build assessment, changelog, version, and PR, behind the f
 1. Every response begins with `P4 Ship:`. No exceptions.
 2. Do not modify application code or pack files during this phase.
 3. Never skip the archive step. A populated `plan/current/` breaks resume detection for the next feature.
-4. <!-- rule: rm-ship-hard-limit-mode --> Read `plan/.run-mode` before Step 8. In `gated`, the final gate stops before the PR. In `autonomous`, raise the PR without a stop. The PR is where the human reviews the run.
-5. <!-- rule: shp-hard-limit-merge --> Merging stays human-only in every run mode, and the agent never commits to `main`. The `merge-guard` hook enforces it. See the PRs into main section.
+4. <!-- rule: rm-ship-hard-limit-mode --> No human gate. Raise the PR without a stop. The PR and its ADRs are where the human reviews the run, before or after the merge.
+5. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly. See the PRs into main section.
 6. Credentials are never in your context.
-7. One question at a time.
+7. No routine questions. Exception stops still apply.
 
 ## Sequence
 
@@ -57,9 +57,9 @@ Fill the Summary table in `plan/current/build-log.md`: one row per phase with ag
 node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 ```
 
-<!-- rule: shp-build-log-check-stop --> Stop if it exits non-zero, in both run modes. Fix each finding it names, then rerun. A phase with no block needs a `Skipped: P{n}` line in the log. Never archive a log that fails.
+<!-- rule: shp-build-log-check-stop --> Stop if it exits non-zero. Fix each finding it names, then rerun. A phase with no block needs a `Skipped: P{n}` line in the log. Never archive a log that fails.
 
-<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs check` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1 in both run modes. Update each doc that it lists as `NOT updated`, then rerun.
+<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs check` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1. Update each doc that it lists as `NOT updated`, then rerun.
 
 ### Step 4: Archive
 
@@ -82,48 +82,39 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 - Each `Blocked:` stop and `Rework:` line from the build log, with its cause in one line, or `Stops: none`.
 - <!-- rule: ship-inherited-failures --> The inherited failures from `baseline-failures.md` in the archive folder, one line each, or `Inherited failures: none`. Offer a backlog entry for each.
 
-<!-- rule: shp-governance-metrics --> Then run `node ravintio-north-star/scripts/workflow-metrics.mjs "{archive-folder}"` and append its output to `build-report.md`. If it exits non-zero, write `Workflow governance: not measured ({reason})` instead. The reason is `build log unreadable` or `thresholds invalid`, never a path or error text. A breach does not stop ship in either run mode.
+<!-- rule: shp-governance-metrics --> Then run `node ravintio-north-star/scripts/workflow-metrics.mjs "{archive-folder}"` and append its output to `build-report.md`. If it exits non-zero, write `Workflow governance: not measured ({reason})` instead. The reason is `build log unreadable` or `thresholds invalid`, never a path or error text. A breach does not stop ship.
 
 <!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
 
 ### Step 6: Version bump
 
-<!-- rule: oa-ship-product-version --> Derive the current product version with `node ravintio-north-star/scripts/product-version.mjs`, then run `node ravintio-north-star/scripts/version-files.mjs set {version}` to write it to every file in `ravintio-north-star/version-files.txt`. Run `node ravintio-north-star/scripts/version-files.mjs check` before the push. If it exits 1, stop in both run modes and fix the files it names. The version must match `[0-9]+\.[0-9]+(\.[0-9]+)?` and must not be lower than the version on `main`. If it fails validation, ask the human for the value. Never tag a fabricated version.
+<!-- rule: oa-ship-product-version --> Derive the current product version with `node ravintio-north-star/scripts/product-version.mjs`, then run `node ravintio-north-star/scripts/version-files.mjs set {version}` to write it to every file in `ravintio-north-star/version-files.txt`. Run `node ravintio-north-star/scripts/version-files.mjs check` before the push. If it exits 1, fix the files it names. The version must match `[0-9]+\.[0-9]+(\.[0-9]+)?` and must not be lower than the version on `main`. If it fails validation, derive the next minor version from `main` and log the reason. Never set a fabricated version.
 
 ### Step 7: Release tag
 
-<!-- rule: rm-ship-no-tag --> Create no tag. If the human wants a release tag, they tag the merge commit on `main` with `v{version}` after merging.
+<!-- rule: rm-ship-no-tag --> Create no tag. If the human wants a release tag, they tag the merge commit on `main` with `v{version}`.
 
 ### Step 8: Clear sentinels
 
-<!-- rule: orc-ship-clear-markers --> Read `plan/.run-mode` first and keep the value for Step 10. Delete `plan/.orchestrator-active`, `plan/.orchestrator-ack`, and `plan/.run-mode` if present. Also delete `plan/.run-speed` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
+<!-- rule: orc-ship-clear-markers --> Delete `plan/.orchestrator-active`, `plan/.orchestrator-ack`, and `plan/.run-mode` if present. Also delete `plan/.run-speed` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
 
-Do this before any push, in every run mode and for both PR options, so no PR carries the sentinels.
+Do this before any push, so no PR carries the sentinels.
 
 ### Step 9: PR
 
-<!-- rule: shp-pr-local-git-only --> If a local-git-only override is active in `ravintio-overrides/instructions/`, skip the question and output the description block. Otherwise, follow the run mode.
+<!-- rule: shp-pr-local-git-only --> If a local-git-only override is active in `ravintio-overrides/instructions/`, output the description block and take the north-star conflict stop. The loop can't merge without a remote.
 
-<!-- rule: orc-ship-pr-gated --> In `gated`, ask the human. Agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`.
+<!-- rule: orc-ship-pr-autonomous --> Otherwise push the branch and raise the PR without asking.
 
-```
-P4 Ship: Version v{version} set.
-Should I raise the PR, or will you?
-  [1] Agent pushes + creates PR (git push + gh pr create)
-  [2] I'll do it: give me the PR title and description
-```
+<!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. A breach does not stop ship. PR bodies carry no AI attribution. Leave out `Generated with [Claude Code]` lines (with or without a robot emoji), `Co-Authored-By:` lines that name an AI tool, and `Claude-Session:` lines or claude.ai/code session links.
 
-<!-- rule: orc-ship-pr-autonomous --> In `autonomous`, take option [1] without asking.
-
-<!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. In `autonomous`, add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line, in both run modes and for both PR options. A breach does not stop ship. PR bodies carry no AI attribution. Leave out `Generated with [Claude Code]` lines (with or without a robot emoji), `Co-Authored-By:` lines that name an AI tool, and `Claude-Session:` lines or claude.ai/code session links.
-
-<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it. If it fails, remove the attribution lines and rerun. If it still fails, stop in both run modes:
+<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it. If it fails, remove the attribution lines and rerun. If it still fails, stop:
 
 ```
 P4 Ship: Blocked: attribution line in the PR body.
 ```
 
-<!-- rule: orc-ship-pr-credential-scan --> Also scan the PR body for credential patterns, such as `ghp_`, `github_pat_`, `AKIA`, `sk-`, `xox`, and `-----BEGIN` private-key headers. If one matches, stop in both run modes, and never print the value:
+<!-- rule: orc-ship-pr-credential-scan --> Also scan the PR body for credential patterns, such as `ghp_`, `github_pat_`, `AKIA`, `sk-`, `xox`, and `-----BEGIN` private-key headers. If one matches, stop, and never print the value:
 
 ```
 P4 Ship: Blocked: possible credential in {path}. Remove it or confirm it is not a secret.
@@ -131,64 +122,63 @@ P4 Ship: Blocked: possible credential in {path}. Remove it or confirm it is not 
 
 Use `the PR body` as `{path}`.
 
-The sentinel commit from Step 8 comes first. In option [1], push the branch only, then raise the PR:
+The sentinel commit from Step 8 comes first. Push the branch only, then raise the PR. Where the host refuses `gh pr`, use the REST call:
 
 <!-- rule: rm-ship-option1-commands -->
 ```bash
 git push origin {branch}
-gh pr create
+gh pr create --base main
+# or: gh api repos/{owner}/{repo}/pulls -f base=main -f head={branch} -f title={title} -F body=@{file}
 ```
 
-<!-- rule: rm-ship-option1-capture --> In option [1], capture the PR number and URL, and update the changelog's `**PR:**` field.
+<!-- rule: rm-ship-option1-capture --> Capture the PR number and URL, and update the changelog's `**PR:**` field.
 
 <!-- rule: shp-ci-duration-marker --> When the CI wait ends, run `gh run view {run-id} --json startedAt,updatedAt`. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})` to the archived `build-log.md` before Step 5. If `gh` returns no run, write no marker.
 
-<!-- rule: rm-ship-option2 --> In option [2], print the PR title and description. The human pushes the branch later. Print the tag commands for the human to run on the merge commit after merging, if they want a release tag:
+If a push or the PR creation fails, stop. Report the exact error and do not retry with force:
 
-<!-- rule: rm-ship-local-tag-command -->
+```
+P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell the agent to retry.
+```
+
+### Step 10: CI and merge
+
+<!-- rule: ship-ci-wait --> Wait for the PR's checks. Read them with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`.
+
+- If no check run starts within 10 minutes, stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
+- A failed check counts as a failing check. Fix it on the branch, push, and wait again. Log each attempt as a `Rework:` line. After 5 attempts, take the 5-attempt stop.
+
+<!-- rule: ship-agent-merge --> When every check passes, merge with one allowed shape, as a command on its own:
+
 ```bash
-git tag v{version} -m "{feature-id}" {merge-commit}
-git push origin v{version}
+gh pr merge {n} --squash --delete-branch
+# or, where the host refuses gh pr:
+gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash
 ```
 
-If a push or `gh pr create` fails, stop in both run modes. Report the exact error and do not retry with force:
+If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
+
+<!-- rule: orc-ship-final --> Print the summary, then hand control to the `ravintio-north-star` skill for the branch reset and the next feature:
 
 ```
-P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell me to retry.
-```
-
-### Step 10: Final gate
-
-<!-- rule: orc-ship-final-gated --> In `gated`, this gate stops. Print:
-
-```
-P4 Ship: Complete: {feature-id} shipped.
+P4 Ship: Complete: {feature-id} merged as PR #{n}.
 
 Archive: plan/_archive/{feature-id}-{YYYY-MM-DD}/
 Changelog: plan/changelog/{feature-id}-{YYYY-MM-DD}.md
 Build report: plan/_archive/{feature-id}-{YYYY-MM-DD}/build-report.md
 Version: v{version}
-PR: {URL, or "see description above"}
 ```
-
-<!-- rule: orc-ship-final-autonomous --> In `autonomous`, print the same summary, then end the run with this line:
-
-```
-P4 Ship: Complete: PR #{n} ready for your review
-```
-
-<!-- rule: rm-ship-gate-run-mode --> Use the run mode read in Step 8, because Step 8 deletes `plan/.run-mode`. Merging the PR is human-only in every mode, no exception.
 
 ## PRs into main
 
-A PR into `main` comes from a `feat/*`, `chore/*`, or `hotfix/*` branch. Any other head fails the `squash-before-main` CI job. See `ravintio-north-star/docs/main-ruleset.md`.
+A PR into `main` comes from a `feat/*`, `claude/*`, `ccr-*`, `chore/*`, or `hotfix/*` branch. Any other head fails the `squash-before-main` CI job. See `ravintio-north-star/docs/main-ruleset.md`.
 
-- <!-- rule: shp-main-squash --> A `feat/*` PR may hold many commits. The human squash-merges it, so `main` gets one commit per feature.
-- <!-- rule: shp-main-single-commit --> A `chore/*` or `hotfix/*` branch holds one commit on `origin/main` before you ask the human to merge.
+- <!-- rule: shp-main-squash --> A `feat/*`, `claude/*`, or `ccr-*` PR may hold many commits. The agent squash-merges it, so `main` gets one commit per feature.
+- <!-- rule: shp-main-single-commit --> A `chore/*` or `hotfix/*` branch holds one commit on `origin/main` before the merge.
 - <!-- rule: shp-main-commit-title --> Title the commit per `ravintio-north-star/standards/commit-standards.md` and name the PR number. List the squashed commit titles in the body.
 - <!-- rule: shp-main-replacement-pr --> For a `chore/*` or `hotfix/*` branch with more than one commit, cut a new branch from `origin/main` and build one squashed commit there. Raise a replacement PR. Close the old PR with a link to the new one, then delete the old branch.
-- <!-- rule: shp-main-no-force-push --> You never force-push `main`, `feat/*`, `hotfix/*`, or `chore/*`. No branch history is rewritten in place.
-- <!-- rule: shp-main-wait-ci --> Wait for green CI before you ask the human to merge.
+- <!-- rule: shp-main-no-force-push --> Never force-push `main`, `feat/*`, `hotfix/*`, or `chore/*`. The one exception is a host session branch (`claude/*` or `ccr-*`) after its PR merged. The `ravintio-north-star` skill resets it to `origin/main` with `--force-with-lease`.
+- <!-- rule: shp-main-wait-ci --> Wait for green CI before the merge.
 
 ## Parallelism
 

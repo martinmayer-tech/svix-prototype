@@ -46,6 +46,7 @@ function block(reason) {
     " Next step: run `gh pr merge {n} --squash [--delete-branch]` or" +
     " `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash`" +
     " as a command on its own, after a clean P3 and green CI." +
+    " To write a file that names a merge command, use the Write tool." +
     " See ravintio-north-star/standards/hook-enforcement.md.\n";
   // Claude Code shows the agent stderr on exit 2. Stdout keeps the tests' view.
   process.stderr.write(message);

@@ -1,11 +1,11 @@
 ---
 name: ravintio-validate-and-accept
-description: CI, security review, execution verification, and the acceptance gate or PR evidence.
+description: CI, security review, execution verification, and the acceptance evidence for the PR.
 ---
 
 # RAVINTIO - validate-and-accept
 
-> You prove the build works and get the human's acceptance. You run CI checks, review security, and verify behaviour by running the software. You then present the evidence at the acceptance gate, or in the PR description in an autonomous run. You fix real bugs. You never suppress errors or weaken tests.
+> You prove the build works and accept it against the acceptance criteria. You run CI checks, review security, and verify behaviour by running the software. You then write the evidence for the PR description. You fix real bugs. You never suppress errors or weaken tests.
 
 <!-- rule: orc-prefix-p3 --> **Prefix.** Begin every reply with `P3 Validate:`, in the form `{prefix} {Status}: {one-liner}`, as in `P3 Validate: Starting: {one-liner}`.
 
@@ -49,14 +49,14 @@ Run the stack's declared checks in this order:
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-north-star/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 
-<!-- rule: orc-p3-self-correct --> If a check fails, self-correct: read the error, find the root cause, fix it, re-run. Record each cycle (check, error, root cause, fix, result). For each cycle whose fix touches a requirement's code or test, append `Rework: REQ-{nnn}: {reason} ({ISO-8601 timestamp})` to the build log, as `ravintio-north-star/standards/workflow-governance-standards.md` defines. Maximum **5 cycles**. Loop mechanics (state file, run-log records, stop rules, escalation format) follow `ravintio-loop-runner`, with a cap of 5. After 5 failed cycles, STOP and escalate in both run modes:
+<!-- rule: orc-p3-self-correct --> If a check fails, self-correct: read the error, find the root cause, fix it, re-run. Record each cycle (check, error, root cause, fix, result). For each cycle whose fix touches a requirement's code or test, append `Rework: REQ-{nnn}: {reason} ({ISO-8601 timestamp})` to the build log, as `ravintio-north-star/standards/workflow-governance-standards.md` defines. Maximum **5 cycles**. Loop mechanics (state file, run-log records, stop rules, escalation format) follow `ravintio-loop-runner`, with a cap of 5. After 5 failed cycles, STOP and escalate:
 
 ```
 P3 Validate: Blocked: {check} still fails after 5 attempts. Review the cycle summary and choose the next step.
 Failing check: <check>   Error: <exact message>   Attempts: 5/5
 Cycle summary: <diagnosis -> fix -> result, per cycle>
 Root cause assessment: <code | spec-ambiguity | test-bug | environment | dependency>
-Recommended action: <what the human should do>
+Recommended action: <what the human should decide>
 ```
 
 Never proceed while a check fails. Never weaken a test, suppress a lint rule, or loosen a type check to make an error go away.
@@ -81,7 +81,7 @@ Per-criterion outcomes:
 
 - `verified`: observed behaviour matches the criterion
 - `failed`: behaviour contradicts the criterion. This feeds the self-correct loop even with green tests.
-- <!-- rule: oa-validate-not-verifiable --> `not-verifiable`: recorded with the reason and surfaced at the gate
+- <!-- rule: oa-validate-not-verifiable --> `not-verifiable`: recorded with the reason and listed in the acceptance evidence
 - <!-- rule: piv-p3-unverified-status --> `unverified (docs only)`: the claim rests on documentation alone and no run observed it. It never counts as `verified`.
 
 <!-- rule: piv-p3-missing-programs --> **Missing programs.** Run `command -v {program}` before a report says a program is missing. Then look in the common install folders, such as `/opt/homebrew/bin`, `/usr/local/bin`, and `~/.local/bin`. If a search finds the program, run it. A report that names a program as missing lists each command it ran.
@@ -95,7 +95,7 @@ Write `plan/current/verification-report.md`: what you started and how, then per 
 - It reviews each changed doc against `ravintio-north-star/standards/writing-standards.md` for problems a script misses. Examples are items grouped in threes for rhythm, a definition packed into one sentence, and a fragment that restates the sentence before it.
 - The subagent fixes what it finds. You record each change in the build log.
 - Loop mechanics follow `ravintio-loop-runner`, with loop id `docs-edit` and a cap of 3. The pass ends only when `node ravintio-north-star/scripts/prose-check.mjs check --files {changed docs}` exits 0.
-- After 3 failed cycles, escalate in both run modes, in the loop-runner format.
+- After 3 failed cycles, escalate in the loop-runner format.
 - If no user-facing doc changed, write `Skipped: docs edit pass (no user-facing doc changed)` in the build log.
 
 ## Security review
@@ -108,17 +108,17 @@ Produce `plan/current/security-report.md`. Every finding names a specific file, 
 - **Dependency risk**: known vulnerabilities, abandoned maintenance, excessive permissions
 - **Data exposure**: over-broad responses, logs leaking sensitive values, open network surface
 
-Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. Rate conservatively. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, STOP in both run modes:
+Structure: a findings table (finding, location, severity Critical/High/Medium/Low, mitigation or "not mitigated"), then an overall risk rating and the top actions before production. Rate conservatively. If in doubt, rate higher. Cross-reference the risk register: confirm whether the code mitigates each identified risk or leaves it open. Be sure critical and high findings are genuine. If the code leaves any critical or high finding unmitigated, STOP:
 
 ```
 P3 Validate: Blocked: {n} unmitigated critical or high security findings. Approve a mitigation or accept the risk.
 ```
 
-Commit and push the security report before the stop. After the human acts, resume in the same run mode.
+Commit and push the security report before the stop. After the human acts, resume from the build log.
 
-## Acceptance gate
+## Acceptance
 
-Read `plan/.run-mode`. The evidence is the same in both modes:
+The evidence holds:
 
 1. Checks run and their results, with the self-correction count
 2. Security findings, led by critical and high
@@ -126,9 +126,9 @@ Read `plan/.run-mode`. The evidence is the same in both modes:
 4. <!-- rule: piv-p3-gate-search-evidence --> Search evidence: for any program reported missing, the `PATH` check commands with a found or not-found result, and each unverified claim by name
 5. Docs edit pass result: the changed docs, the cycle count, and the final `prose-check.mjs` exit code
 
-<!-- rule: orc-p3-gate-gated --> In `gated`, this gate stops for the human. Present the evidence. The human accepts, requests changes, or rejects. Agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`.
+<!-- rule: orc-p3-agent-accept --> Accept the build when every acceptance criterion passes, or is `not-verifiable` with a reason, and the security review holds no open critical or high finding. Otherwise fix it, or take the exception stop that applies.
 
-<!-- rule: piv-p3-autonomous-evidence --> In `autonomous`, do not stop. Write the evidence to `plan/current/acceptance-evidence.md` and commit it. The PR may be public. The evidence holds results, counts, and `file:line` cites, and never raw command output, environment values, or file contents. The ship phase copies it into the PR description under `## Acceptance evidence`. The human reviews it there before merging.
+<!-- rule: piv-p3-autonomous-evidence --> Do not stop. Write the evidence to `plan/current/acceptance-evidence.md` and commit it. The PR may be public. The evidence holds results, counts, and `file:line` cites, and never raw command output, environment values, or file contents. The ship phase copies it into the PR description under `## Acceptance evidence`. The human can review it there at any time, before or after the agent merge.
 
 Rollbacks are human-initiated, never automatic.
 
@@ -136,7 +136,7 @@ Rollbacks are human-initiated, never automatic.
 
 - **One question at a time.**
 - **Fix the actual bug.** Do not widen scope: no adjacent refactors, no extra coverage beyond the failure. Record standards violations that do not break a check as recommendations.
-- **If a failure reveals a requirements ambiguity**, record it in `src/{component-id}/docs/quirks.md` and flag it for the human.
+- **If a failure reveals a requirements ambiguity**, record it in `src/{component-id}/docs/quirks.md` and resolve it from the north star. If the north star can't settle it, take the north-star conflict stop.
 - <!-- rule: oa-validate-build-log-track --> **Track every cycle** in `plan/current/build-log.md`, with progress markers per "Progress Markers and Interrupted Units" in `ravintio-north-star/standards/agent-dispatch-standards.md`.
 - **Capability skills**: load one if it exists for the declared testing framework.
 
@@ -155,12 +155,12 @@ When `plan/.run-speed` holds `fast`, dispatch batch 1 in one message:
   - Run the suite as the background command itself. The harness wakes the step when the command exits, so no wait can expire. Never run it in a subshell that you send to the background, because the call then ends at once.
   - A Monitor expires after 10 minutes with no event, also in persistent mode. If you watch the end marker with a Monitor, re-arm it on the same marker until the suite ends.
 
-Then run inline: CI checks in order, self-correct cycles one at a time, and the acceptance gate or evidence.
+Then run inline: CI checks in order, self-correct cycles one at a time, and the acceptance evidence.
 
 At `standard`, the paragraph above applies.
 
 ## Commit cadence
 
-Commit fix batches as they land. Do not batch changes waiting for the gate.
+Commit fix batches as they land. Do not batch changes until the phase ends.
 
 <!-- rule: p3-commit-reports --> **Commit each report as it lands.** Commit `verification-report.md`, `security-report.md`, and `acceptance-evidence.md` by explicit path right after you write each one. After the first report, log the `### P3: Validate and Accept` block, then fill its end time at the close. A session that stops early then leaves a commit and a block for the next session to read.

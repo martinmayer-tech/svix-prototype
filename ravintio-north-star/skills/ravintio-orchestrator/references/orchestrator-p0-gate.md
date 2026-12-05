@@ -1,10 +1,10 @@
-# Orchestrator reference: P0 gate
+# Orchestrator reference: design confirmation
 
-> Read this file before you present the design for confirmation. The orchestrator `SKILL.md` points here from its Pack Index.
+> Read this file before you confirm the design. The orchestrator `SKILL.md` points here from its Pack Index.
 
 ### Discovery Gate Checklist
 
-Before presenting the design for confirmation, verify:
+Before you confirm the design, verify:
 
 - [ ] Problem statement is specific and names the target user
 - [ ] At least one user story in "As a / I / so that" format, full text
@@ -16,36 +16,31 @@ Before presenting the design for confirmation, verify:
 - [ ] Security section names auth strategy and data classification
 - [ ] Risks section has at least one entry with likelihood and impact
 - [ ] Multi-component: dependency order stated. Waved: waves grouped with rationale
-- [ ] Adoption mode confirmed, or assumed standard-iterative as the only signal
-- [ ] Version confirmed, not lower than the last known version
-- [ ] Scope Lock Challenge complete, all four paths in the build log
+- [ ] Adoption mode recorded with its signal
+- [ ] Version set, not lower than the last known version
+- [ ] Scope Lock self-check complete, all four paths in the build log
 - [ ] `discovery.md` exists and is complete (Hard Limit 12)
 - [ ] Feature id follows `{0000000}-{kebab-case-name}`
+- [ ] Nothing in the design breaks a limit in `plan/north-star.md`
 
-Coach the human on any unchecked item before proceeding. Completeness loop (toggle `discovery_completeness`, default off): when enabled, this checklist is the loop's pass condition per `ravintio-loop-runner`. If the same item fails after 2 rounds, emit `P0 Discovery: Blocked: {item}` with escalation context.
+Answer each unchecked item yourself before you go on. Completeness loop (toggle `discovery_completeness`, default off): when enabled, this checklist is the loop's pass condition per `ravintio-loop-runner`. If the same item fails after 2 rounds, emit `P0 Discovery: Blocked: {item}` with escalation context.
 
-### Design Confirmation (the discovery gate)
+### Design confirmation
 
-Read `ravintio-north-star/templates/design.template.md`, then write `plan/current/design.md`. After human confirmation the design is immutable for the run: changes go through the mid-pipeline change protocol.
+Read `ravintio-north-star/templates/design.template.md`, then write `plan/current/design.md`. After confirmation the design is immutable for the run: changes go through the mid-pipeline change protocol.
 
 <!-- rule: p0-gate-pack-paths -->
 If the run edits a pack file, list `src/ravintio-north-star/` and `ravintio-north-star/` in `## Component Paths`. The two trees hold the same files, and `gate-write` blocks a write to a folder the list omits.
 
-Before asking for confirmation, ask the run-mode question:
+<!-- rule: p0-gate-agent-confirm -->
+When every checklist item holds, write the confirmation line under `## Confirmation`, with the time from `date -u`:
 
 ```
-How should the agent run P1 to P4?
-
-  [1] Gated: the agent stops for you at the end of each phase
-  [2] Autonomous: the agent runs to a raised PR and stops only for escalations
+Agent confirmed against plan/north-star.md: yes // Date and Time confirmed: {DD MMM YYYY} @ {HH:MM AM/PM} UTC
 ```
 
-<!-- rule: orc-run-mode-write --> Record the answer and write `plan/.run-mode` (`gated` or `autonomous`). No other value is valid. Append `Run mode: {gated | autonomous} ({ISO-8601 timestamp})` to the build log under the P0 block. Include it in the discovery commit. Only this skill writes `plan/.run-mode`. Phase skills read it and never write it. In gated mode, append `Gate accepted: P{N} ({ISO-8601 timestamp})` to the build log at each confirmed gate.
-<!-- rule: orc-gate-revised --> On a gate change, append `Gate revised: P{N}`.
+`gate-write` blocks code until this line exists. Append `Design confirmed: agent ({ISO-8601 timestamp})` to the build log under the P0 block.
 
-Then ask the run-speed question and write `plan/.run-speed`.
+<!-- rule: p0-gate-run-speed --> Read `speed` from `plan/north-star.md` and write `plan/.run-speed`. See `orchestrator-run-speed.md`.
 
-In a gated run, state the context size before you ask for confirmation. See Context size at gates in Phase Invocation.
-
-**Do not proceed to plan until the human has confirmed the design.** This is the hard gate. Present it, revise on request, and once confirmed, commit `design.md` and `feature-brief.md`. The pipeline then begins.
-
+Then commit `design.md` and `feature-brief.md`. The pipeline continues to P1 with no stop.

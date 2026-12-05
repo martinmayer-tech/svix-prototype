@@ -31,24 +31,25 @@ invokes in order.
 | 2 | Plan | ravintio-plan | Requirements at `plan/current/requirements/`, ADRs at `plan/current/adr/` |
 | 3 | Implement | ravintio-implement | Code, tests, and docs at `src/{component-id}/` |
 | 4 | Validate and accept | ravintio-validate-and-accept | Passing CI, security review, verified acceptance criteria |
-| 5 | Ship | ravintio-ship | Archive, build assessment, changelog, tag, PR |
+| 5 | Ship | ravintio-ship | Archive, build assessment, changelog, version, PR, merge |
+
+### Outer loop
+
+The `ravintio-north-star` skill runs the pipeline once per roadmap feature. The human writes `plan/north-star.md`. The agent writes `plan/roadmap.md`, then runs each row through P0 to P4 and merges it. No phase stops for the human.
 
 ### P0: Discovery
 
-The orchestrator reads the brief, coaches the human through gaps one question
-at a time, picks up backlog entries, locks scope, and writes the design.
+The orchestrator drafts the brief from the roadmap row and the north star. It answers each gap itself, picks up backlog entries, locks scope, and writes the design.
 
-**Gate: design confirmation.** The human confirms `plan/current/design.md`.
-That confirmation ends discovery. No later phase starts without it.
+**End: agent confirmation.** The agent confirms `plan/current/design.md` against the north star. `gate-write` blocks code until the confirmation line exists.
 
 ### P1: Plan
 
 ravintio-plan produces one artifact set: the execution plan, functional
 requirements, scope, risk register, glossary, and an ADR for every
-significant decision.
+significant decision. Each ADR names the agent as decider.
 
-**Gate: the plan gate.** One gate for the whole artifact set. You confirm requirements
-and ADRs together, not separately.
+**End: a clean consistency check.**
 
 ### P2: Implement
 
@@ -56,8 +57,8 @@ ravintio-implement builds the feature through a TDD loop per requirement.
 Code, tests, and docs land together. Code never ships without its
 documentation.
 
-**Gate: the implement gate.** Every requirement has code, tests, and docs,
-and the implementation matches the confirmed plan.
+**End: a green full suite.** Every requirement has code, tests, and docs,
+and the implementation matches the plan.
 
 ### P3: Validate and accept
 
@@ -65,43 +66,32 @@ ravintio-validate-and-accept runs CI (lint, typecheck, test, build),
 self-corrects up to 5 times, performs the security review, and verifies
 acceptance criteria by running the software.
 
-**Gate: human acceptance.** In gated mode, the human accepts the working
-feature. In autonomous mode, the acceptance evidence goes in the PR
-description instead.
+**End: agent acceptance.** The acceptance evidence goes in the PR description.
 
 ### P4: Ship
 
 ravintio-ship archives `plan/current/` to `plan/_archive/{feature-id}/`,
-files the build assessment, writes the changelog entry, tags the release,
-and raises the PR.
+files the build assessment, writes the changelog entry, and sets the version.
+It then raises the PR, waits for green CI, and squash-merges it.
 
-**Gate: the ship gate.** In gated mode, the human confirms the result before
-the PR. In autonomous mode, the agent raises the PR and stops. The human
-merges the PR in every mode.
+**End: the merge.** The north-star skill then resets the branch and picks the next feature.
 
-## Run modes
+## Speed
 
-At the end of discovery, the orchestrator asks how to run P1 to P4. It records
-the answer in `plan/.run-mode` and logs it in the build log.
-
-- **Gated**: the pipeline stops for the human at the plan, implement,
-  acceptance, and ship gates.
-- **Autonomous**: the pipeline stops at none of those gates. It runs to a
-  raised PR and ends with `P4 Ship: Complete: PR #{n} ready for your review`.
-
-The orchestrator then asks for a run speed and records it in `plan/.run-speed`.
+The `speed` field of `plan/north-star.md` sets the run speed, and the orchestrator writes it to `plan/.run-speed`.
 At `fast`, each phase dispatches its listed fast batch in one message. At
-`standard`, or when the file is missing, each phase applies its own rules.
-Phases run in order at either speed, and every gate stays in place.
+`standard`, or when the field is missing, each phase applies its own rules.
 
-Both modes stop for escalations. Each stop prints `{prefix} Blocked:` and names
-the action the human needs to take. The five escalations are:
+## Stops
+
+The loop stops only for these exceptions. Each stop prints `{prefix} Blocked:` and names
+the decision the human needs to make:
 
 - A check still fails after 5 attempts.
-- Implement needs a schema change.
+- A destructive schema operation.
 - The security review finds an unmitigated critical or high issue.
-- A push or `gh pr create` fails.
+- A push, PR creation, or merge fails.
 - A possible credential appears in a file the run will commit, or in the PR body.
+- A north-star conflict.
 
-Design confirmation always involves the human, because the human chooses the run mode
-in that conversation. Merging the PR is human-only in every mode.
+The human answers one routine question: the north star, when it is missing.

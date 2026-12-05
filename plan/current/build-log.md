@@ -101,3 +101,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U6-housekeeping (2026-12-05T20:15:00Z)
 - Done: U6-housekeeping (content, inline, none, 2026-12-05T20:15:01Z)
 - Tests run: REQ-008, REQ-010: ravintio-north-star/tests/housekeeping.test.mjs (2026-12-05T20:15:01Z)
+- RED: U4-gates (2026-12-05T20:20:21Z)
+- GREEN: U4-gates (2026-12-05T20:20:21Z)
+- Done: U4-gates (content, inline, none, 2026-12-05T20:20:21Z)
+- Tests run: REQ-003, REQ-007: ravintio-north-star/tests/gates.test.mjs (2026-12-05T20:20:21Z)
+- Deviation: the dependency exception stop is gone. The agent records a new library in an ADR. A library that breaks a north-star limit takes the north-star conflict stop. (2026-12-05T20:20:21Z)

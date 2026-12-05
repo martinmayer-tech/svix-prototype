@@ -15,7 +15,7 @@ Read this file when you write a marker line or read a workflow governance sectio
 | Rework loops per requirement | `rework-per-requirement` | The implement and validate-and-accept skills |
 | `Blocked:` stops | `blocked-stops` | Exception Stops in the orchestrator |
 | Mid-pipeline design changes | `design-changes` | The mid-pipeline change reference |
-| Human corrections at gates | `gate-corrections` | The orchestrator, at a gate in a gated run |
+| Human corrections at stops | `gate-corrections` | The orchestrator, in a `Resolved:` line that changes the agent's choice |
 | Longest CI run (seconds) | `ci-duration-seconds` | The ship skill, when the CI wait ends |
 
 ## Marker lines

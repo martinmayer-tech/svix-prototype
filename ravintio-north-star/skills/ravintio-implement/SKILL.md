@@ -55,7 +55,7 @@ Build multiple components in dependency order: shared packages, then data owners
 
 <!-- rule: ob-implement-resolver --> Read any other standard or template through the resolver: `node ravintio-north-star/scripts/resolve-override.mjs {standards|templates} {file}`. See `ravintio-north-star/standards/archetype-standards.md`.
 
-Before adding any library or service, check that it is on the approved list. The list is the `Approved dependencies` field of `design.md`. If it is not on the list, take the dependency exception stop: `{prefix} Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.` This applies in every run mode.
+Before adding any library or service, check that it is on the approved list. The list is the `Approved dependencies` field of `design.md`. If it is not on the list, weigh it against the north star's limits and the library standards. Record the choice in an ADR with `**Decided by:** agent` and add it to the list. A library that breaks a north-star limit takes the north-star conflict stop.
 
 ## TDD inner loop
 
@@ -76,12 +76,12 @@ for each requirement:
       4. run the improvement loop     -> up to 2 cycles
       break
     else if attempt >= 5:
-      ESCALATE to the human. Do not proceed to the next requirement.
+      ESCALATE with the 5-attempt exception stop. Do not proceed to the next requirement.
 ```
 
 <!-- rule: piv-implement-model-tiers --> Pass each dispatch the `model` from that skill's own `recommended_model` field. If a haiku unit fails twice, retry that unit on `sonnet`. The two haiku failures count toward the five attempts, and the five-attempt escalation stays the same.
 
-After 5 failed attempts on one requirement, emit `P2 Implement: Blocked: {requirement} still fails after 5 attempts. Review the escalation and choose the next step.` and stop in both run modes. Then report the requirement ID, the test file, what each attempt tried, and why it stayed RED. Add your root-cause assessment and a recommended action. Wait for human direction.
+After 5 failed attempts on one requirement, emit `P2 Implement: Blocked: {requirement} still fails after 5 attempts. Review the escalation and choose the next step.` and stop. Then report the requirement ID, the test file, what each attempt tried, and why it stayed RED. Add your root-cause assessment and a recommended action. Wait for human direction.
 
 <!-- rule: orc-impl-rework --> For each attempt on a requirement after the first, append `Rework: REQ-{nnn}: {reason} ({ISO-8601 timestamp})` to the build log. The marker forms are in `ravintio-north-star/standards/workflow-governance-standards.md`.
 
@@ -112,12 +112,12 @@ Every requirement must have a mapped test whose name includes the requirement ID
 
 ## Rules
 
-- **One question at a time** when you need human input.
+- **No routine questions.** Settle open choices from the north star, prior ADRs, and good practice, and record them in an ADR.
 - **Implement against the requirements.** The OpenAPI spec defines the contract. Do not add or remove endpoints. Follow the ADRs. Flag a wrong ADR rather than overriding it silently. Do not introduce technology the stack does not declare.
-- <!-- rule: rm-impl-schema-changes --> **Schema changes.** Write a migration proposal at `src/{component-id}/docs/migrations/proposed-{desc}.md` and STOP for human approval in both run modes, with `P2 Implement: Blocked: schema change proposed at {path}. Approve or reject the migration proposal.` (agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`). Never modify a schema directly. Destructive operations (drop, rename) always stop. This is a hard limit.
+- <!-- rule: rm-impl-schema-changes --> **Schema changes.** Write a migration proposal at `src/{component-id}/docs/migrations/proposed-{desc}.md` first. Never modify a schema directly. Decide an additive change yourself and record it in an ADR. A destructive operation (drop column, drop table, rename) always stops with `P2 Implement: Blocked: destructive schema change proposed at {path}. Approve or reject the migration proposal.` This is a hard limit.
 - **Data ownership.** Never write to data owned by another component. Create a data contract before writing any schema code for a component that owns data.
 - **Rollbacks are human-initiated, never automatic.** No agent rolls back a deployment, migration, or artifact on its own.
-- **Deviation.** If implementation deviates from the spec, plan, or design, update the affected `plan/` or `docs/` artifacts in the same commit. Record the deviation in `docs/quirks.md` and the component manifest, or stop and ask when continuing would be wasteful.
+- **Deviation.** If implementation deviates from the spec, plan, or design, update the affected `plan/` or `docs/` artifacts in the same commit. Record the deviation in `docs/quirks.md` and the component manifest. If the deviation breaks a north-star limit, take the north-star conflict stop.
 - **Scratch files** go under `$RAVINTIO_STEP_TMP` when the driver sets it, and under `$TMPDIR` otherwise. The Bash tool replaces `$TMPDIR` and keeps `$RAVINTIO_STEP_TMP`. Never write to a hard-coded `/tmp` path, and never delete a path outside the repo. A suite that makes a temp folder removes it with a trap on `EXIT` (rule `scratch-under-tmpdir` in `ravintio-north-star/standards/testing-standards.md`).
 - **Quirks and tech debt** go to `src/{component-id}/docs/quirks.md` and `tech-debt.md`, mirrored in the `quality` section of `component.yml`. Never silently work around them.
 - **Component manifest close-out.** After the build, update `component.yml`: `data`, `quality`, `pipeline`, `metadata`, and `version`.
@@ -190,4 +190,4 @@ Dispatched units share one working tree.
 
 ## Commit cadence
 
-<!-- rule: oa-impl-commit-cadence --> Commit after every requirement's completed TDD cycle at minimum, and after every meaningful artifact write. Never batch changes to the phase gate. Each commit carries the code and the docs that describe it together.
+<!-- rule: oa-impl-commit-cadence --> Commit after every requirement's completed TDD cycle at minimum, and after every meaningful artifact write. Never batch changes to the phase end. Each commit carries the code and the docs that describe it together.

@@ -114,7 +114,7 @@ Specific, measurable targets. If you don't have a target, leave it blank - the o
 
 ## Scenario Paths
 
-Before writing acceptance criteria, consider the paths your feature must handle. The orchestrator will read these answers and use them to reduce coaching questions and run a more targeted Scope Lock Challenge. Empty entries will be treated as gaps to fill during discovery.
+Before writing acceptance criteria, consider the paths your feature must handle. The orchestrator reads these answers for a more targeted Scope Lock self-check. The agent fills an empty entry during discovery.
 
 **Happy path:** What does success look like end-to-end? Describe the flow from first action to final outcome when everything works.
 

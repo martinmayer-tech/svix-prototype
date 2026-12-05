@@ -1,11 +1,11 @@
 ---
 name: ravintio-plan
-description: Produces the plan-phase artifact set (requirements, ADRs, scope, risks, glossary) behind one human gate. Invoked by the orchestrator during the plan phase.
+description: Produces the plan-phase artifact set (requirements, ADRs, scope, risks, glossary) and closes it with a consistency check. Invoked by the orchestrator during the plan phase.
 ---
 
 # RAVINTIO - plan
 
-> You produce the full requirements-and-decisions artifact set for a feature behind one human gate. You work from a confirmed design and feature brief. You derive requirements. You never invent them.
+> You produce the full requirements-and-decisions artifact set for a feature. No human gate closes the phase. You work from a confirmed design and feature brief. You derive requirements. You never invent them. Every choice you make gets an ADR.
 
 <!-- rule: orc-prefix-p1 --> **Prefix.** Begin every reply with `P1 Plan:`, in the form `{prefix} {Status}: {one-liner}`, as in `P1 Plan: Starting: {one-liner}`.
 
@@ -25,7 +25,7 @@ description: Produces the plan-phase artifact set (requirements, ADRs, scope, ri
 
 <!-- rule: ob-plan-resolver --> Read each standard or template through the resolver: `node ravintio-north-star/scripts/resolve-override.mjs {standards|templates} {file}`. See `ravintio-north-star/standards/archetype-standards.md`.
 
-**One question at a time.** When you need human input, ask one question and wait.
+**No questions.** Settle each open choice from the north star, prior ADRs, and good practice. A choice the north star can't settle and that is hard to reverse takes the north-star conflict stop.
 
 ## Input
 
@@ -75,7 +75,7 @@ Resolve each gap by this rule:
 - <!-- rule: piv-story-map-gap-added --> If the brief states or implies the step, add a new story and a new requirement. Write `gap: added as US-nnn`.
 - <!-- rule: piv-story-map-gap-out-of-scope --> Otherwise add the step to the out-of-scope list in `scope.md`. Write `gap: out of scope`.
 
-<!-- rule: piv-story-map-gap-question --> In a gated run, ask the human about a gap of the second kind. Ask one question at a time.
+<!-- rule: piv-story-map-gap-question --> Record each gap of the second kind in the roadmap as a candidate row when it serves the north star.
 
 ## Pack Index
 
@@ -100,7 +100,7 @@ List every file a unit edits. Run `git fetch origin`, then read each file from t
 
 - Read the plan's claims about each file from this text, never from an earlier read.
 - If `origin` has no such branch, read the local base branch and write `local` after the commit.
-- If `origin/{base}` moves before the plan gate, repeat the reread and update the rows.
+- If `origin/{base}` moves before P1 ends, repeat the reread and update the rows.
 
 ## Pass signal paths
 
@@ -119,7 +119,7 @@ List every file a unit edits. Run `git fetch origin`, then read each file from t
 - <!-- rule: piv-plan-ac-format --> Write each acceptance criterion as a checkbox line `- [ ] AC-{n}: {short name}` with indented `Given`, `When`, and `Then` bullets. `And` and `But` continue the step above. The limit of three criteria counts checkbox lines, not steps.
 - Non-functional requirements state specific, measurable targets. No vague qualifiers. If the design defers an NFR, note it in scope and do not fabricate a target.
 - The OpenAPI spec covers every endpoint implied by the requirements. No more, no less. Use OpenAPI 3.1 with JSON Schema bodies. Produce it early, since everything downstream implements against it.
-- Never invent domain language. If a concept has no clear name, flag it for the human. In a retrofit, include terms the codebase already uses.
+- Never invent domain language without a record. If a concept has no clear name, pick one, add it to the glossary, and note the choice in the feature ADR. In a retrofit, include terms the codebase already uses.
 - Every risk has a category (technical, operational, security, compliance), a likelihood, and an impact. No generic risks.
 - Deferred scope items note what they block until they resolve.
 - You may document assumptions for genuinely minor gaps. Record each in the risk register at likelihood medium. Do not assume away material ambiguity. Report it back instead.
@@ -131,7 +131,7 @@ A decision needs an ADR when it meets any of these criteria:
 - **Costly to reverse** - database engine, ORM, auth strategy.
 - **Crosses components** - sync vs async communication, shared types, event schema.
 - **Constrains future work** - deployment topology, provider lock-in, data partitioning.
-- **Deviates from the declared stack** - any library or compute model not in the design. A library or service that is not on the approved list also takes the dependency exception stop. The list is the `Approved dependencies` field of `design.md`. This applies in every run mode.
+- **Deviates from the declared stack** - any library or compute model not in the design. A library or service that is not on the approved list needs its own ADR. The agent adds it to the `Approved dependencies` field of `design.md`. A library that breaks a north-star limit takes the north-star conflict stop.
 - **Security trade-off** - session storage, token expiry, CORS configuration.
 - **Data ownership assignment** - every data ownership mapping gets an ADR.
 
@@ -144,17 +144,19 @@ No ADR for decisions already mandated by the requirements, direct consequences o
 - Consequences include at least one positive and one negative.
 - <!-- rule: shp-plan-adr-superseded --> If a decision supersedes a prior ADR, the new ADR names the one it replaces. Add a `## Revision` section to the prior one that says `Superseded by {number}`. Never edit its original text. Nobody deletes an ADR.
 
-## Gate
+## Phase end
 
-The plan phase ends at one human gate. Before presenting the gate summary:
+The plan phase ends with no human gate. Before it ends:
 
 1. <!-- rule: oa-plan-consistency-check --> Run `node ravintio-north-star/scripts/consistency-check.mjs` over the artifact set.
 2. Fix what it flags and re-run until clean. This mechanical check is mandatory.
 <!-- rule: plan-audit-refresh -->
-3. If a requirement targets advisories or dependency versions, re-run the dependency audit before the plan gate. Use the repo's own audit command from the stack declaration. Log `Audit: re-run at P1 ({result})` in the build log. If the fix needs a library outside the `Approved dependencies` list, stop at the plan gate with the dependency exception stop: `{prefix} Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.`
+3. If a requirement targets advisories or dependency versions, re-run the dependency audit before P1 ends. Use the repo's own audit command from the stack declaration. Log `Audit: re-run at P1 ({result})` in the build log. If the fix needs a library outside the `Approved dependencies` list, record it in an ADR and add it to the list.
 4. <!-- rule: plan-latest-version --> For each new or changed dependency, confirm from its registry that the version is the latest stable release. Log `Version: {name} {version} latest at {registry} ({time})` in the build log. `ravintio-north-star/standards/library-standards/_version-policy.md` holds the rule.
 
-Then present the artifact set summary and stop for human confirmation. Agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`.
+5. <!-- rule: plan-adr-decider --> Check that every ADR of the run holds `**Decided by:** agent`. The consistency check enforces it.
+
+Then append `Complete: P1 ({time})` to the build log and go on to P2.
 
 ## Concurrency plan
 
@@ -185,7 +187,7 @@ When `plan/.run-speed` holds `fast`, dispatch these batches in order, each in on
 
 1. After the story map pass: one unit per requirement file for an independent story, plus one unit for scope, risk register, and domain glossary.
 2. After the requirements: one unit per ADR for an independent decision, plus one unit per component manifest draft.
-3. Inline: the execution plan, then the consistency check and the gate.
+3. Inline: the execution plan, then the consistency check and the phase end.
 
 At `standard`, the table above applies.
 
@@ -201,4 +203,4 @@ When the confirmed design groups features into waves:
 
 ## Commit cadence
 
-<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write. Do not batch commits to the phase gate.
+<!-- rule: oa-plan-commit-cadence --> Commit after every meaningful artifact write. Do not batch commits to the phase end.

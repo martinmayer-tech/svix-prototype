@@ -10,16 +10,16 @@ version: "1.0.0"
 
 ### Adoption Modes
 
-The coaching conversation and the pipeline are the same in every mode. Only the starting point and version logic differ.
+The self-check and the pipeline are the same in every mode. Only the starting point and version logic differ.
 
-| Mode | Signal (priority order, highest first) | Version | Coaching start |
+| Mode | Signal (priority order, highest first) | Version | Self-check start |
 |------|----------------------------------------|---------|----------------|
-| External Anchor | 1: `ravintio-overrides/instructions/external-versioning.md` exists | Ask the human per the external constraint. Never suggest from run type alone. | Merge the constraint into coaching as additional rules. |
+| External Anchor | 1: `ravintio-overrides/instructions/external-versioning.md` exists | Follow the external constraint. Never set it from run type alone. | Merge the constraint into the self-check as additional rules. |
 | Standard Iterative | 2: `plan/_archive/` has a feature dir, or `docs/about.md` exists | Minor bump by default | Prior decisions are constraints unless an ADR supersedes them. |
-| Retrofit | 3: source exists in `src/` with no archive or overrides | Suggest from project markers, human confirms | Run the retrofit scan below first. |
-| Greenfield | 4: none of the above | Start at `0.1.0` | Coach from the feature brief directly. |
+| Retrofit | 3: source exists in `src/` with no archive or overrides | Set from project markers and log the reason | Run the retrofit scan below first. |
+| Greenfield | 4: none of the above | Start at `0.1.0` | Self-check from the roadmap row directly. |
 
-Never combine signals. If the human states a mode that conflicts with the detected signal, warn once with the consequence. If they confirm, proceed and record the confirmed mode in the build log.
+Never combine signals. Record the mode and its signal in the build log.
 
 `discovery.md` is fresh every run and archived at ship. Its shared header covers the adoption-mode result with its signal, the git pre-flight findings, and the skills-inbox scan. Read prior runs' discovery from `plan/_archive/` and `docs/`, never from a leftover file.
 

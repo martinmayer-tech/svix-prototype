@@ -59,42 +59,31 @@ Nine skills drive the pipeline.
 
 ---
 
-## Phase Confirmation Gates
+## No phase gates
 
-At the end of discovery, the orchestrator asks:
+RAVINTIO North Star has one way of working and no run modes. The human writes `plan/north-star.md`. The `ravintio-north-star` skill writes `plan/roadmap.md` and runs each feature through P0 to P4 with no human gate. The agent confirms each design against the north star and records each choice in an ADR. It squash-merges each PR after a clean P3 and green CI.
 
-```
-How should the agent run P1 to P4?
-
-  [1] Gated: the agent stops for you at the end of each phase
-  [2] Autonomous: the agent runs to a raised PR and stops only for escalations
-```
-
-It writes `gated` or `autonomous` to `plan/.run-mode` and logs the choice in the build log.
-
-- **Gated**: the orchestrator stops and presents a summary at the plan, implement, acceptance, and ship gates. The ship gate comes before the PR.
-- **Autonomous**: the orchestrator stops at none of those gates. Validate and accept puts its evidence in the PR description. Ship raises the PR and ends with `P4 Ship: Complete: PR #{n} ready for your review`.
-
-Both modes stop with a `Blocked:` message on five escalations:
+The loop stops with a `Blocked:` message on six exceptions:
 
 - A requirement or check still fails after 5 attempts.
-- Implement needs a schema change.
+- A destructive schema operation.
 - The security review finds an unmitigated critical or high issue.
-- A push or `gh pr create` fails.
+- A push, PR creation, or merge fails.
 - A possible credential appears in a file the run will commit, or in the PR body.
+- A north-star conflict: a feature would break a north-star limit, or the north star can't settle a choice that is hard to reverse.
 
 Each stop adds a `Blocked:` line to the build log, and the human's answer adds a `Resolved:` line. A resumed run does not pass an unresolved stop.
 
-The phase skills are the single source for gate behaviour. Merging the PR is human-only in every mode.
+The phase skills are the single source for phase behaviour. `merge-guard` allows the agent's merge in two exact squash-merge shapes and blocks every other merge.
 
 ### Run speed
 
-After the run mode, the orchestrator asks for a run speed and writes `standard` or `fast` to `plan/.run-speed`. A missing or unknown value counts as `standard`.
+The `speed` field of `plan/north-star.md` sets the run speed. The orchestrator writes `standard` or `fast` to `plan/.run-speed`. A missing or unknown value counts as `standard`.
 
 - **Standard**: each phase applies its own parallelism rules.
 - **Fast**: each phase dispatches the units in its `### Fast batch` list, each batch in one message.
 
-Phases run in order at either speed, and every gate and escalation stays in place. Each build-log phase block records its `End` and `Wall clock` time, and the build report lists them with the agent count.
+Phases run in order at either speed, and every exception stop stays in place. Each build-log phase block records its `End` and `Wall clock` time, and the build report lists them with the agent count.
 
 ---
 
@@ -104,7 +93,7 @@ Ship is the terminal phase. It runs three steps in order.
 
 1. **Archive.** Ship writes the changelog entry to `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`, then archives `plan/current/` to `plan/_archive/{feature-id}-{date}/` and clears it. Ship deletes the orchestrator sentinel last, after the archive completes.
 2. **Build assessment.** An assessment sub-agent reads the archived `build-log.md` and produces a structured efficiency report at `plan/_archive/{feature-id}-{date}/build-report.md`.
-3. **Version and PR.** The agent sets the version in the files listed in `ravintio-north-star/version-files.txt`, checks the PR body for attribution lines, then raises the PR. It creates no tag. The human squash-merges the PR. In a gated run, it first asks the human whether to push and raise the PR or output a PR description for manual use. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent skips the prompt and outputs a PR description directly.
+3. **Version and PR.** The agent sets the version in the files listed in `ravintio-north-star/version-files.txt`, checks the PR body for attribution lines, then raises the PR. It creates no tag. It waits for green CI and squash-merges the PR. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent outputs a PR description and takes the north-star conflict stop.
 
 ### Build Log
 
@@ -118,7 +107,7 @@ The assessment is adversarial, not a summary. It asks:
 
 - **Model routing**: which phases used the primary tier when cheaper-tier tasks were eligible?
 - **Parallelism**: which phases ran tasks sequentially that should have been parallel?
-- **Phase gates**: were human confirmation gates honoured, or did the pipeline run autonomously without authorisation?
+- **Decisions**: does every agent choice have an ADR that names the agent as decider?
 - **Self-corrections**: how many occurred, and were they avoidable?
 - **Build log integrity**: are all phases represented with populated fields?
 

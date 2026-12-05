@@ -35,7 +35,7 @@ When discovery starts, the orchestrator writes `plan/.orchestrator-active` conta
 | **check-reply-prefix** (Stop) | Warns when the final reply in an active run lacks a valid phase prefix, and logs each miss to `plan/.prefix-misses.log`. It never blocks |
 | **clock-context** (PostToolUse) | Returns the local time as `hh:mm` after every tool call. It adds context and never blocks |
 | **check-reply-writing** (Stop) | Reports sentences over 25 words and blocklist words in the final reply, and "I" and "you" in a run reply, only when the writing output style is installed. It never blocks |
-| **merge-guard** (PreToolUse, Bash) | Blocks every `gh pr merge` and API merge call. Merging stays human-only |
+| **merge-guard** (PreToolUse, Bash) | Allows two exact squash-merge shapes for the agent's own PR. Blocks every other `gh pr merge` and API merge call |
 | **block-forced-add** (PreToolUse, Bash) | Blocks `git add -f` and `git add --force`. Leave an ignored file out, or add a negation rule to `.gitignore` |
 
 Ship deletes the sentinel last, after the archive completes. You never create or delete it manually.

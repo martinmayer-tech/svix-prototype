@@ -237,7 +237,7 @@ try {
     : falseQuestion
     ? `[RAVINTIO] Question check: the last reply in ${who} starts "${quote}" ` +
       "and its Question: line holds no question mark. This does not mean a run stopped. " +
-      "Use Question: only to ask the human something, and keep working while you wait on your own work. " +
+      "Use Question: only to ask the human for the north star, and keep working while you wait on your own work. " +
       "The miss is logged to plan/.prefix-misses.log."
     : clock !== null
     ? `[RAVINTIO] Reply time check: the last reply in ${who} starts with ${timeMatch[1]}:${timeMatch[2]} ` +

@@ -87,28 +87,29 @@ A re-run without a strict flag keeps strict mode as it is.
 
 → **Git guardrails and the orchestrator sentinel** come on automatically with setup. See [project-operations.md](project-operations.md) for how they work and how to enable strict mode.
 
-### 4. Write your first feature brief
+### 4. Write your north star
 
-Use the template:
+Copy the template and write a few loose lines: the goal, any limits, and the quality bar.
 
-```
-cp ravintio-north-star/templates/feature-brief.template.md plan/current/feature-brief.md
-```
-
-Fill it in. The [feature brief guide](templates/feature-brief-guide.md) walks you through each section.
-
-Every agent response begins with a phase prefix, from `P0 Discovery:` to `P4 Ship:`, so you always know where you are in the pipeline. See [pipeline-reference.md, Phase indicators](pipeline-reference.md#phase-indicators) for the full table.
-
-### 5. Start the orchestrator
-
-Open Claude Code in the project. The auto-trigger hook loads the orchestrator skill at the start of the session. Tell it:
-
-```
-Run the RAVINTIO pipeline.
-Feature brief: plan/current/feature-brief.md
+```bash
+cp ravintio-north-star/templates/north-star.template.md plan/north-star.md
 ```
 
-The orchestrator runs discovery: it assesses your brief, coaches you through any gaps, and produces a confirmed design. It then asks how the agent should run P1 to P4. Gated stops for you at the end of each phase. Autonomous runs to a raised PR and stops only for escalations.
+You don't write feature briefs. The agent splits the north star into a roadmap at `plan/roadmap.md` and writes a brief for each feature.
+
+Every agent response begins with a prefix, from `P0 Discovery:` to `P4 Ship:`, or `Supervise:` between features. See [pipeline-reference.md, Phase indicators](pipeline-reference.md#phase-indicators) for the full table.
+
+### 5. Start the loop
+
+Open Claude Code in the project. The auto-trigger hook loads the orchestrator at the start of the session. Tell it:
+
+```
+Run the RAVINTIO North Star loop.
+```
+
+The `ravintio-north-star` skill writes the roadmap, then runs each feature through P0 to P4 with no human gate. The agent confirms each design against the north star and records each choice in an ADR. It squash-merges each PR after a clean P3 and green CI. It stops only for an exception stop or a north-star conflict. When the roadmap ends, it writes `plan/north-star-report.md` and stops.
+
+To redirect the work, edit `plan/roadmap.md` or `plan/north-star.md`. The agent reads both again before each feature.
 
 Every change takes this route. A small change is a small run, not a different pipeline.
 

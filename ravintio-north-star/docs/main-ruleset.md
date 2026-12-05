@@ -18,7 +18,7 @@ Create a GitHub ruleset that targets `main`. In its pull request rule, set the a
 
 ## Branches that may target main
 
-Only `feat/*`, `chore/*`, and `hotfix/*` branches may target `main`. The CI job `squash-before-main` fails a PR from any other branch. It also fails a `chore/*` or `hotfix/*` PR with more than one commit. A `feat/*` PR may hold many commits, because the squash merge folds them into one. The agent never merges a PR into `main`.
+Only `feat/*`, `claude/*`, `ccr-*`, `chore/*`, and `hotfix/*` branches may target `main`. The CI job `squash-before-main` fails a PR from any other branch. It also fails a `chore/*` or `hotfix/*` PR with more than one commit. A `feat/*`, `claude/*`, or `ccr-*` PR may hold many commits, because the squash merge folds them into one. The agent squash-merges its own PR after a clean P3 and green CI. `merge-guard` blocks every other merge.
 
 The human also sets `squash-before-main` as a required status check on `main`. An optional check only advises.
 

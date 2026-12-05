@@ -10,17 +10,17 @@ version: "1.0.0"
 
 ### Discovery Audit Trail
 
-For every coaching question asked and answered, immediately append to the build log under the P0 block:
+For every gap the self-check answers, append to the build log under the P0 block at once:
 
 ```
-P0 exchange ({topic}): Q: {question} / A: {human answer, summarised}
+P0 exchange ({topic}): Q: {gap} / A: {agent answer and its source, summarised}
 ```
 
 One entry per exchange, never batched, so an interrupted session still holds everything that occurred.
 
 ### Commit grouping
 
-<!-- rule: records-group-by-topic --> Coaching records group into one commit per topic. The Q&A audit trail lines and the Scope Lock lines of one topic, such as scope or acceptance criteria, share a commit. A topic commits when it closes or when the session pauses.
+<!-- rule: records-group-by-topic --> Self-check records group into one commit per topic. The Q&A audit trail lines and the Scope Lock lines of one topic, such as scope or acceptance criteria, share a commit. A topic commits when it closes or when the session pauses.
 
 <!-- rule: records-commit-at-once --> A requirement, an ADR, and `design.md` still commit at once. Any record commits at once when the session may end. An interruption then loses at most one topic.
 
