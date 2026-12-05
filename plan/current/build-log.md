@@ -110,11 +110,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T22:19:07Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T22:19:16Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- Self-corrections: 4 commits blocked by the prose check (one long sentence, three passive phrases) and 1 command blocked by block-forced-add. The agent fixed each one and ran it again.
+- Complete: P4 (2026-12-05T22:19:16Z)
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `4` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `5` |
+| Phases skipped | `none` |
