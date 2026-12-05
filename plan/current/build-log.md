@@ -1,0 +1,44 @@
+---
+title: "Build Log - 0000003-context-clear-wording"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000003-context-clear-wording
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000003-context-clear-wording` |
+| Pipeline start | `2026-12-05T22:15:06Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T22:15:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h, set by the host session. The host allows pushes to that branch only.` |
+
+- Track: light. The roadmap row rewords one rule set in one component. (2026-12-05T22:15:06Z)
+- Context reset: the agent has no clear command on this host. The human ran /clear at session start, so the run continues. (2026-12-05T22:15:06Z)
+- Baseline: started 2026-12-05T22:15:06Z in a clean clone. Output: scratchpad baseline.txt. 83 tests, 83 pass, 0 fail.
+- Baseline: baseline-failures.mjs exited 2, because the node:test output lacks the pack runner totals lines. The agent wrote baseline-failures.md by hand as None.
+- Backlog 0000002 (reset a deleted session branch): left. The north-star limits exclude branch reset behaviour. (2026-12-05T22:15:06Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds 0000001.
+- Version: 0.1.0 to 0.2.0, a minor bump.
