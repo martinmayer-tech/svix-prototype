@@ -2,7 +2,7 @@
 
 **Feature:** RAVINTIO North Star, the pack that runs a feature loop from a loose north star
 **Version:** 0.1.0
-**PR:** pending
+**PR:** [#1](https://github.com/martinmayer-tech/svix-prototype/pull/1)
 
 ## What changed
 
