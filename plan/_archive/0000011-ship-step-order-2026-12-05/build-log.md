@@ -137,3 +137,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- Step 4: version-files set 0.3.0 wrote product.yml with no gate-write block, under the new order. (2026-12-05T23:50:02Z)

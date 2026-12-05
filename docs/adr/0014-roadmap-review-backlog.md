@@ -1,7 +1,7 @@
 ---
 title: "ADR 0014: Four-feature roadmap for the review backlog"
 summary: "The eight backlog entries from the 0000003 review group into four features by the pack area they change. Ship order ships first."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.2.0"
 ---

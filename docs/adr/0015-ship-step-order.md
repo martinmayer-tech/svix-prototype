@@ -1,7 +1,7 @@
 ---
 title: "ADR 0015: Ship sets the version first and writes post-PR records after the merge"
 summary: "Ship moves the version bump before the archive. The CI marker and the changelog PR link move to the post-merge commit."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.3.0"
 ---
