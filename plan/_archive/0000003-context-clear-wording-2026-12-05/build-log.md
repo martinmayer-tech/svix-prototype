@@ -27,7 +27,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-05T22:15:06Z` |
 | End | `2026-12-05T22:15:54Z` |
-| Wall clock | `1` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -53,7 +53,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-05T22:16:21Z` |
 | End | `2026-12-05T22:17:05Z` |
-| Wall clock | `1` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -71,7 +71,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-05T22:17:20Z` |
 | End | `2026-12-05T22:18:00Z` |
-| Wall clock | `1` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -92,7 +92,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |-------|-------|
 | Start | `2026-12-05T22:18:30Z` |
 | End | `2026-12-05T22:18:53Z` |
-| Wall clock | `1` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |

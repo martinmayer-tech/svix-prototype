@@ -6,15 +6,15 @@
 
 | Phase | Agents | Model tier | Wall clock (min) | Parallel batches |
 |-------|--------|------------|------------------|------------------|
-| P0 Discovery | 0 | primary | 1 | 0 |
-| P1 Plan | 0 | primary | 1 | 0 |
-| P2 Implement | 0 | primary | 1 | 0 |
-| P3 Validate and Accept | 0 | primary | 1 | 0 |
+| P0 Discovery | 0 | primary | 0 | 0 |
+| P1 Plan | 0 | primary | 0 | 0 |
+| P2 Implement | 0 | primary | 0 | 0 |
+| P3 Validate and Accept | 0 | primary | 0 | 0 |
 | P4 Ship | 0 | primary | 0 | 0 |
 
 ## Parallelism
 
-- One agent ran every phase inline at the standard speed. The execution plan put U1-wording and U2-docs in separate batches, so no batch held two units.
+- One agent ran every phase inline at the standard speed. Each phase took under one minute, so each wall clock reads 0. The execution plan put U1-wording and U2-docs in separate batches, so no batch held two units.
 
 ## Self-corrections
 
