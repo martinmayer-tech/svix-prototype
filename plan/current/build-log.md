@@ -82,3 +82,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-wording (2026-12-05T22:17:35Z)
 - Done: U1-wording (content, inline, none, 2026-12-05T22:17:35Z)
 - Tests run: REQ-001: ravintio-north-star/tests/gates.test.mjs (2026-12-05T22:17:35Z)
+- Docs: component.yml gains the context exception and version 0.2.0. docs/architecture-overview.md names no context rule, so it stays unchanged. (2026-12-05T22:17:50Z)
