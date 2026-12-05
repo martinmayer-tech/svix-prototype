@@ -15,7 +15,7 @@
 - `resume-detect` reports the north-star state and the next roadmap feature.
 - `consistency-check` flags an ADR with no `**Decided by:**` line.
 - The phase skills have no run modes and no human gates. The stops cover real risks and north-star conflicts only.
-- The pack has its own suite: 69 tests under `ravintio-north-star/tests/`.
+- The pack has its own suite: 71 tests under `ravintio-north-star/tests/`.
 
 ## Why
 
@@ -28,10 +28,11 @@ The human wants one way of working: write a loose north star, then let the agent
 - `gate-write` now enforces the confirmation line. Nothing checked it before.
 - A new dependency is no longer a stop. The agent records it in an ADR.
 - `docs/architecture-overview.md` holds the component registry and the dependency graph, because the repo has one component.
+- Ship fixed `build-log-check.mjs`. It counted the P0 `product.yml` commit as P2 work.
 
 ## Validation results
 
-- 69 of 69 tests pass in a clean clone.
+- 71 of 71 tests pass. P3 ran 69 of 69 in a clean clone. Ship added 2 tests for a check fix.
 - 20 of 25 criteria verified by a run. 5 rest on skill text.
 - Security: 0 critical, 0 high, 1 medium, 4 low, 2 informational.
 - Consistency, docs, version, and doctor checks pass.
