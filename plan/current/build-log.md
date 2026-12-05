@@ -114,3 +114,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 69 passed, 0 failed (2026-12-05T20:22:32Z)
 - Batches: the run speed is standard, so one agent ran U1 to U7 inline in Concurrency plan batch order. No subagent ran. (2026-12-05T20:22:32Z)
 - Complete: P2 (2026-12-05T20:22:32Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T20:22:45Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `The docs edit pass runs in one subagent while the agent runs the checks and the security review.` |
+
