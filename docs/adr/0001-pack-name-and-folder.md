@@ -1,7 +1,7 @@
 ---
 title: "ADR 0001: Pack name and folder"
 summary: "The pack takes the product name RAVINTIO North Star and moves to `ravintio-north-star/`."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

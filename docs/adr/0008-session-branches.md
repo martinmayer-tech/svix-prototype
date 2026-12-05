@@ -1,7 +1,7 @@
 ---
 title: "ADR 0008: Feature branches and host session branches"
 summary: "Each feature cuts `feat/{feature-id}` from `origin/main`. A host with one push branch reuses it and resets it after each merge."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

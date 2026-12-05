@@ -1,7 +1,7 @@
 ---
 title: "ADR 0002: One workflow with the north star as entry point"
 summary: "North Star is the only way of working. The north star file is the entry point and the only human input."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

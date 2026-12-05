@@ -1,7 +1,7 @@
 ---
 title: "ADR 0007: The agent squash-merges its own PR"
 summary: "Ship raises the PR, waits for green CI, and squash-merges after a clean P3. `merge-guard` allows two exact command shapes."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0010: Loop end and final report"
 summary: "When the roadmap holds no planned row, the agent sets the north star to `status: achieved`, writes a report, and stops."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

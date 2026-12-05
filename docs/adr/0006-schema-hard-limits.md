@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: The agent decides additive schema changes"
 summary: "Hard Limits 3 and 4 change. The agent decides additive schema changes and stops only for destructive ones."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

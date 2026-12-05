@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: ADRs name the decider"
 summary: "Each ADR gains a `Decided by` field. The agent records every significant choice with the options it weighed."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

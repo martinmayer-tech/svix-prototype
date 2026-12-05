@@ -1,7 +1,7 @@
 ---
 title: "ADR 0009: Exception stops and the north-star conflict"
 summary: "The loop stops only for real risks or a north-star conflict."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

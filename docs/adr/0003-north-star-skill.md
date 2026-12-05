@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: A north-star skill owns the outer loop"
 summary: "A new `ravintio-north-star` skill owns the roadmap, the feature pick, the merge, and the final report."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---

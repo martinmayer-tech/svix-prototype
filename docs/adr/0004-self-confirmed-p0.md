@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: The agent confirms its own design"
 summary: "The agent drafts the brief, runs a self-check, and confirms the design against the north star."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
