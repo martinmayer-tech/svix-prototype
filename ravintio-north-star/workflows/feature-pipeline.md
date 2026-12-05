@@ -45,32 +45,38 @@ The orchestrator drafts the brief from the roadmap row and the north star. It an
 
 ### P1: Plan
 
-ravintio-plan produces one artifact set: the execution plan, functional
-requirements, scope, risk register, glossary, and an ADR for every
-significant decision. Each ADR names the agent as decider.
+`ravintio-plan` produces one artifact set:
+
+- The execution plan.
+- Functional requirements.
+- Scope.
+- A risk register.
+- A glossary.
+- An ADR for each decision that shapes the design.
+
+Each ADR names the agent as decider.
 
 **End: a clean consistency check.**
 
 ### P2: Implement
 
-ravintio-implement builds the feature through a TDD loop per requirement.
-Code, tests, and docs land together. Code never ships without its
-documentation.
+`ravintio-implement` builds the feature through a TDD loop per requirement.
+Code, tests, and docs land together.
 
 **End: a green full suite.** Every requirement has code, tests, and docs,
 and the implementation matches the plan.
 
 ### P3: Validate and accept
 
-ravintio-validate-and-accept runs CI (lint, typecheck, test, build),
-self-corrects up to 5 times, performs the security review, and verifies
-acceptance criteria by running the software.
+`ravintio-validate-and-accept` runs CI: lint, typecheck, test, and build.
+It self-corrects up to 5 times. It then runs the security review and
+checks the acceptance criteria by running the software.
 
-**End: agent acceptance.** The acceptance evidence goes in the PR description.
+**End: agent acceptance.** The agent puts the acceptance evidence in the PR description.
 
 ### P4: Ship
 
-ravintio-ship archives `plan/current/` to `plan/_archive/{feature-id}/`,
+`ravintio-ship` archives `plan/current/` to `plan/_archive/{feature-id}/`,
 files the build assessment, writes the changelog entry, and sets the version.
 It then raises the PR, waits for green CI, and squash-merges it.
 
@@ -94,4 +100,4 @@ the decision the human needs to make:
 - A possible credential appears in a file the run will commit, or in the PR body.
 - A north-star conflict.
 
-The human answers one routine question: the north star, when it is missing.
+The agent asks the human one routine question. It asks for the north star when `plan/north-star.md` is missing.

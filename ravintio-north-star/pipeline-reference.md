@@ -70,7 +70,7 @@ The loop stops with a `Blocked:` message on six exceptions:
 - The security review finds an unmitigated critical or high issue.
 - A push, PR creation, or merge fails.
 - A possible credential appears in a file the run will commit, or in the PR body.
-- A north-star conflict: a feature would break a north-star limit, or the north star can't settle a choice that is hard to reverse.
+- A north-star conflict. A feature would break a north-star limit, or the north star can't settle a choice that is hard to reverse.
 
 Each stop adds a `Blocked:` line to the build log, and the human's answer adds a `Resolved:` line. A resumed run does not pass an unresolved stop.
 

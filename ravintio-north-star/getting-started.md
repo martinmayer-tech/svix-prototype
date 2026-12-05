@@ -101,13 +101,13 @@ Every agent response begins with a prefix, from `P0 Discovery:` to `P4 Ship:`, o
 
 ### 5. Start the loop
 
-Open Claude Code in the project. The auto-trigger hook loads the orchestrator at the start of the session. Tell it:
+Open Claude Code in the project. The auto-trigger hook loads the orchestrator at the start of the session. Then type:
 
 ```
 Run the RAVINTIO North Star loop.
 ```
 
-The `ravintio-north-star` skill writes the roadmap, then runs each feature through P0 to P4 with no human gate. The agent confirms each design against the north star and records each choice in an ADR. It squash-merges each PR after a clean P3 and green CI. It stops only for an exception stop or a north-star conflict. When the roadmap ends, it writes `plan/north-star-report.md` and stops.
+The `ravintio-north-star` skill writes the roadmap, then runs each feature through P0 to P4 with no human gate. The agent confirms each design against the north star and records each choice in an ADR. It squash-merges each PR after a clean P3 and green CI. It stops only for an exception or a north-star conflict. When the roadmap ends, it writes `plan/north-star-report.md` and stops.
 
 To redirect the work, edit `plan/roadmap.md` or `plan/north-star.md`. The agent reads both again before each feature.
 

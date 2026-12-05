@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> This doc describes the system as it is. Its manifest in `docs/manifest/` fixes its scope.
+> This doc describes the system as it is. Its manifest in `docs/manifest/` sets its scope.
 
 ## System Summary
 
