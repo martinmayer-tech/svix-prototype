@@ -250,7 +250,8 @@ function commitTimes(path) {
 // The first artifact commit is the oldest commit after the one that added the log
 // that touches the phase's artifact paths, on the first-parent line without merges. P2 counts any path outside plan/ and docs/.
 // A phase with no such commit, a skipped phase, and a log outside git are skipped.
-// P0 writes product.yml, so the P2 paths leave it out.
+// P0 writes product.yml, so the P2 paths leave it out. The log lookup follows
+// renames, so an archive and reopen keep the log's first commit.
 {
   const PHASE_PATHS = {
     1: ["requirements", "scope.md", "execution-plan.md", "risk-register.md", "story-map.md", "domain-glossary.md"]
@@ -263,7 +264,7 @@ function commitTimes(path) {
     execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   try {
     const dir = dirname(file);
-    const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
+    const added = git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
     if (added) {
       for (const [n, paths] of Object.entries(PHASE_PATHS)) {
         const body = blocks.get(Number(n));
@@ -300,7 +301,7 @@ function commitTimes(path) {
     execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   try {
     const dir = dirname(file);
-    const added = git(dir, ["log", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
+    const added = git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
     if (added) {
       const first = {};
       let fence = null;

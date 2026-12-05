@@ -53,3 +53,34 @@ test("req-009-pack-tests: an early code commit still fails check 10", (t) => {
   const r = runScript("scripts/build-log-check.mjs", [log]);
   assert.match(r.stdout + r.stderr, /P2: Start .* is later than the first artifact commit/);
 });
+
+test("req-009-pack-tests: a reopen that moves the log back keeps its first commit", (t) => {
+  const dir = tempDir(t);
+  const git = (args, date) =>
+    execFileSync("git", args, {
+      cwd: dir,
+      env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
+      stdio: "ignore",
+    });
+  git(["init", "-q"], "2026-01-01T09:00:00Z");
+  git(["config", "user.email", "test@example.invalid"], "2026-01-01T09:00:00Z");
+  git(["config", "user.name", "test"], "2026-01-01T09:00:00Z");
+  mkdirSync(join(dir, "plan", "current"), { recursive: true });
+  writeFileSync(join(dir, "plan", "current", "build-log.md"), LOG + "\n- Complete: P2 (2026-01-01T10:20:00Z)\n");
+  git(["add", "plan"], "2026-01-01T09:00:00Z");
+  git(["commit", "-q", "-m", "log"], "2026-01-01T09:00:00Z");
+  mkdirSync(join(dir, "src"), { recursive: true });
+  writeFileSync(join(dir, "src", "app.js"), "x\n");
+  git(["add", "src"], "2026-01-01T10:15:00Z");
+  git(["commit", "-q", "-m", "code"], "2026-01-01T10:15:00Z");
+  mkdirSync(join(dir, "plan", "_archive"), { recursive: true });
+  git(["mv", "plan/current", "plan/_archive/f"], "2026-01-01T11:00:00Z");
+  git(["commit", "-q", "-m", "archive"], "2026-01-01T11:00:00Z");
+  git(["mv", "plan/_archive/f", "plan/current"], "2026-01-01T12:00:00Z");
+  git(["commit", "-q", "-m", "reopen"], "2026-01-01T12:00:00Z");
+  writeFileSync(join(dir, "src", "app.js"), "y\n");
+  git(["add", "src"], "2026-01-01T12:05:00Z");
+  git(["commit", "-q", "-m", "fix"], "2026-01-01T12:05:00Z");
+  const r = runScript("scripts/build-log-check.mjs", [join(dir, "plan", "current", "build-log.md")]);
+  assert.doesNotMatch(r.stdout + r.stderr, /Early Complete: P2/);
+});
