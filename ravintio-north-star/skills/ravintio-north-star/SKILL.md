@@ -100,7 +100,10 @@ Ship raises the PR and waits for CI. Then:
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, reset that branch to `origin/main`. Push it with `git push --force-with-lease origin {branch}`. Use this command for this case only.
 7. Set the row to `shipped` with the PR link. Add a change-log line. Commit it on the new branch. It ships with the next feature.
-8. Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature, in the same commit.
+8. In the same commit, write the post-PR records:
+   - Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature.
+   - Read the PR's CI run with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. Take the run of the pipeline workflow on the PR head. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})`, with the seconds from `run_started_at` to `updated_at`. If the call returns no run, write no marker.
+   - Set the `**PR:**` field of the feature's changelog in `plan/changelog/` to the PR link.
 
 Go back to Step 3.
 

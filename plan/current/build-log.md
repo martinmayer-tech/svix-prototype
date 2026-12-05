@@ -77,3 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `U1-ship and U2-metrics run inline as content and code units.` |
+- RED: U1-ship (2026-12-05T23:47:29Z)
+- RED: U2-metrics (2026-12-05T23:47:29Z)
+- GREEN: U1-ship (2026-12-05T23:48:06Z)
+- Done: U1-ship (content, inline, none, 2026-12-05T23:48:06Z)
+- Decision: Step 4 takes the version from design.md under the explicit policy. product-version.mjs only reads product.yml there. [source: agent] (2026-12-05T23:48:06Z)
