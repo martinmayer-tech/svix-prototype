@@ -1,0 +1,14 @@
+doc: docs/decisions-index.md
+type: reference
+scope: One row per decision record in docs/adr/, with its title and status.
+out_of_scope:
+  - "The decision text belongs in each ADR file."
+sections:
+  - "All decision records"
+  - "Status key"
+limits:
+  words: 600
+  list_items: 10
+owner: ravintio-ship
+update_when:
+  - "docs/adr/**"

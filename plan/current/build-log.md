@@ -106,3 +106,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4-gates (content, inline, none, 2026-12-05T20:20:21Z)
 - Tests run: REQ-003, REQ-007: ravintio-north-star/tests/gates.test.mjs (2026-12-05T20:20:21Z)
 - Deviation: the dependency exception stop is gone. The agent records a new library in an ADR. A library that breaks a north-star limit takes the north-star conflict stop. (2026-12-05T20:20:21Z)
+- RED: U7-docs (2026-12-05T20:22:12Z)
+- GREEN: U7-docs (2026-12-05T20:22:12Z)
+- Done: U7-docs (content, inline, none, 2026-12-05T20:22:12Z)
+- Tests run: REQ-009: ravintio-north-star/tests/housekeeping.test.mjs (2026-12-05T20:22:12Z)
+- Deviation: the repo has one component, so docs/architecture-overview.md holds the component registry and the dependency graph. No separate files exist for them. (2026-12-05T20:22:12Z)

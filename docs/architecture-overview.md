@@ -1,0 +1,58 @@
+# Architecture Overview
+
+> This doc describes the system as it is. Its manifest in `docs/manifest/` fixes its scope.
+
+## System Summary
+
+This repo holds the Svix prototype and the RAVINTIO North Star pack that builds it. The human writes a loose north star in `plan/north-star.md`. The pack's agents plan a roadmap, then design, build, validate, and merge each feature without a human gate. The prototype code lives under `src/` once the first feature ships.
+
+## Components
+
+| Component | Type | Purpose | Status |
+|-----------|------|---------|--------|
+| ravintio-north-star | component-pack | The pipeline pack: skills, hooks, scripts, templates, standards, setup, and tests | active |
+
+## Communication Patterns
+
+```mermaid
+flowchart LR
+    H[Human] -->|writes| NS[plan/north-star.md]
+    NS --> L[north-star skill]
+    L -->|writes| RM[plan/roadmap.md]
+    L -->|one feature| O[orchestrator P0]
+    O --> P[plan, implement, validate]
+    P --> S[ship]
+    S -->|REST: PR, checks, squash merge| GH[GitHub]
+    S --> L
+```
+
+Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line.
+
+## Data Ownership
+
+| Data Store | Owner | Consumers |
+|------------|-------|-----------|
+| `plan/north-star.md` | the human | ravintio-north-star (reads, and sets `status`) |
+| `plan/roadmap.md`, `plan/current/`, `plan/_archive/` | ravintio-north-star | the human (reads and edits the roadmap) |
+| `docs/adr/` | ravintio-north-star | the human |
+
+## External Dependencies
+
+| Dependency | Type | Components That Use It |
+|-----------|------|----------------------|
+| GitHub REST API through `gh api` | API | ravintio-north-star |
+| GitHub Actions (`.github/workflows/ravintio.yml`) | CI | ravintio-north-star |
+| Node 22 built-ins, including `node:test` | runtime | ravintio-north-star |
+
+## Key Architectural Decisions
+
+- ADR-0001: the pack is RAVINTIO North Star in `ravintio-north-star/`.
+- ADR-0002: one workflow, with the north star as the only human input.
+- ADR-0003: a north-star skill owns the outer loop.
+- ADR-0004: the agent confirms its own design.
+- ADR-0005: every ADR names its decider.
+- ADR-0006: the agent decides additive schema changes.
+- ADR-0007: the agent squash-merges its own PR.
+- ADR-0008: feature branches, and host session branches with a reset.
+- ADR-0009: stops only for real risks or a north-star conflict.
+- ADR-0010: the loop ends with a report.

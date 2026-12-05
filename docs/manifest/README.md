@@ -7,3 +7,5 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 ## Docs
 
 - `docs/adr/`: architecture decision records, one file per decision, numbered from `docs/adr/.next-id`.
+- `docs/architecture-overview.md`: the components, their links, data ownership, and key decisions.
+- `docs/decisions-index.md`: one row per ADR with its status.

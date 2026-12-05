@@ -1,0 +1,21 @@
+doc: docs/architecture-overview.md
+type: explanation
+scope: The components of this repo, how they talk, who owns which data, and the decisions that shape them.
+out_of_scope:
+  - "History and change notes belong in plan/changelog/."
+  - "The reasons behind each decision belong in docs/adr/."
+sections:
+  - "System Summary"
+  - "Components"
+  - "Communication Patterns"
+  - "Data Ownership"
+  - "External Dependencies"
+  - "Key Architectural Decisions"
+limits:
+  words: 800
+  list_items: 20
+owner: ravintio-implement
+update_when:
+  - "ravintio-north-star/skills/**"
+  - "ravintio-north-star/hooks/**"
+  - "src/**"
