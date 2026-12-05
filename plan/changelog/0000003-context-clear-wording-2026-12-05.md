@@ -2,7 +2,7 @@
 
 **Feature:** Context-clear wording
 **Version:** 0.2.0
-**PR:** pending
+**PR:** [#3](https://github.com/martinmayer-tech/svix-prototype/pull/3)
 
 ## What changed
 
