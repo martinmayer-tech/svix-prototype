@@ -70,8 +70,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T22:17:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T22:18:00Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -83,3 +83,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1-wording (content, inline, none, 2026-12-05T22:17:35Z)
 - Tests run: REQ-001: ravintio-north-star/tests/gates.test.mjs (2026-12-05T22:17:35Z)
 - Docs: component.yml gains the context exception and version 0.2.0. docs/architecture-overview.md names no context rule, so it stays unchanged. (2026-12-05T22:17:50Z)
+- Tests run: full suite: 84 passed, 0 failed (2026-12-05T22:18:00Z)
+- Complete: P2 (2026-12-05T22:18:00Z)
