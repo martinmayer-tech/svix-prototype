@@ -183,7 +183,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Rework: P4: the reopen moved the log back with git mv, so build-log-check dated P2 from the reopen. The log lookup now follows renames. (2026-12-05T20:45:10Z)
 - Tests run: full suite: 78 passed, 0 failed (2026-12-05T20:45:10Z)
-- Complete: P4 (2026-12-05T20:45:10Z)
+
+- Reopened: P4: CI fails on PR 1 because no commit holds plan/backlog/index.md, and its generated sentence is passive. The human approved the reopen and any later reopen for a miss. (2026-12-05T21:28:31Z)
 
 ---
 
