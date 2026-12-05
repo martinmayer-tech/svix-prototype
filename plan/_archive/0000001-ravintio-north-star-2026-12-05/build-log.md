@@ -194,6 +194,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 83 passed, 0 failed (2026-12-05T21:30:06Z)
 - Complete: P4 (2026-12-05T21:30:06Z)
 
+- CI duration: 18s (run 47571633374, 2026-12-05T21:32:40Z)
+- Merged: PR #1 (2026-12-05T21:32:40Z)
+- Filed: backlog 0000002. The cleanup job deleted the session branch, so the lease push failed. The agent pruned and pushed without force. (2026-12-05T21:32:40Z)
+
 ---
 
 ## Summary
