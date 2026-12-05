@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T15:47:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T20:02:22Z` |
+| Wall clock | `6` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -37,3 +37,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Baseline: no suite yet. product.yml is absent, so baseline-command.mjs exits 3. The pack has no test suite. (2026-12-05T15:47:29Z)
 - Design revised before the gate: the human chose one workflow, not a mode, under the name RAVINTIO North Star. Feature id renamed to 0000001-ravintio-north-star. (2026-12-05T15:51:48Z)
+- Scope Lock (happy path): The human writes the north star. The agent writes the roadmap, runs and merges each feature, then reports and stops. [source: draft-accepted]
+- Scope Lock (first-run path): With no roadmap, the agent writes and commits plan/roadmap.md with reserved ids before the first P0. [source: draft-accepted]
+- Scope Lock (error path): A real risk, a north-star conflict, or a failed merge stops the loop. A failing CI run gets 5 attempts. [source: draft-accepted]
+- Scope Lock (cross-session continuity): Resume detection finds the north star and roadmap, and the agent resumes the current feature or starts the next. [source: draft-accepted]
+- Scope Lock complete. All four scenario paths captured. (2026-12-05T20:02:22Z)
+- Gate accepted: P0 (2026-12-05T20:02:22Z)
+- Run mode: autonomous (2026-12-05T20:02:22Z)
+- Run speed: standard (2026-12-05T20:02:22Z)
+- Complete: P0 (2026-12-05T20:02:22Z)

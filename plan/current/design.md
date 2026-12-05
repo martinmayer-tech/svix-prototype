@@ -105,4 +105,4 @@ None
 - Baseline command: `true` until P2 adds `node --test ravintio-north-star/tests/`.
 
 ## Confirmation
-Human confirmed this design before proceeding: pending // Date and Time confirmed: pending
+Human confirmed this design before proceeding: yes // Date and Time confirmed: 05 DEC 2026 @ 03:53 PM UTC
