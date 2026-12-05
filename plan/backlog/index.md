@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "6 backlog entries across 6 themes."
+summary: "5 backlog entries across 5 themes."
 ---
 # Backlog index
 
@@ -29,12 +29,6 @@ summary: "6 backlog entries across 6 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000007 | P2 doesn't run the docs ship check | medium | open | 2026-12-05 |
-
-## loop
-
-| Id | Entry | Priority | Status | Filed |
-|----|-------|----------|--------|-------|
-| 0000002 | Reset a session branch that CI deleted | high | open | 2026-12-05 |
 
 ## pack
 
