@@ -82,3 +82,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-ship (2026-12-05T23:48:06Z)
 - Done: U1-ship (content, inline, none, 2026-12-05T23:48:06Z)
 - Decision: Step 4 takes the version from design.md under the explicit policy. product-version.mjs only reads product.yml there. [source: agent] (2026-12-05T23:48:06Z)
+- GREEN: U2-metrics (2026-12-05T23:48:20Z)
+- Done: U2-metrics (code, inline, none, 2026-12-05T23:48:20Z)
+- Tests run: REQ-001, REQ-002: ravintio-north-star/tests/ship-order.test.mjs (2026-12-05T23:48:20Z)
