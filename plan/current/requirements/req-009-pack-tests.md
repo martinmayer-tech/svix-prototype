@@ -18,13 +18,13 @@ As a maintainer, I run a test suite for the pack's scripts and hooks, so that ea
 ## Functional Requirements
 - Tests live in `ravintio-north-star/tests/` and use `node:test` only.
 - The suite covers `merge-guard`, `check-pr-into-main`, `check-design`, and the resume-detect north-star finding.
-- `product.yml` sets `baselineCommand` to `node --test ravintio-north-star/tests/`.
+- `product.yml` sets `baselineCommand` to `node --test "ravintio-north-star/tests/*.test.mjs"`.
 - The suite runs in under 60 s.
 
 ## Acceptance Criteria
 - [ ] AC-1: Suite passes
   - Given the repo
-  - When `node --test ravintio-north-star/tests/` runs
+  - When `node --test "ravintio-north-star/tests/*.test.mjs"` runs
   - Then it exits 0 within 60 s
 - [ ] AC-2: Baseline wired
   - Given `product.yml`

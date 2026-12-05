@@ -102,7 +102,7 @@ None
 ## Run settings
 - Product id: `svix-prototype`, version `0.1.0`, `versionPolicy: explicit`. The run writes `product.yml` after the gate.
 - This bootstrap run still uses the RAVINTIO Zero rules, because the change isn't in place yet. It runs in autonomous mode at standard speed, with this one human gate.
-- Baseline command: `true` until P2 adds `node --test ravintio-north-star/tests/`.
+- Baseline command: `true` until P2 adds `node --test "ravintio-north-star/tests/*.test.mjs"`.
 
 ## Confirmation
 Human confirmed this design before proceeding: yes // Date and Time confirmed: 05 DEC 2026 @ 03:53 PM UTC

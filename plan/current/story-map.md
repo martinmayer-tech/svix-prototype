@@ -25,7 +25,7 @@ summary: "The backbone of activities and steps, with the requirement that covers
 | Continue | Resume the loop after a context reset | US-006 | REQ-006 |
 | Stop | Stop on a real risk or a north-star conflict | US-007 | REQ-007 |
 | Find the pack | Open the pack under `ravintio-north-star/` | US-008 | REQ-008 |
-| Check the pack | Run `node --test ravintio-north-star/tests/` | US-009 | REQ-009 |
+| Check the pack | Run `node --test "ravintio-north-star/tests/*.test.mjs"` | US-009 | REQ-009 |
 | Install the pack | Run setup and get prose-clean output | US-010 | REQ-010 |
 | Install the pack | Read a correct `baselineCommand` comment | US-010 | REQ-010 |
 | Steer the run | Edit the north star mid-run to redirect the agent | none | gap: out of scope |

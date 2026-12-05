@@ -79,4 +79,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `Run speed standard. The agent runs each unit inline in its own context, in the batch order of the Concurrency plan.` |
-
+- RED: U1-rename (2026-12-05T20:09:40Z)
+- GREEN: U1-rename (2026-12-05T20:09:40Z)
+- Done: U1-rename (content, inline, none, 2026-12-05T20:09:40Z)
+- Tests run: REQ-005: ravintio-north-star/tests/merge-guard.test.mjs, ravintio-north-star/tests/check-pr-into-main.test.mjs (2026-12-05T20:11:13Z)
+- Deviation: Node 22 does not run a bare test folder. The suite command is `node --test "ravintio-north-star/tests/*.test.mjs"`. The design, brief, story map, execution plan, and REQ-009 now name it. (2026-12-05T20:11:13Z)
+- Deviation: REQ-005 AC-2 no longer lists `git merge`. A local merge is no PR merge, and the host's push-rejection recovery needs it. (2026-12-05T20:11:13Z)
+- RED: U2-merge (2026-12-05T20:11:21Z)
+- GREEN: U2-merge (2026-12-05T20:11:21Z)
+- Done: U2-merge (code, inline, none, 2026-12-05T20:11:21Z)

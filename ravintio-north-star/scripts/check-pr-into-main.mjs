@@ -2,7 +2,7 @@
 // Exits 1 when a PR into main breaks the branch or commit rule.
 // Usage: node check-pr-into-main.mjs --head-ref name --base ref --head ref [--root dir]
 // Exit codes: 0 passes, 1 breaks the rule, 2 usage or git error.
-// A feat/ head ref passes before any git call: the human squash-merges it.
+// A feat/, claude/, or ccr- head ref passes before any git call: the agent squash-merges it.
 // A chore/ or hotfix/ head ref passes with exactly one commit in base..head.
 // Any other head ref fails. The output holds the head ref and the count only.
 // Reads git only and keeps no state.
@@ -33,7 +33,9 @@ if (opts.base.startsWith('-') || opts.head.startsWith('-')) {
   process.exit(2);
 }
 
-if (opts.headRef.startsWith('feat/')) {
+// Host session branches carry one feature at a time, like feat/ (ADR-0008).
+const SQUASHED_PREFIXES = ['feat/', 'claude/', 'ccr-'];
+if (SQUASHED_PREFIXES.some((p) => opts.headRef.startsWith(p))) {
   console.log(`check-pr-into-main: ${opts.headRef} is a feature branch. Pass (squash-merge it).`);
   process.exit(0);
 }
@@ -56,7 +58,7 @@ try {
 
 if (!allowed) {
   console.error(
-    `check-pr-into-main: ${opts.headRef} (${count} commits) may not target main. Use feat/, chore/ or hotfix/.`,
+    `check-pr-into-main: ${opts.headRef} (${count} commits) may not target main. Use feat/, claude/, ccr-, chore/ or hotfix/.`,
   );
   process.exit(1);
 }

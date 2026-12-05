@@ -31,7 +31,7 @@ As the agent, I squash-merge my PR into `main` after a clean P3 and green CI, so
   - When `merge-guard` reads it
   - Then it exits 0
 - [ ] AC-2: Near misses blocked
-  - Given a rebase merge, a merge commit, a chained command, or `git merge`
+  - Given a rebase merge, a merge commit, a chained command, or a raw API merge call
   - When `merge-guard` reads it
   - Then it exits 2
 - [ ] AC-3: Session branches pass

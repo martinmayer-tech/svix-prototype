@@ -89,7 +89,7 @@ The human wants to give a loose north star for a prototype and leave the build t
 
 | NFR | Target | Measurement |
 |-----|--------|-------------|
-| Test suite time | under 60 s | `node --test ravintio-north-star/tests/` wall clock |
+| Test suite time | under 60 s | `node --test "ravintio-north-star/tests/*.test.mjs"` wall clock |
 | Guard latency | under 1 s per hook call | test timing of `merge-guard.mjs` |
 | Merge safety | 0 agent merges allowed outside the exact squash-merge shapes | `merge-guard` tests |
 
@@ -127,4 +127,4 @@ The human wants to give a loose north star for a prototype and leave the build t
 - [ ] No file in the pack refers to `ravintio-zero/` as a live path
 - [ ] Every agent-made decision in a run has an ADR naming the agent as decider
 - [ ] `merge-guard` allows the agent's squash merge and blocks every other merge
-- [ ] `node --test ravintio-north-star/tests/` passes
+- [ ] `node --test "ravintio-north-star/tests/*.test.mjs"` passes

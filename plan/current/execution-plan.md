@@ -34,7 +34,7 @@ Each file follows the [Requirement Template](../../ravintio-zero/templates/requi
 
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
-| NFR-001 | Performance | Pack test suite time | under 60 s | wall clock of `node --test ravintio-north-star/tests/` |
+| NFR-001 | Performance | Pack test suite time | under 60 s | wall clock of `node --test "ravintio-north-star/tests/*.test.mjs"` |
 | NFR-002 | Performance | Guard latency | under 1 s per hook call | timing assertion in the `merge-guard` tests |
 | NFR-003 | Security | Merge safety | 0 merges allowed outside the two exact shapes | near-miss cases in the `merge-guard` tests |
 
@@ -73,7 +73,7 @@ The repo has no `tests/`, `test/`, or `__tests__/` folder before this run.
 | Hook change: `gate-write`, `check-design` | none found in tests. Setup names them in `setup.sh`, `setup.ps1`, and `setup/claude-code.ps1`. | U5-checks |
 | Hook change: `check-orchestrator-presence`, `auto-trigger-orchestrator` | none found in tests. Setup names them in `setup.sh` and `setup.ps1`. | U4-gates |
 | Output change: resume-detect findings | none found | U5-checks |
-| New test file | `node --test ravintio-north-star/tests/` picks up `*.test.mjs` by its default glob | U2-merge, U5-checks |
+| New test file | `node --test "ravintio-north-star/tests/*.test.mjs"` picks up each `*.test.mjs` file through the quoted glob. Node 22 does not expand a bare folder. | U2-merge, U5-checks |
 
 ## Branch-point reads
 
