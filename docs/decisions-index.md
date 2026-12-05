@@ -20,6 +20,7 @@
 | [ADR-0012](adr/0012-roadmap-context-clear.md) | One-feature roadmap for the context-clear wording | accepted |
 | [ADR-0013](adr/0013-context-hygiene-actions.md) | Context hygiene names agent actions only | accepted |
 | [ADR-0014](adr/0014-roadmap-review-backlog.md) | Four-feature roadmap for the review backlog | proposed |
+| [ADR-0015](adr/0015-ship-step-order.md) | Ship sets the version first and writes post-PR records after the merge | proposed |
 
 ## Status key
 
