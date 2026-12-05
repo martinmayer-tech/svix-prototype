@@ -60,3 +60,7 @@ Each feature cuts `feat/{feature-id}` from `origin/main`. A host with one push b
 ## Superseded By
 
 - None
+
+## Revision
+
+2026-12-05, feature 0000012-deleted-branch-reset, ADR-0016. The `cleanup-branch` CI job deletes the session branch on the PR close event, so the lease push failed after each squash. Step 5 now waits for the close run to end. It then resets the local branch. A remote branch that exists gets the lease push. A deleted one gets a push with `-u` and no force.

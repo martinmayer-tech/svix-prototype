@@ -32,6 +32,8 @@ The files in `plan/` and `docs/` carry all run state. The agent commits every ar
 
 Ship sets the version while `plan/current/design.md` exists, then archives the run. After the squash, the north-star skill makes one commit with the shipped row, the CI duration, and the changelog PR link. CI therefore runs once per PR head.
 
+The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then pushes the reset branch again.
+
 ## Data Ownership
 
 | Data Store | Owner | Consumers |
