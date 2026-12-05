@@ -108,11 +108,13 @@ Do this before any push, so no PR carries the sentinels.
 
 <!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. A breach does not stop ship. PR bodies carry no AI attribution. Leave out `Generated with [Claude Code]` lines (with or without a robot emoji), `Co-Authored-By:` lines that name an AI tool, and `Claude-Session:` lines or claude.ai/code session links.
 
-<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it. If it fails, remove the attribution lines and rerun. If it still fails, stop:
+<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it, with no `--head-ref`. If it fails, remove the attribution lines and rerun. If it still fails, stop:
 
 ```
 P4 Ship: Blocked: attribution line in the PR body.
 ```
+
+<!-- rule: shp-pr-host-footer --> A cloud host appends a footer to the PR body after the create call. CI allows that exact footer on a `claude/` or `ccr-` head (ADR-0011). Don't try to remove it.
 
 <!-- rule: orc-ship-pr-credential-scan --> Also scan the PR body for credential patterns, such as `ghp_`, `github_pat_`, `AKIA`, `sk-`, `xox`, and `-----BEGIN` private-key headers. If one matches, stop, and never print the value:
 

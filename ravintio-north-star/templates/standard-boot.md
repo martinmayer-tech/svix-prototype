@@ -19,7 +19,7 @@ At session start, load the `ravintio-north-star` skill. It reads the north star 
 ## Operational Directives
 
 - **Be succinct:** Minimal prose. Format answers in markdown with brevity.
-- **Commit messages and PR descriptions:** Never add `Co-Authored-By`, `Generated with [Claude Code]`, `Claude-Session:`, or any AI attribution. The `commit-msg` hook is **blocking**: it rejects AI attribution, affirmatory language, and >72-char subjects. Follow `ravintio-north-star/standards/commit-standards.md`.
+- **Commit messages and PR descriptions:** Never add `Co-Authored-By`, `Generated with [Claude Code]`, `Claude-Session:`, or any AI attribution. The `commit-msg` hook is **blocking**: it rejects AI attribution, affirmatory language, and >72-char subjects. Follow `ravintio-north-star/standards/commit-standards.md`. A cloud host may append its own footer to a PR body. CI allows only that footer, and only on a cloud session branch (ADR-0011).
 - **Do not invent APIs:** Only call endpoints that explicitly exist in the provided OpenAPI interfaces.
 
 ## Hook Enforcement

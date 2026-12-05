@@ -56,3 +56,4 @@ Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the h
 - ADR-0008: feature branches, and host session branches with a reset.
 - ADR-0009: stops only for real risks or a north-star conflict.
 - ADR-0010: the loop ends with a report.
+- ADR-0011: CI allows the host PR footer on cloud session branches only.

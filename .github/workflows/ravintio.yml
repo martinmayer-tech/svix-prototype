@@ -40,9 +40,11 @@ jobs:
       - name: Check PR description for attribution
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.txt"
-          node ravintio-north-star/scripts/check-attribution.mjs "$RUNNER_TEMP/pr-body.txt"
+          # A cloud session head ref allows only the host footer (ADR-0011).
+          node ravintio-north-star/scripts/check-attribution.mjs --head-ref "$HEAD_REF" "$RUNNER_TEMP/pr-body.txt"
 
       - name: Check the backlog index
         run: node ravintio-north-star/scripts/backlog-index.mjs --check
