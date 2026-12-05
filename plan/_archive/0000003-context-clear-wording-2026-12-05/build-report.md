@@ -22,6 +22,8 @@
 - P2: `block-forced-add` blocked a `git add` with a shell variable. Avoidable: the ship skill already says to write literal paths.
 - P4: `docs-check ship` flagged `docs/architecture-overview.md`. P2 judged it unaffected, but its manifest triggers on any skill change. Avoidable: run `docs-check ship` at the end of P2.
 
+- P4: `gate-write` blocked the version bump after the archive. Not avoidable from the run: the ship step order causes it. Backlog 0000004 tracks it.
+
 ## Stops
 
 Stops: none. Rework: none.
