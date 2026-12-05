@@ -42,10 +42,10 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.txt"
-          node ravintio-zero/scripts/check-attribution.mjs "$RUNNER_TEMP/pr-body.txt"
+          node ravintio-north-star/scripts/check-attribution.mjs "$RUNNER_TEMP/pr-body.txt"
 
       - name: Check the backlog index
-        run: node ravintio-zero/scripts/backlog-index.mjs --check
+        run: node ravintio-north-star/scripts/backlog-index.mjs --check
 
       - name: Fail on a committed ignored file
         run: |
@@ -73,7 +73,7 @@ jobs:
       - name: Check the branch and commit count
         env:
           HEAD_REF: ${{ github.head_ref }}
-        run: node ravintio-zero/scripts/check-pr-into-main.mjs --head-ref "$HEAD_REF" --base origin/main --head "origin/$HEAD_REF"
+        run: node ravintio-north-star/scripts/check-pr-into-main.mjs --head-ref "$HEAD_REF" --base origin/main --head "origin/$HEAD_REF"
 
   # Deletes the head branch of a merged PR (0000355 ADR-003). It holds the
   # only pull request write scope, runs no PR code, and has no checkout. It
@@ -120,12 +120,12 @@ jobs:
           persist-credentials: false
 
       - name: Check prose against the baseline
-        run: node ravintio-zero/scripts/prose-check.mjs check
+        run: node ravintio-north-star/scripts/prose-check.mjs check
 
       - name: Check the baseline did not rise
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: node ravintio-zero/scripts/prose-check.mjs diff --base "origin/$BASE_REF"
+        run: node ravintio-north-star/scripts/prose-check.mjs diff --base "origin/$BASE_REF"
 
       - name: Check the living docs against their manifests
-        run: node ravintio-zero/scripts/docs-check.mjs check
+        run: node ravintio-north-star/scripts/docs-check.mjs check
