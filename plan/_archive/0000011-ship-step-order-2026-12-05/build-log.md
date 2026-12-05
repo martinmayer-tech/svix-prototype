@@ -138,3 +138,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Self-corrections | `3` |
 | Phases skipped | `none` |
 - Step 4: version-files set 0.3.0 wrote product.yml with no gate-write block, under the new order. (2026-12-05T23:50:02Z)
+- CI duration: 9s (run 47584584495, 2026-12-05T23:51:43Z)
+- Merged: PR #6 (2026-12-05T23:51:43Z)
