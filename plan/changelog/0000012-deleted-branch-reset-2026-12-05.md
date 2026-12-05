@@ -2,7 +2,7 @@
 
 **Feature:** Deleted branch reset
 **Version:** 0.4.0
-**PR:** pending
+**PR:** [#7](https://github.com/martinmayer-tech/svix-prototype/pull/7)
 
 ## What changed
 
