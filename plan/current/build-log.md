@@ -69,8 +69,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T23:53:43Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T23:54:13Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -84,3 +84,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-docs (2026-12-05T23:54:03Z)
 - Done: U2-docs (content, inline, none, 2026-12-05T23:54:03Z)
 - Tests run: REQ-001: ravintio-north-star/tests/north-star.test.mjs (2026-12-05T23:54:03Z)
+- Tests run: full suite: 93 passed, 0 failed (2026-12-05T23:54:13Z)
+- Complete: P2 (2026-12-05T23:54:13Z)
