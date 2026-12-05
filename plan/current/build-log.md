@@ -1,0 +1,44 @@
+---
+title: "Build Log - 0000013-check-automation"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000013-check-automation
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000013-check-automation` |
+| Pipeline start | `2026-12-05T23:56:33Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T23:56:33Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h, pushed again with -u after PR 7.` |
+
+- Track: light. The row changes one script and two phase skills. (2026-12-05T23:56:33Z)
+- Context hygiene: every artifact of 0000012 is in git. The run continues. (2026-12-05T23:56:33Z)
+- Baseline: 93 tests, 93 pass, 0 fail, in a clean clone. The agent wrote the baseline file by hand. This row fixes that step.
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds four runs.
+- Version: 0.4.0 to 0.5.0, a minor bump.
+- Backlog 0000005 and 0000007: pulled in. They are this row. (2026-12-05T23:56:33Z)
+- Backlog 0000008, 0000009, 0000010: left for row 5. (2026-12-05T23:56:33Z)
