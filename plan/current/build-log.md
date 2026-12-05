@@ -88,3 +88,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2-merge (2026-12-05T20:11:21Z)
 - GREEN: U2-merge (2026-12-05T20:11:21Z)
 - Done: U2-merge (code, inline, none, 2026-12-05T20:11:21Z)
+- RED: U3-skill (2026-12-05T20:12:25Z)
+- GREEN: U3-skill (2026-12-05T20:12:25Z)
+- Done: U3-skill (content, inline, none, 2026-12-05T20:12:25Z)
+- Tests run: REQ-001, REQ-002, REQ-006: ravintio-north-star/tests/north-star.test.mjs (2026-12-05T20:12:25Z)
