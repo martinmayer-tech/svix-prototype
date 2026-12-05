@@ -1,7 +1,7 @@
 ---
 title: "ADR 0013: Context hygiene names agent actions only"
 summary: "At each context bookend the agent commits every artifact and continues. It never clears, compacts, or asks the human to clear context."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.2.0"
 ---

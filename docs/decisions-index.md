@@ -17,8 +17,8 @@
 | [ADR-0009](adr/0009-exception-stops.md) | Exception stops and the north-star conflict | accepted |
 | [ADR-0010](adr/0010-loop-end.md) | Loop end and final report | accepted |
 | [ADR-0011](adr/0011-host-pr-footer.md) | Host PR footer on cloud session branches | accepted |
-| [ADR-0012](adr/0012-roadmap-context-clear.md) | One-feature roadmap for the context-clear wording | proposed |
-| [ADR-0013](adr/0013-context-hygiene-actions.md) | Context hygiene names agent actions only | proposed |
+| [ADR-0012](adr/0012-roadmap-context-clear.md) | One-feature roadmap for the context-clear wording | accepted |
+| [ADR-0013](adr/0013-context-hygiene-actions.md) | Context hygiene names agent actions only | accepted |
 
 ## Status key
 

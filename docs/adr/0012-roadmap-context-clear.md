@@ -1,7 +1,7 @@
 ---
 title: "ADR 0012: One-feature roadmap for the context-clear wording"
 summary: "The test north star becomes one roadmap row that rewords the context hygiene rules. Backlog 0000002 stays out."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
