@@ -35,21 +35,16 @@ Begin every reply in an active run with the time and a prefix. Use the form `hh:
 | `P2 Implement:` | Implement |
 | `P3 Validate:` | Validate and accept |
 | `P4 Ship:` | Ship |
-| `I-A Chart:` | Initiative chart stage |
-| `I-B Activate:` | Initiative activate stage |
-| `I-C Run:` | Initiative run stage |
-| `I-D Advance:` | Initiative advance stage |
-| `I-E Delivery:` | Initiative delivery stage |
 
-Use `Supervise:` for out-of-phase work. Examples are supervising a driver, filing backlog entries, and answering questions during another session's step. It takes the same status form, as in `Supervise: Complete: {one-liner}`.
+Use `Supervise:` for out-of-phase work. Examples are filing backlog entries and answering questions outside a run. It takes the same status form, as in `Supervise: Complete: {one-liner}`.
 
 **Reporting rule.** A reply reports results, deviations, failures, and decisions the human must make. A reply never states that the agent followed a standing rule. The exception is a rule that blocked an action or a rule the agent departed from.
 
-**Actor names.** A reply names each actor by role, such as "the human", "the agent", or "step 45". A reply never uses "I" or "you".
+**Actor names.** A reply names each actor by role, such as "the human" or "the agent". A reply never uses "I" or "you".
 
 ## Worktrees
 
-A human session works on a `feat/` branch in the main working tree, with no worktrees. The driver may use `plan/.initiative-worktrees/`.
+A session works on a `feat/` or `hotfix/` branch in the main working tree, with no worktrees.
 
 ## Commit Granularly, Continuously
 

@@ -47,7 +47,7 @@
 ## Dependencies
 - Upstream: {list}
 - Downstream: {list}
-- Approved dependencies: {each library or service the feature may add, or none. In an initiative step, copy the step's rows from initiative.md}
+- Approved dependencies: {each library or service the feature may add, or none.}
 
 ## Active Skills
 {List of capability skills available for this run, or "None"}

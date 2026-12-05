@@ -5,13 +5,12 @@
 //   --file  the manifest to read. Default product.yml in the current folder.
 //
 // If the manifest holds a `baselineCommand` key, the script prints its value and
-// exits 0. If the file or the key is absent, it prints the pack suite command
-// and exits 0. A blank value, or a value over 1000 characters, prints one line
+// exits 0. If the file or the key is absent, it prints one line to stderr and
+// exits 3, so the caller asks the human for the command. A blank value, or a value over 1000 characters, prints one line
 // to stderr and exits 1. The script prints the value and runs nothing.
 
 import fs from 'node:fs';
 
-const DEFAULT = 'RAVINTIO_TEST_QUIET=1 bash ravintio-zero/tests/run-tests.sh';
 const MAX = 1000;
 
 function fail(message) {
@@ -31,8 +30,8 @@ try { text = fs.readFileSync(file, 'utf8'); } catch { /* an absent file means no
 
 const match = text.match(/^baselineCommand:[ \t]*(.*)$/m);
 if (!match) {
-  console.log(DEFAULT);
-  process.exit(0);
+  process.stderr.write(`baseline-command: no baselineCommand key in ${file}\n`);
+  process.exit(3);
 }
 
 let value = match[1].replace(/\r$/, '').trim();

@@ -22,7 +22,7 @@ if [ "${1:-}" = "archetype" ]; then
   exec node "$SCRIPT_DIR/scripts/archetype.mjs" "$@" --root "$PROJECT_ROOT"
 fi
 
-VALID_TOOLS="claude-code codex"
+VALID_TOOLS="claude-code"
 STRICT_ORCHESTRATOR=false
 NO_WRITING_STYLE=false
 
@@ -1647,7 +1647,7 @@ print_help() {
   echo "                               A re-run without a strict flag keeps strict mode as it is."
   echo "  --no-strict-orchestrator     Remove plan/.orchestrator-strict and turn strict mode off."
   echo "  --no-writing-style           Skip the writing standard install: no Claude Code output"
-  echo "                               style and outputStyle setting, no Codex AGENTS.md section."
+  echo "                               style and outputStyle setting."
   echo "  --doctor                     Check the install and name each problem. Exits 1 on a problem."
   echo "  --update <source>            Copy a newer pack from <source>, commit it, and rerun setup"
   echo "                               with the flags in plan/state/<tool>.md."
@@ -1728,7 +1728,7 @@ esac
 for old_folder in "planifest-zero" "planifest-overrides"; do
   if [ -e "$PROJECT_ROOT/$old_folder" ] || [ -L "$PROJECT_ROOT/$old_folder" ]; then
     echo "! Error: found the old folder $old_folder/ in this project." >&2
-    echo "  Run ravintio-zero/migrations/migrate-ravintio-rename.sh first, then rerun setup." >&2
+    echo "  Rename it to its ravintio- name first, then rerun setup." >&2
     exit 1
   fi
 done

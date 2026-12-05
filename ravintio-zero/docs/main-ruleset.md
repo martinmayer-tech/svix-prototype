@@ -1,27 +1,24 @@
 ---
 title: "Main ruleset"
-summary: "The GitHub ruleset on main that allows only the merge commit method."
+summary: "The GitHub ruleset on main: squash merges only, and a required squash-before-main check."
 status: "active"
-version: "0.45.0"
+version: "0.1.0"
 ---
 # Main ruleset
 
-The `main` branch accepts only the merge commit method. A squash merge into `main` drops the step tags from reachable history.
+The `main` branch accepts only the squash merge method. Each feature lands on `main` as one commit.
 
 ## Ruleset
 
-Create a GitHub ruleset that targets `main`. In its pull request rule, set the allowed merge methods to **Merge** only.
+Create a GitHub ruleset that targets `main`. In its pull request rule, set the allowed merge methods to **Squash** only.
 
 | Branch | Allowed merge methods |
 |--------|-----------------------|
-| `main` | merge commit |
-| `initiative/**` | squash stays allowed |
-
-Coordinator and feature PRs land on `initiative/**` branches by squash. Do not apply the merge commit rule to those branches.
+| `main` | squash |
 
 ## Branches that may target main
 
-Only `initiative/*`, `chore/*`, and `hotfix/*` branches may target `main`. A `feat/*` branch never targets `main` and lands on an initiative branch instead. The CI job `squash-before-main` fails any other PR into `main`. It also fails a `chore/*` or `hotfix/*` PR with more than one commit. The agent never merges a PR into `main`.
+Only `feat/*`, `chore/*`, and `hotfix/*` branches may target `main`. The CI job `squash-before-main` fails a PR from any other branch. It also fails a `chore/*` or `hotfix/*` PR with more than one commit. A `feat/*` PR may hold many commits, because the squash merge folds them into one. The agent never merges a PR into `main`.
 
 The human also sets `squash-before-main` as a required status check on `main`. An optional check only advises.
 

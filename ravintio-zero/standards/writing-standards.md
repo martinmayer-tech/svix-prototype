@@ -8,7 +8,7 @@ version: "0.1.0"
 
 Write all user-facing prose to the [Google developer documentation style guide](https://developers.google.com/style). That covers replies, reports, README files, plans, commit messages, and code comments. This file is a variant of that guide. Where the two conflict, this file wins.
 
-Setup generates two outputs from this file. For Claude Code, it writes the `style-rules` region into `.claude/output-styles/ravintio-writing.md`. For Codex, it writes the `summary` region into `AGENTS.md`. Text outside the two regions never reaches those outputs. Edit the regions to change what an agent reads. Pass `--no-writing-style` to setup to skip both outputs.
+Setup generates one output from this file. For Claude Code, it writes the `style-rules` region into `.claude/output-styles/ravintio-writing.md`. Text outside that region never reaches the output. Edit the region to change what an agent reads. Pass `--no-writing-style` to setup to skip the output.
 
 Code, SQL, and data values are out of scope. The rules govern prose.
 

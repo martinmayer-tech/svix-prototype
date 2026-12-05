@@ -29,13 +29,11 @@ Conventions for every downstream phase:
 - <!-- rule: phase-context-estimate --> If the host reports none, give a stated estimate, labelled as an estimate.
 - <!-- rule: phase-context-clear --> If the size passes about 150,000 tokens, recommend `/clear` or a new session before the next phase. The `plan/current/` artifacts carry the state, so a clear loses none. Tell the human to start the new session and let Resume Detection continue from the build log.
 - <!-- rule: phase-context-advisory --> The statement is advisory. It never blocks, delays, or skips a gate.
-- <!-- rule: phase-context-autonomous --> An autonomous run or an initiative step does not report context size. Each initiative step already starts a fresh session.
+- <!-- rule: phase-context-autonomous --> An autonomous run does not report context size.
 
 <!-- rule: phase-before-p2 --> **Before P2:** check the declared stack against installed capability skills and recommend loading relevant ones. Then apply subagent decomposition for every requirement. Consult `## Skill Map` in `design.md` for the best-fit skill, select the model tier, and dispatch per the dispatch standards below.
 
 <!-- rule: phase-after-p4 --> **After P4:** apply the Context Hygiene reset so the next session starts cold.
 
-<!-- rule: phase-merge-human-only --> **Merge is human-only.** Merging into `main` stays human-only in every run mode, and the agent never commits to `main`. The one exception is `gh pr merge --squash` for the agent's own feature PR into `initiative/*`, after a clean P3 and green CI. The `merge-guard` hook enforces it. See `ravintio-zero/standards/roadmap-standards.md`.
-
-<!-- rule: phase-merge-step-queue-only --> A step session with `RAVINTIO_INITIATIVE_QUEUE=1` never merges, because only the merge queue merges a step PR. `merge-guard` blocks the merge there.
+<!-- rule: phase-merge-human-only --> **Merge is human-only.** Merging into `main` stays human-only in every run mode, and the agent never commits to `main`. The `merge-guard` hook enforces it.
 

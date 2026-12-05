@@ -49,14 +49,9 @@ Messages are objective and scope-focused. Prohibited:
 - Phrases that confirm rather than describe
 - Contradictory messaging: describing a change then reversing it in the same message. One atomic commit, one clear description.
 
-### 5. Initiative commit titles
+### 5. Squash commit titles
 
-A squash commit on an initiative branch uses one of two forms:
-
-- <!-- rule: rm-commit-step-form --> A step commit: `{feature-id}: {Feature title} (#{n})`, with the 7-digit feature id and the `Title` column of the step.
-- <!-- rule: rm-commit-chore-form --> The one chore commit: `{initiative-id}: Initiative admin (#{n})`.
-
-The other rules in this file apply to every commit that is not an initiative squash.
+- <!-- rule: rm-commit-step-form --> The squash commit of a feature PR on `main`: `{feature-id}: {Feature title} (#{n})`, with the 7-digit feature id.
 
 ### 6. Body (optional)
 

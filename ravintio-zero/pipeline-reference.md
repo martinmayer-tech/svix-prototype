@@ -35,28 +35,13 @@ Status messages use one form: `{prefix} {Status}: {one-liner}`. The status is St
 - Blocked: `P0 Discovery: Blocked: {specific gap}`. Use it for an exception stop only.
 - Skipped: `P3 Validate: Skipped: {reason}`
 
-Initiative stages use five more prefixes. They use the same `{prefix} {Status}: {one-liner}` form.
-
-| Prefix | Stage | What the agent is doing |
-|--------|-------|-------------------------|
-| `I-A Chart:` | Chart | Planning an initiative with the human and taking their confirmation |
-| `I-B Activate:` | Activate | Cutting the initiative branch, writing the active initiative, and offering the driver |
-| `I-C Run:` | Run | Running one initiative step through P0 to P4 |
-| `I-D Advance:` | Advance | Handing the step PR to the merge queue, which merges it into the initiative branch and tags it |
-| `I-E Delivery:` | Delivery | Archiving the initiative and raising the initiative PR to `main` |
-
-- Starting a step: `I-C Run: Starting: {step}`
-- Blocked: `I-B Activate: Blocked: {failed check}`
-
-I-A to I-E are stage letters, not phase numbers. The pipeline still has exactly five phases, P0 to P4.
-
 If you see a `Resuming` message at the start of a session, the orchestrator found existing artifacts in `plan/current/` and continues where it stopped.
 
 ---
 
 ## Skills
 
-Sixteen skills drive the pipeline.
+Nine skills drive the pipeline.
 
 | Skill | Role |
 |-------|------|
@@ -64,18 +49,11 @@ Sixteen skills drive the pipeline.
 | `ravintio-plan` | Plan phase: requirements, scope, risk register, glossary, ADRs |
 | `ravintio-implement` | Implement phase: dispatches the TDD trio per requirement and writes the documentation |
 | `ravintio-validate-and-accept` | Validate-and-accept phase: CI checks, security review, acceptance gate or PR evidence |
-| `ravintio-ship` | Ship phase: changelog, archive, build assessment, tag, PR |
+| `ravintio-ship` | Ship phase: changelog, archive, build assessment, version, PR |
 | `ravintio-test-writer` | TDD red: writes one failing test per requirement and confirms RED |
 | `ravintio-implementer` | TDD green: writes the minimum code to make that test pass |
 | `ravintio-refactor` | TDD refactor: improves quality while all tests stay passing |
 | `ravintio-loop-runner` | Canonical loop mechanics: state files, stop rules, escalation format |
-| `ravintio-optimise-agent` | Reviews skills for superfluous content, one suggestion at a time |
-| `ravintio-migrator` | Applies pending pack migrations interactively |
-| `ravintio-refresh-setup` | Re-runs setup with the flags currently in effect |
-| `ravintio-file-backlog` | Files one uncommitted backlog entry in another repo |
-| `ravintio-postmortem` | Writes one blameless postmortem per failed CI run, Blocked stop, or reworked requirement, with a corrective, preventive, and detective row, and files its actions |
-| `ravintio-retrospective` | Writes one blameless retrospective per shipped run and per delivered initiative, and files its changes |
-| `ravintio-initiative` | Coordinates an initiative from chart to delivery in the human's session, reports progress, and never runs a step |
 
 `ravintio-implement` dispatches the TDD trio (`ravintio-test-writer`, `ravintio-implementer`, `ravintio-refactor`) once per requirement. After GREEN and refactor, the improvement loop runs up to 2 cycles per requirement and records an `Improve:` marker for each.
 
@@ -100,7 +78,7 @@ It writes `gated` or `autonomous` to `plan/.run-mode` and logs the choice in the
 Both modes stop with a `Blocked:` message on five escalations:
 
 - A requirement or check still fails after 5 attempts.
-- Implement needs a schema change. In an initiative step, a change that matches a chart-approved additive row does not stop.
+- Implement needs a schema change.
 - The security review finds an unmitigated critical or high issue.
 - A push or `gh pr create` fails.
 - A possible credential appears in a file the run will commit, or in the PR body.
@@ -111,7 +89,7 @@ The phase skills are the single source for gate behaviour. Merging the PR is hum
 
 ### Run speed
 
-After the run mode, the orchestrator asks for a run speed and writes `standard` or `fast` to `plan/.run-speed`. A missing or unknown value counts as `standard`. An initiative step takes the speed from the initiative's `**Speed:**` field.
+After the run mode, the orchestrator asks for a run speed and writes `standard` or `fast` to `plan/.run-speed`. A missing or unknown value counts as `standard`.
 
 - **Standard**: each phase applies its own parallelism rules.
 - **Fast**: each phase dispatches the units in its `### Fast batch` list, each batch in one message.
@@ -126,8 +104,7 @@ Ship is the terminal phase. It runs three steps in order.
 
 1. **Archive.** Ship writes the changelog entry to `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`, then archives `plan/current/` to `plan/_archive/{feature-id}-{date}/` and clears it. Ship deletes the orchestrator sentinel last, after the archive completes.
 2. **Build assessment.** An assessment sub-agent reads the archived `build-log.md` and produces a structured efficiency report at `plan/_archive/{feature-id}-{date}/build-report.md`.
-3. **Tag and PR.** The agent reads the version from `component.yml`, checks the PR body for attribution lines, then raises the PR. It creates no tag. After the human merges, the CI `release-tag` job tags the merge commit on `main` with `v{version}`. In a gated run, it first asks the human whether to push and raise the PR or output a PR description for manual use. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent skips the prompt and outputs a PR description directly.
-   - **Initiative step.** When `plan/current-initiative/initiative.md` has `status: active`, the order differs. The agent raises the PR with `--base initiative/{id}-{slug}` and waits for green CI. P4 sets no version. The merge queue sets the version, squash-merges, then tags the squash commit and pushes the tag. Under the concurrent driver the step writes its PR number to its control folder and ends, and the driver runs the queue. After the last step, I-E Delivery archives the initiative and raises one PR to `main` that asks for a merge commit. The agent never merges that PR. See the ship skill's Initiative steps section.
+3. **Version and PR.** The agent sets the version in the files listed in `ravintio-zero/version-files.txt`, checks the PR body for attribution lines, then raises the PR. It creates no tag. The human squash-merges the PR. In a gated run, it first asks the human whether to push and raise the PR or output a PR description for manual use. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent skips the prompt and outputs a PR description directly.
 
 ### Build Log
 
@@ -213,7 +190,6 @@ The setup script activates RAVINTIO's **Progressive Guardrail System**, a three-
 | **1: Advisory pre-commit** | Every local commit | Checks whether code was staged without docs. Prints a warning if so. Commit **succeeds** regardless. |
 | **2: Branch pre-push** | Every `git push` | Checks the cumulative branch diff. Push **fails** if `src/` was changed with no corresponding update to `plan/`, `docs/`, or `component.yml`. |
 | **3: CI/CD pipeline** | Every pull request | Same check in GitHub Actions. Blocks the merge button if the rule is violated. Also fails a PR description that holds an AI attribution line. |
-| **Release tag** | Every push to `main` or `master` | The `release-tag` job tags the merge commit with `v{version}`. |
 
 One parity check applies to every diff. There is no relaxed rule for any commit prefix.
 
@@ -266,7 +242,7 @@ Ship complete       → plan/.orchestrator-active deleted (final cleanup step)
 For an in-project target, `gate-write` runs these checks:
 
 1. A write to `plan/current/` needs the `plan/.orchestrator-active` sentinel. The feature brief and the always-permitted basenames skip this check.
-2. A path under `plan/` (including `plan/backlog/` and `plan/roadmap/`) or `docs/`, or an always-permitted basename, passes.
+2. A path under `plan/` (including `plan/backlog/`) or `docs/`, or an always-permitted basename, passes.
 3. For every other path, `plan/current/design.md` must exist.
 4. The target path must sit under a component path declared in the design's `## Component Paths` section.
 
@@ -353,7 +329,7 @@ In retrofit mode, discovery includes a codebase scan before coaching. The orches
 
 ### Re-run setup after update
 
-Pass the same flags you used during initial setup. Re-running is idempotent. It overwrites generated copies, prunes retired skills, and writes the setup-flags record to `plan/state/{tool}.md`. If a pre-relocation record for the tool still exists under `ravintio-overrides/`, setup removes it inline and otherwise leaves `ravintio-overrides/` alone. The `ravintio-refresh-setup` skill can reconstruct the flags in effect from `plan/state/{tool}.md` and re-run setup for you.
+Pass the same flags you used during initial setup. Re-running is idempotent. It overwrites generated copies, prunes retired skills, and writes the setup-flags record to `plan/state/{tool}.md`. If a pre-relocation record for the tool still exists under `ravintio-overrides/`, setup removes it inline and otherwise leaves `ravintio-overrides/` alone. `setup.sh claude-code --update {pack folder}` reruns setup with the flags in `plan/state/{tool}.md`.
 
 ```bash
 # macOS / Linux
@@ -364,20 +340,6 @@ Pass the same flags you used during initial setup. Re-running is idempotent. It 
 # Windows (PowerShell)
 .\ravintio-zero\setup.ps1 claude-code
 ```
-
-### Check for pending migrations
-
-After pulling a new version of `ravintio-zero/`, check for pending migrations before starting a new pipeline run:
-
-```bash
-ls ravintio-zero/migrations/*.md 2>/dev/null
-```
-
-```powershell
-Get-ChildItem ravintio-zero/migrations/*.md
-```
-
-The orchestrator compares that list with the ledger `plan/state/migrations.md`. It invokes `ravintio-migrator` for a migration that has no `done` row and whose condition holds. The orchestrator reports a migration that does not apply once per pack version. You do not need to run migrations manually.
 
 ---
 

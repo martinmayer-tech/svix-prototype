@@ -85,7 +85,7 @@ function main() {
     }
     const env = { ...process.env };
     let cmd = opts.command;
-    if (!cmd.length) { cmd = ['bash', 'ravintio-zero/tests/run-tests.sh']; env.RAVINTIO_TEST_QUIET = '1'; }
+    if (!cmd.length) { process.stderr.write('clean-clone-test: no command given after --\n'); return 2; }
     const res = spawnSync(cmd[0], cmd.slice(1), { cwd: clone, env, stdio: 'inherit' });
     code = res.status === null ? 1 : res.status;
   } finally {

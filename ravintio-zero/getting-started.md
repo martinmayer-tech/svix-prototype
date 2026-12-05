@@ -34,7 +34,6 @@ These are the core working directories:
   - `plan/_archive/` holds completed runs, filed at ship.
   - `plan/changelog/` holds one change record per feature (`{feature-id}-{YYYY-MM-DD}.md`).
   - `plan/backlog/` holds deferred items.
-  - `plan/roadmap/` holds draft initiatives, and `plan/current-initiative/` holds the one active initiative. See [roadmap-standards.md](standards/roadmap-standards.md).
 - `src/` holds component source code, tests, and component manifests (`component.yml`).
 - `docs/` holds the living repository documentation, always current. It includes the component registry and dependency graph.
 - `ravintio-overrides/` holds your customisations: project instructions, capability skills, setup config, and library standards. Setup never overwrites it. See [project-operations.md, Customising](project-operations.md#customising-with-ravintio-overrides).
@@ -43,7 +42,7 @@ See [feature-structure.md](../plan/feature-structure.md) for the full layout.
 
 ### 3. Run the setup script
 
-Setup supports two tool targets, `claude-code` and `codex`.
+Setup supports one tool target, `claude-code`.
 
 #### Basic setup
 
@@ -73,17 +72,6 @@ Setup removes skills that you place straight into `.claude/skills/`. Keep your o
 
 To see every flag, run `./ravintio-zero/setup.sh --help`.
 
-#### Codex setup
-
-To install for Codex, run `./ravintio-zero/setup.sh codex` or `.\ravintio-zero\setup.ps1 codex`. Setup installs:
-
-- Skill folders into `.agents/skills/`, which Codex scans from the working directory up to the repo root.
-- The `AGENTS.md` boot file.
-- The `merge-guard` hook in `.codex/hooks.json`, with its scripts in `.codex/hooks/enforcement/`.
-- The git hooks and the orchestrator sentinel machinery, as for Claude Code.
-
-Codex runs only the `merge-guard` hook. Setup prints the active and fallback hooks. `AGENTS.md` states each fallback rule as an instruction. Run `/hooks` in Codex to review and trust the project hook. Until you trust it, Codex skips `merge-guard`, including in `codex exec`.
-
 #### Check, update, and remove
 
 | Task | Command |
@@ -95,7 +83,7 @@ Codex runs only the `merge-guard` hook. Setup prints the active and fallback hoo
 
 Doctor exits 1 and names each problem. Update copies the pack from a local folder, commits the new pack files, and runs setup again with the flags in `plan/state/claude-code.md`. Uninstall removes only what setup wrote, keeps your own files and your `plan/` records, and refuses while a run is active.
 
-A re-run without a strict flag keeps strict mode as it is. The pack facts file, `ravintio-zero/pack-facts.json`, lists the flags, hooks, and skills in one place.
+A re-run without a strict flag keeps strict mode as it is.
 
 → **Git guardrails and the orchestrator sentinel** come on automatically with setup. See [project-operations.md](project-operations.md) for how they work and how to enable strict mode.
 
@@ -122,8 +110,6 @@ Feature brief: plan/current/feature-brief.md
 
 The orchestrator runs discovery: it assesses your brief, coaches you through any gaps, and produces a confirmed design. It then asks how the agent should run P1 to P4. Gated stops for you at the end of each phase. Autonomous runs to a raised PR and stops only for escalations.
 
-To chain several features, ask the orchestrator to chart an initiative. You approve it once, and a driver script runs each step. See [roadmap-standards.md](standards/roadmap-standards.md).
-
 Every change takes this route. A small change is a small run, not a different pipeline.
 
 ---
@@ -149,7 +135,6 @@ On Windows, run `.\ravintio-zero\setup.ps1 claude-code`. Then run the same comma
 | Shelve a change and return to `main` | `park`. The orchestrator pushes the branch and raises a chore PR that files a parked backlog entry. |
 | Skip a phase | `skip {phase}`. The orchestrator records the skip in `plan/current/.skips`. |
 | Check the install | `./ravintio-zero/setup.sh claude-code --doctor` |
-| Find a pack fact | Read `ravintio-zero/pack-facts.json` |
 
 If a hook blocks an action, its message names the next step. For the rules behind each hook, see [hook-enforcement.md](standards/hook-enforcement.md).
 

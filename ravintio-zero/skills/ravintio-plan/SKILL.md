@@ -87,7 +87,7 @@ Read this file before you act on its topic.
 
 ## Test impact scan
 
-<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in the reference file that the run triggers, grep `ravintio-zero/tests/` and the repo's own test folders. Take those folders from the stack declaration, or use `tests/`, `test/`, and `__tests__/`. List every match under `## Test impact` in the execution plan, in the unit that edits the file. For each test you list, grep `ravintio-zero/tests/regression/` for a file with the same name, and list the match. Read `references/test-impact-causes.md` for the causes and what to grep for each.
+<!-- rule: piv-plan-impact-scan --> Run this scan before you write the execution plan. For each cause in the reference file that the run triggers, grep the repo's own test folders. Take those folders from the stack declaration, or use `tests/`, `test/`, and `__tests__/`. List every match under `## Test impact` in the execution plan, in the unit that edits the file. Read `references/test-impact-causes.md` for the causes and what to grep for each.
 
 <!-- rule: piv-plan-impact-none-found --> If a grep matches nothing, write `none found` in the row.
 
@@ -131,7 +131,7 @@ A decision needs an ADR when it meets any of these criteria:
 - **Costly to reverse** - database engine, ORM, auth strategy.
 - **Crosses components** - sync vs async communication, shared types, event schema.
 - **Constrains future work** - deployment topology, provider lock-in, data partitioning.
-- **Deviates from the declared stack** - any library or compute model not in the design. A library or service that is not on the approved list also takes the dependency exception stop. The list is the `Approved dependencies` field of `design.md` in a gated run and the `## Dependencies` table of `initiative.md` in an initiative step. This applies in every run mode.
+- **Deviates from the declared stack** - any library or compute model not in the design. A library or service that is not on the approved list also takes the dependency exception stop. The list is the `Approved dependencies` field of `design.md`. This applies in every run mode.
 - **Security trade-off** - session storage, token expiry, CORS configuration.
 - **Data ownership assignment** - every data ownership mapping gets an ADR.
 
@@ -150,11 +150,9 @@ The plan phase ends at one human gate. Before presenting the gate summary:
 
 1. <!-- rule: oa-plan-consistency-check --> Run `node ravintio-zero/scripts/consistency-check.mjs` over the artifact set.
 2. Fix what it flags and re-run until clean. This mechanical check is mandatory.
-3. <!-- rule: shp-plan-human-settings-check --> If `plan/current-initiative/initiative.md` exists, run `node ravintio-zero/scripts/human-settings-check.mjs`. On exit 1, print its `Blocked` line and stop before P2.
-
 <!-- rule: plan-audit-refresh -->
-4. If a requirement targets advisories or dependency versions, re-run the dependency audit before the plan gate. Use the repo's own audit command from the stack declaration. Log `Audit: re-run at P1 ({result})` in the build log. If the fix needs a library outside the `Approved dependencies` list, stop at the plan gate with the dependency exception stop: `{prefix} Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.`
-5. <!-- rule: plan-latest-version --> For each new or changed dependency, confirm from its registry that the version is the latest stable release. Log `Version: {name} {version} latest at {registry} ({time})` in the build log. `ravintio-zero/standards/library-standards/_version-policy.md` holds the rule.
+3. If a requirement targets advisories or dependency versions, re-run the dependency audit before the plan gate. Use the repo's own audit command from the stack declaration. Log `Audit: re-run at P1 ({result})` in the build log. If the fix needs a library outside the `Approved dependencies` list, stop at the plan gate with the dependency exception stop: `{prefix} Blocked: new dependency {name} is not on the approved list. Approve it or choose an approved alternative.`
+4. <!-- rule: plan-latest-version --> For each new or changed dependency, confirm from its registry that the version is the latest stable release. Log `Version: {name} {version} latest at {registry} ({time})` in the build log. `ravintio-zero/standards/library-standards/_version-policy.md` holds the rule.
 
 Then present the artifact set summary and stop for human confirmation. Agreement follows rule `agree-explicit` in `ravintio-orchestrator/references/orchestrator-p0-coaching.md`.
 
@@ -200,12 +198,6 @@ When the confirmed design groups features into waves:
 - Produce artifacts for the current wave only. Later waves may change.
 - Suffix wave artifacts, for example `execution-plan-wave-2.md`. Reference prior-wave manifests and contracts rather than re-specifying them.
 - The glossary and risk register are cumulative. Add entries each wave and never remove prior ones. Risks remain unless explicitly mitigated.
-
-## Chart formats
-
-<!-- rule: ini-chart-format-update -->If a step changes a chart format, update `plan/current-initiative/initiative.md` in the same step. A new table or column is an example.
-
-<!-- rule: ini-chart-format-unconvertible -->If the step can't convert a record, file a backlog entry for it and name the record in its PR.
 
 ## Commit cadence
 

@@ -26,7 +26,7 @@
  * under the working directory (feature 0000388, ADR-001).
  *
  * Valid prefixes: P0 Discovery:, P1 Plan:, P2 Implement:, P3 Validate:,
- * P4 Ship:, I-A Chart:, I-B Activate:, I-C Run:, I-D Advance:, I-E Delivery:,
+ * P4 Ship:,
  * and Supervise:. The phase name "Validate and Accept" is not valid.
  *
  * A prefix is followed by a status: Starting, Resuming, Complete, Question,
@@ -68,11 +68,6 @@ const VALID_PREFIXES = [
   "P2 Implement:",
   "P3 Validate:",
   "P4 Ship:",
-  "I-A Chart:",
-  "I-B Activate:",
-  "I-C Run:",
-  "I-D Advance:",
-  "I-E Delivery:",
   "Supervise:",
 ];
 

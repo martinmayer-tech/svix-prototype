@@ -13,7 +13,7 @@ theme: "unsorted"  # kebab-case group name
 > **`{id}` comes from the counter file.** Reserve it with
 > `node ravintio-zero/scripts/reserve-id.mjs` before you write the entry. The script
 > reads `plan/backlog/.next-id` under a lock and never hands out an id twice, so
-> picked-up and discarded ids stay spent. Backlog, feature, and initiative ids share
+> picked-up and discarded ids stay spent. Backlog and feature ids share
 > the counter.
 >
 > **A copied entry gets a local id.** If you copy an entry from another repo, reserve

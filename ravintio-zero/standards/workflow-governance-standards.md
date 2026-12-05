@@ -21,7 +21,7 @@ Read this file when you write a marker line or read a workflow governance sectio
 ## Marker lines
 
 - <!-- rule: orc-gov-markers --> `Rework: REQ-{nnn}: {reason} ({ISO-8601 timestamp})`
-- <!-- rule: gov-marker-pin-update --> `Pin update: {suite file}: {reason} ({ISO-8601 timestamp})`. It marks a planned edit of a pinned test, where the plan names the suite. It is not a rework and needs no postmortem.
+- <!-- rule: gov-marker-pin-update --> `Pin update: {suite file}: {reason} ({ISO-8601 timestamp})`. It marks a planned edit of a pinned test, where the plan names the suite. It is not a rework.
 - <!-- rule: oa-gov-marker-blocked --> `Blocked: {exception} ({ISO-8601 timestamp})`
 - <!-- rule: oa-gov-marker-req-change --> `Requirement change: {cosmetic | additive | contradictory}: {what changed} ({ISO-8601 timestamp})`
 - <!-- rule: oa-gov-marker-gate-revised --> `Gate revised: P{N} ({ISO-8601 timestamp}, {what changed})`

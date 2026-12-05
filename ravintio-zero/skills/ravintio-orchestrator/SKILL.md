@@ -29,7 +29,7 @@ Non-negotiable. They apply in every session, every phase.
 
 Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one.
 
-<!-- rule: rm-orch-driver-files --> In an active initiative, stage by explicit path and never stage a `plan/backlog/` entry the step did not write. Never run `git add -f` or `git add --force`. If git ignores a file on purpose, leave it out. If it must be tracked, add a negation rule to `.gitignore`. A step session never moves, renames, or deletes `plan/.initiative-logs/`, `plan/.initiative-runner.lock`, or `plan/.initiative-queue/`. The driver and the watcher own them.
+<!-- rule: rm-orch-driver-files --> Never run `git add -f` or `git add --force`. If git ignores a file on purpose, leave it out. If it must be tracked, add a negation rule to `.gitignore`.
 
 ---
 
@@ -54,17 +54,11 @@ Start with the time from `date +%H:%M`, read before each reply: `hh:mm {prefix} 
 - Blocking: `P0 Discovery: Blocked: {specific gap}`
 - Skipping: `P3 Validate: Skipped: {reason}`
 
-Initiative stages use the prefixes I-A to I-E. Read `ravintio-zero/standards/roadmap-standards.md` for the list and examples.
-
 <!-- rule: orc-orch-supervise --> Out-of-phase work uses `Supervise:` with the same form, as in `Supervise: {Status}: {one-liner}`.
 
 <!-- rule: orc-orch-reporting-rule --> **Reporting rule.** A reply reports results, deviations, failures, and decisions the human must make. A reply never states that the agent followed a standing rule. The exception is a rule that blocked an action or a rule the agent departed from.
 
 **Actor names.** A reply names each actor by role and never uses "I" or "you".
-
-In a step session, never end your turn before `I-D Advance: Complete:`, `I-D Advance: Ready:`, a `Blocked:` line, or a `Question:` line. A step that waits keeps working. Carry on from each phase to the next.
-
-I-A to I-E are stage letters, not phase numbers. The pipeline still has exactly five phases, P0 to P4. When the work involves an initiative, read `ravintio-zero/standards/roadmap-standards.md` first.
 
 ---
 
@@ -76,11 +70,10 @@ The session start hook injects resume findings. If none are in context, run `nod
 
 ## Pack Index (JIT Loading)
 
-Never assume you know a template's format. Before you write an artifact, read `ravintio-zero/templates/{artifact}.template.md` immediately before generating it. The artifacts are `discovery`, `feature-brief`, `build-log`, `design`, `backlog-entry`, `initiative`, `pause`, and `park`.
+Never assume you know a template's format. Before you write an artifact, read `ravintio-zero/templates/{artifact}.template.md` immediately before generating it. The artifacts are `discovery`, `feature-brief`, `build-log`, `design`, `backlog-entry`, `pause`, and `park`.
 
 | Before you write… | Read first |
 |-------------------|------------|
-| Any roadmap work (chart, activate, run, advance, delivery) | `ravintio-zero/standards/roadmap-standards.md` |
 | Any loop (before entering it) | Load the `ravintio-loop-runner` skill |
 
 Read these reference files before you act on their topic. Each holds rules moved from this file, so none is optional.

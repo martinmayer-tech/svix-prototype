@@ -11,7 +11,7 @@ version: "1.0.0"
 ### Offer the light track
 
 <!-- rule: light-offer -->
-If the brief describes a fix or a small change, offer the light track and ask the human to confirm it. Never start it without a confirmation. In an initiative step, the chart accepts the track, so you need no further confirmation.
+If the brief describes a fix or a small change, offer the light track and ask the human to confirm it. Never start it without a confirmation.
 
 ### Light questions
 

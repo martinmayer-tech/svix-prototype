@@ -26,7 +26,7 @@ model: haiku
 ## What You Produce
 
 The test file:
-- <!-- rule: piv-testwriter-test-dir --> Goes in the appropriate test directory for the stack (e.g. `src/{component-id}/tests/`, `ravintio-zero/tests/`). In a developer repo, use the repo's own test folder from the stack declaration
+- <!-- rule: piv-testwriter-test-dir --> Goes in the appropriate test directory for the stack (e.g. `src/{component-id}/tests/`). In a developer repo, use the repo's own test folder from the stack declaration
 - Takes the requirement's name: `test-{req-id}-{slug}.{ext}`
 - Has a test description that includes the requirement ID: e.g. `describe('req-001-tdd-subloop-protocol: ...')` or `# req-001`
 - Tests exactly the behaviour described in the requirement's acceptance criteria, one criterion per test function: the test file is the unit per requirement
@@ -51,4 +51,4 @@ If this test covers core behaviour that deserves long-term protection (beyond th
 # REGRESSION-CANDIDATE: covers {what behaviour}, tagged for human review
 ```
 
-Advisory only. A human promotes tagged tests with `ravintio-zero/scripts/promote-to-regression.sh`.
+Advisory only. A human moves tagged tests into the repo's regression suite.

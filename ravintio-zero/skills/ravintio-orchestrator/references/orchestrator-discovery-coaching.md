@@ -53,10 +53,6 @@ Recommend a fill from the backlog up to the budget. The human confirms the fill.
 
 <!-- rule: oa-orch-waves --> With more than 5 or 6 features, group them into waves. Each wave is a separate pipeline run that reads the prior wave's manifests rather than its code. For multi-component work in one repository, follow `ravintio-zero/standards/monorepo-standards.md`. When two components need the same data, one owns it and the other consumes it through a defined interface. Shared writes are a Hard Limit violation: coach a redesign.
 
-### Past retrospectives
-
-<!-- rule: rm-p0-retro-read --> When you write `discovery.md`, add the newest three records in `plan/retrospectives/`, with the open changes they filed. If the folder is empty, write "none". Coach the first question from what those records say to keep and to change.
-
 ### Question form
 
 Match the question to the form of the answer.

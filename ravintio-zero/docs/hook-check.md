@@ -6,7 +6,7 @@ version: "0.1.0"
 ---
 # Hook check
 
-`ravintio-zero/scripts/hook-check.mjs` runs every hook in `.claude/settings.json` and reports one verdict per hook. The initiative driver runs it after the approved setup command.
+`ravintio-zero/scripts/hook-check.mjs` runs every hook in `.claude/settings.json` and reports one verdict per hook.
 
 ## Commands
 
@@ -40,9 +40,3 @@ version: "0.1.0"
 | `Stop` | `.*` |
 
 A matcher with alternatives, such as `Write|Edit`, runs once for each alternative. A new event or matcher needs a sample in `sampleFor`, or the check fails.
-
-## Driver wiring
-
-After the driver runs the approved setup command with a clean exit, it runs the check from the installed pack. A failure prints `I-D Advance: Blocked: hook check failed after setup:` and up to three `fail:` lines. The driver then keeps the Setup stop and exits 1. A pack with no `hook-check.mjs` skips the check and the driver says so.
-
-ADR-0339 records the decision.

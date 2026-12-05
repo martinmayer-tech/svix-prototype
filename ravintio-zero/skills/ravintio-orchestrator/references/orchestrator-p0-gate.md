@@ -45,8 +45,6 @@ How should the agent run P1 to P4?
 
 Then ask the run-speed question and write `plan/.run-speed`.
 
-An initiative step skips the run-mode question and the human confirmation, as I-C Run in `ravintio-zero/standards/roadmap-standards.md` describes.
-
 In a gated run, state the context size before you ask for confirmation. See Context size at gates in Phase Invocation.
 
 **Do not proceed to plan until the human has confirmed the design.** This is the hard gate. Present it, revise on request, and once confirmed, commit `design.md` and `feature-brief.md`. The pipeline then begins.

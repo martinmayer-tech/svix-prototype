@@ -89,29 +89,9 @@ Coverage is a proxy, not a target. The goal is confidence that the code meets th
 
 ---
 
-## 8. Pack text helpers
+## 8. Test scope per phase
 
-A test that asserts what a skill, standard, or template says reads the text through a helper in `ravintio-zero/tests/helpers/assert.sh`. Never hard-code the file that holds a rule, and never cut a section out with your own `sed` or `awk` range. Moving a section or rewording a rule then breaks no test.
-
-| Helper | Use it to |
-|--------|-----------|
-| `orch_section "<heading>"` | Get a section of `SKILL.md`, the orchestrator references, or the roadmap standards. |
-| `rule_text <id>` | Get the text of the rule that carries `<!-- rule: <id> -->`. |
-| `assert_rule <id> <term>...` | Check that the anchor exists once and its text holds every key term. |
-| `with_timeout <seconds> <command>...` | Cap a command. It exits 124 on expiry. |
-| `repo_root [dir]` | Get the repo top, which is the first folder at or above `dir` that holds `product.yml`. Without `dir` it starts at the calling script. |
-| `pack_tree_src [dir]` | Get the source tree, `src/ravintio-zero`. |
-| `pack_tree_installed [dir]` | Get the installed tree, `ravintio-zero`. |
-
-<!-- rule: ob-testing-two-trees --> The pack keeps two identical trees, and the clean-clone run executes each suite from both. A path built with `../..` is right in one tree and wrong in the other. Call `repo_root` or a tree helper and never build a root from the depth of the suite. A new suite runs from both trees before it counts as green. Run it from `src/ravintio-zero/tests/` and from `ravintio-zero/tests/`.
-
-<!-- rule: ob-testing-with-timeout --> `with_timeout` lives in `helpers/timeout.sh`, so source that file first. It works on macOS, which has no `timeout` command. It runs external commands only.
-
-To anchor a rule, put `<!-- rule: <id> -->` at the start of its line or item. Use lowercase letters, digits, and hyphens, and keep each id unique across `skills/`, `standards/`, and `templates/`. The rule is the anchor line and the lines after it, up to a blank line, a heading, or the next anchor. Tests assert key terms, not whole sentences. If you delete an anchor, the test that reads it fails and names the id. Add a new suite that reads a rule through a helper to `tests/helpers/anchor-conversions.txt`. The boot templates `standard-boot.md` and `codex-boot.md` carry no anchors, because setup copies them into installs.
-
-## 9. Test scope per phase
-
-A repo names its baseline and full-suite command in the optional `baselineCommand` key of `product.yml`. `scripts/baseline-command.mjs` prints it, or prints the pack suite command when the key is absent. P0, P2, and P3 run that command.
+A repo names its baseline and full-suite command in the optional `baselineCommand` key of `product.yml`. `scripts/baseline-command.mjs` prints it, or exits 3 when the key is absent, so P0 asks the human for it. P0, P2, and P3 run that command.
 
 A TDD cycle runs the new test and the tests that cover the files the unit changed. The agent starts one full suite run in the background after the last requirement turns green, and fixes any failure before P2 completes. Each cycle appends a `Tests run:` line to the build log.
 
@@ -121,6 +101,6 @@ At P0, the run records the suites that fail on the base commit in `plan/current/
 
 P3 runs the suite in a clean clone of `HEAD` with `scripts/clean-clone-test.mjs`. Untracked files, ignored caches, and local state then cannot change the result. The script prints an `OS gap:` line when the local OS is not among the `runs-on` values of the CI workflow. After a fix, P3 reruns the failed suites first and then runs the full suite once before acceptance.
 
-## 10. Scratch files
+## 9. Scratch files
 
-<!-- rule: scratch-under-tmpdir --> A test or agent writes scratch files under `$TMPDIR` and never to a hard-coded `/tmp` path. In a step session, the driver sets `$RAVINTIO_STEP_TMP` and `$TMPDIR` to `{worktree}/.t`. The Claude Code Bash tool replaces `$TMPDIR` but keeps `$RAVINTIO_STEP_TMP`, so an agent puts its scratch under `$RAVINTIO_STEP_TMP` when it has a value. The test runner makes its run folder under that variable and sets `GIT_CEILING_DIRECTORIES` to the run folder (0000614 ADR-0352). A suite that makes a workspace calls `require_workspace` from `helpers/assert.sh`, so an empty `mktemp` result stops the suite. The test runner sets `$TMPDIR` to a private folder for every suite. A suite that makes a temp folder removes it with a `trap` on `EXIT`, and exits on `TERM`, `INT`, and `HUP` so that trap runs. No script removes a path by name in a shared temp folder. A test fails any pack script that does (0000583 ADR-0352).
+<!-- rule: scratch-under-tmpdir --> A test or agent writes scratch files under `$TMPDIR` and never to a hard-coded `/tmp` path. A suite that makes a temp folder removes it with a `trap` on `EXIT`, and exits on `TERM`, `INT`, and `HUP` so that trap runs. No script removes a path by name in a shared temp folder.

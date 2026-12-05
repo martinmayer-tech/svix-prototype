@@ -1,7 +1,6 @@
 {
   "standards/commit-standards.md": { "mode": "ignore" },
   "standards/hook-enforcement.md": { "mode": "ignore" },
-  "standards/roadmap-standards.md": { "mode": "ignore" },
   "standards/workflow-governance-standards.md": { "mode": "ignore" },
   "standards/writing-standards.md": {
     "mode": "require",

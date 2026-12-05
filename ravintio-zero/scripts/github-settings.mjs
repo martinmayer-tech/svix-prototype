@@ -9,7 +9,7 @@
 
 import { execFileSync } from 'node:child_process';
 
-const REQUIRED_CHECK = 'workflow-lint';
+const REQUIRED_CHECK = 'squash-before-main';
 
 const ITEMS = [
   { id: 'secret-scanning', how: 'Settings > Advanced Security > Secret scanning: Enable' },
@@ -17,7 +17,7 @@ const ITEMS = [
   { id: 'dependabot-security-updates', how: 'Settings > Advanced Security > Dependabot security updates: Enable' },
   { id: 'private-vulnerability-reporting', how: 'Settings > Advanced Security > Private vulnerability reporting: Enable' },
   { id: 'topics', how: 'Repository home > About > Topics: add at least one' },
-  { id: 'workflow-lint-required', how: `Settings > Rules > Protect Main Branch > Required status checks: add ${REQUIRED_CHECK}` },
+  { id: 'squash-check-required', how: `Settings > Rules > the main ruleset > Required status checks: add ${REQUIRED_CHECK}` },
 ];
 
 function gh(args) {
@@ -40,7 +40,7 @@ function readers(repo) {
     'dependabot-security-updates': () => enabled(sec().dependabot_security_updates),
     'private-vulnerability-reporting': () => api(`repos/${repo}/private-vulnerability-reporting`).enabled === true,
     topics: () => (api(`repos/${repo}/topics`).names || []).length > 0,
-    'workflow-lint-required': () => api(`repos/${repo}/rules/branches/main`).some(
+    'squash-check-required': () => api(`repos/${repo}/rules/branches/main`).some(
       (r) => r.type === 'required_status_checks'
         && (r.parameters?.required_status_checks || []).some((c) => c.context === REQUIRED_CHECK),
     ),

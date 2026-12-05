@@ -12,8 +12,6 @@ version: "1.0.0"
 
 Run this after coaching Q&A completes and before presenting the design. It is a mandatory gate.
 
-An initiative step self-confirms this gate as I-C Run in `ravintio-zero/standards/roadmap-standards.md` describes.
-
 Read `plan/current/feature-brief.md`. If the human filled in `## Scenario Paths`, use those four paths. Otherwise derive them from the user stories and acceptance criteria. The four questions:
 
 1. <!-- rule: orc-scope-lock-paths --> **Happy path:** the end-to-end flow when everything works. First action, and what success looks like.

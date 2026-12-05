@@ -13,26 +13,6 @@ CHANGED_FILES=$(git diff --name-only $TARGET_BRANCH...HEAD)
 # Get all commit messages on this branch
 COMMIT_MESSAGES=$(git log $TARGET_BRANCH...HEAD --format="%s")
 
-# Brand guard (0000394): in the pack source only, flag the retired product name
-# in the files this push changes. It reads the allowlist that CI uses.
-BRAND_GUARD=""
-for candidate in src/ravintio-zero/scripts/brand-guard.sh ravintio-zero/scripts/brand-guard.sh; do
-    if [ -f "$candidate" ]; then BRAND_GUARD="$candidate"; break; fi
-done
-if grep -q '^id: "ravintio-zero"' product.yml 2>/dev/null && [ -n "$BRAND_GUARD" ]; then
-    BRAND_HITS=$(git diff --name-only --diff-filter=d $TARGET_BRANCH...HEAD | bash "$BRAND_GUARD")
-    if [ -n "$BRAND_HITS" ]; then
-        echo "❌ RAVINTIO BRAND GUARD FAILED: Push Rejected."
-        echo "----------------------------------------------------------------"
-        echo "These files or lines use the retired product name:"
-        echo "$BRAND_HITS"
-        echo "Fix them, or add an entry with a reason to"
-        echo "ravintio-zero/tests/brand-guard-allowlist.txt."
-        echo "----------------------------------------------------------------"
-        exit 1
-    fi
-fi
-
 # Check if this branch is entirely Fast Path commits
 # Fast Path commits use the convention: fix(fast-path): description
 if echo "$COMMIT_MESSAGES" | grep -qE "^fix\(fast-path\):"; then

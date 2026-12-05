@@ -92,7 +92,7 @@ $SkillsSrc = Join-Path $ScriptDir 'skills'
 $WorkflowsSrc = Join-Path $ScriptDir 'workflows'
 $SetupDir = Join-Path $ScriptDir 'setup'
 
-$ValidTools = @('claude-code', 'codex')
+$ValidTools = @('claude-code')
 
 # --- Shared functions ---
 
@@ -1963,7 +1963,7 @@ foreach ($oldFolder in @('planifest-zero', 'planifest-overrides')) {
     # Get-Item -Force also finds a dangling link, which Test-Path misses.
     if ($null -ne (Get-Item -LiteralPath (Join-Path $ProjectRoot $oldFolder) -Force -ErrorAction SilentlyContinue)) {
         [Console]::Error.WriteLine("! Error: found the old folder $oldFolder/ in this project.")
-        [Console]::Error.WriteLine("  Run ravintio-zero/migrations/migrate-ravintio-rename.ps1 first, then rerun setup.")
+        [Console]::Error.WriteLine("  Rename it to its ravintio- name first, then rerun setup.")
         exit 1
     }
 }
