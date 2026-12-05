@@ -19,6 +19,7 @@
 | [ADR-0011](adr/0011-host-pr-footer.md) | Host PR footer on cloud session branches | accepted |
 | [ADR-0012](adr/0012-roadmap-context-clear.md) | One-feature roadmap for the context-clear wording | accepted |
 | [ADR-0013](adr/0013-context-hygiene-actions.md) | Context hygiene names agent actions only | accepted |
+| [ADR-0014](adr/0014-roadmap-review-backlog.md) | Four-feature roadmap for the review backlog | proposed |
 
 ## Status key
 
