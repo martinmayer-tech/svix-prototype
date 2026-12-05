@@ -16,7 +16,7 @@
 | [ADR-0008](adr/0008-session-branches.md) | Feature branches and host session branches | accepted |
 | [ADR-0009](adr/0009-exception-stops.md) | Exception stops and the north-star conflict | accepted |
 | [ADR-0010](adr/0010-loop-end.md) | Loop end and final report | accepted |
-| [ADR-0011](adr/0011-host-pr-footer.md) | Host PR footer on cloud session branches | proposed |
+| [ADR-0011](adr/0011-host-pr-footer.md) | Host PR footer on cloud session branches | accepted |
 
 ## Status key
 

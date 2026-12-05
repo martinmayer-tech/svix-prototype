@@ -1,7 +1,7 @@
 ---
 title: "ADR 0011: Host PR footer on cloud session branches"
 summary: "CI allows the exact footer that a cloud host appends to a PR body, only on a `claude/` or `ccr-` head and only as the last lines."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.1.0"
 ---
