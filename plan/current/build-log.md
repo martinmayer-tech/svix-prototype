@@ -85,3 +85,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-metrics (2026-12-05T23:48:20Z)
 - Done: U2-metrics (code, inline, none, 2026-12-05T23:48:20Z)
 - Tests run: REQ-001, REQ-002: ravintio-north-star/tests/ship-order.test.mjs (2026-12-05T23:48:20Z)
+- Docs: component.yml at 0.3.0 with the ship order. architecture-overview.md gains the ship order and post-merge commit. (2026-12-05T23:48:30Z)

@@ -30,6 +30,8 @@ Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the h
 
 The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
 
+Ship sets the version while `plan/current/design.md` exists, then archives the run. After the squash, the north-star skill makes one commit with the shipped row, the CI duration, and the changelog PR link. CI therefore runs once per PR head.
+
 ## Data Ownership
 
 | Data Store | Owner | Consumers |
