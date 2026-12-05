@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVINTIO Zero console</title>
+<style>
+  :root { color-scheme: light dark; --gap: 0.75rem; }
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 0; padding: var(--gap); max-width: 72rem; }
+  h1 { font-size: 1.25rem; margin: 0 0 var(--gap); }
+  h2 { font-size: 1rem; margin: var(--gap) 0 0.25rem; }
+  section { border: 1px solid #8884; border-radius: 6px; padding: var(--gap); margin-bottom: var(--gap); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 2px 8px; border-bottom: 1px solid #8883; vertical-align: top; }
+  .state-merged { color: #1a7f37; }
+  .state-running { color: #0969da; }
+  .state-ready { color: #8250df; }
+  .state-stopped, .bad { color: #cf222e; font-weight: 600; }
+  pre { margin: 0; max-height: 18rem; overflow: auto; font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; }
+  button { font: inherit; padding: 2px 10px; margin-right: 6px; }
+  input, textarea { font: inherit; }
+  .muted { opacity: 0.7; }
+  .mark { display: inline-block; min-width: 3.5em; opacity: 0.7; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>RAVINTIO Zero console <span id="mode" class="muted"></span></h1>
+<p id="error" class="bad" hidden></p>
+
+<section id="driver-section">
+  <h2>Driver</h2>
+  <p id="driver">Loading</p>
+  <div id="driver-controls" data-control>
+    <button id="pause">Request pause</button>
+    <button id="cancel-pause">Cancel pause</button>
+    <button id="driver-start">Start driver</button>
+    <button id="driver-stop">Stop driver</button>
+  </div>
+  <p id="notice" class="muted"></p>
+</section>
+
+<section id="run-section" hidden>
+  <h2>Run in plan/current</h2>
+  <p id="run"></p>
+</section>
+
+<section id="steps-section">
+  <h2>Steps</h2>
+  <p id="counts"></p>
+  <table><thead><tr><th>Step</th><th>Title</th><th>State</th><th>PR</th><th></th></tr></thead><tbody id="steps"></tbody></table>
+  <h2>Live stops</h2>
+  <ul id="stops"></ul>
+</section>
+
+<section id="detail-section" hidden>
+  <h2 id="detail-title">Step</h2>
+  <p id="detail"></p>
+  <pre id="log"></pre>
+</section>
+
+<section>
+  <h2>Events</h2>
+  <pre id="events"></pre>
+</section>
+
+<section>
+  <h2>Merge queue</h2>
+  <table><thead><tr><th>Item</th><th>Step</th><th>Destination</th></tr></thead><tbody id="queue"></tbody></table>
+  <p id="queue-empty" class="muted"></p>
+  <h2>Pull requests</h2>
+  <table><thead><tr><th>PR</th><th>Branch</th><th>CI</th></tr></thead><tbody id="prs"></tbody></table>
+  <form id="queue-form" data-control>
+    <h2>Queue an item</h2>
+    <p>
+      <label>Step <input id="q-step" size="4" required pattern="[1-9][0-9]{0,2}"></label>
+      <label>Name <input id="q-name" size="20" required pattern="[A-Za-z0-9._-]{1,80}"></label>
+      <label>Destination <input id="q-dest" size="40" required value="plan/"></label>
+    </p>
+    <p><textarea id="q-content" rows="4" cols="70" required></textarea></p>
+    <button type="submit">Queue item</button>
+  </form>
+</section>
+
+<section>
+  <h2>Health</h2>
+  <p id="free"></p>
+  <table><thead><tr><th>Worktree</th><th>Size</th><th>Temp</th></tr></thead><tbody id="worktrees"></tbody></table>
+</section>
+
+<script>
+'use strict';
+const token = new URLSearchParams(location.search).get('token') || '';
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  if (cls) n.className = cls;
+  return n;
+};
+const fill = (parent, nodes) => parent.replaceChildren(...nodes);
+const size = (b) => (b === null || b === undefined ? 'unknown' : b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.ceil(b / 1e3) + ' kB');
+let readOnly = false;
+let openStep = null;
+
+async function api(path, body) {
+  const url = path + (path.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(token);
+  const res = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  return { status: res.status, body: await res.json().catch(() => ({})) };
+}
+
+async function control(path, body) {
+  const r = await api(path, body === undefined ? {} : body);
+  $('notice').textContent = r.body.ok ? 'Done: ' + path : 'Refused (' + r.status + '): ' + (r.body.error || 'no reason given');
+}
+
+function render(snap) {
+  const s = snap.status;
+  readOnly = Boolean(s.readOnly);
+  $('mode').textContent = readOnly ? '(read-only)' : '';
+  document.querySelectorAll('[data-control]').forEach((n) => { n.hidden = readOnly; });
+  $('error').hidden = !s.error;
+  if (s.error) $('error').textContent = s.error;
+  const run = $('run-section');
+  run.hidden = !(s.initiative === null && !s.error);
+  if (s.initiative === null) {
+    $('driver').textContent = 'No initiative is active.';
+    $('run').textContent = s.run ? s.run.featureId + ' is in phase ' + (s.run.phase || 'P0') + (s.run.stops.length ? '. Stops: ' + s.run.stops.join(' | ') : '') : 'No run is active.';
+  } else if (!s.error) {
+    $('driver').textContent = 'Driver ' + s.driver.state + (s.driver.pid ? ' (pid ' + s.driver.pid + (s.driver.alive ? '' : ', not running') + ')' : '') + (s.initiative.paused ? '. A pause is requested.' : '.');
+    const c = s.counts;
+    $('counts').textContent = 'merged ' + c.merged + ', ready ' + c.ready + ', running ' + c.running + ', pending ' + c.pending + ' of ' + c.total;
+    fill($('steps'), s.steps.filter((x) => x.state !== 'merged' || x.step === s.initiative.position).map((x) => {
+      const tr = el('tr');
+      tr.append(el('td', x.step), el('td', x.title), el('td', x.state, 'state-' + x.state), el('td', x.pr ? '#' + x.pr : ''));
+      const td = el('td');
+      const detail = el('button', 'Detail');
+      detail.addEventListener('click', () => showStep(x.step));
+      td.append(detail);
+      if (!readOnly && x.state === 'merged') {
+        const drain = el('button', 'Drain queue');
+        drain.addEventListener('click', () => control('/api/queue/drain', { step: x.step }));
+        td.append(drain);
+      }
+      tr.append(td);
+      return tr;
+    }));
+    fill($('stops'), s.stops.length ? s.stops.map((x) => el('li', 'step ' + x.step + ': ' + x.text, 'bad')) : [el('li', 'No live stops.', 'muted')]);
+  }
+  fill($('events'), []);
+  $('events').textContent = snap.events.slice(-60).map((e) => (e.step === null ? '' : 'step ' + e.step + ': ') + e.text).join('\n');
+  const q = snap.queue;
+  fill($('queue'), q.items.map((i) => { const tr = el('tr'); tr.append(el('td', i.name), el('td', i.step), el('td', i.destination)); return tr; }));
+  $('queue-empty').textContent = q.items.length ? '' : 'The queue is empty.';
+  fill($('prs'), q.prs.map((p) => { const tr = el('tr'); tr.append(el('td', '#' + p.number), el('td', p.branch), el('td', p.ci, p.ci === 'failing' ? 'bad' : '')); return tr; }));
+  $('free').textContent = 'Free disk space: ' + size(snap.health.freeBytes);
+  fill($('worktrees'), snap.health.worktrees.map((w) => { const tr = el('tr'); tr.append(el('td', w.name), el('td', size(w.bytes) + (w.truncated ? '+' : '')), el('td', size(w.tempBytes))); return tr; }));
+  if (openStep !== null) showStep(openStep);
+}
+
+async function showStep(n) {
+  openStep = n;
+  const r = await api('/api/step/' + n);
+  if (r.status !== 200) return;
+  const d = r.body;
+  $('detail-section').hidden = false;
+  $('detail-title').textContent = 'Step ' + n;
+  const parts = ['phase ' + (d.phase || 'not started')];
+  if (d.units) parts.push('units ' + d.units.done + ' of ' + d.units.planned);
+  if (d.criteria) parts.push('criteria ' + d.criteria.verified + ' of ' + d.criteria.total);
+  $('detail').textContent = parts.join(', ');
+  $('log').textContent = (d.log || []).map((l) => (l.kind + '    ').slice(0, 5) + ' ' + (l.blocked ? '[blocked] ' : '') + l.text).join('\n');
+}
+
+$('pause').addEventListener('click', () => control('/api/pause'));
+$('cancel-pause').addEventListener('click', () => control('/api/pause/cancel'));
+$('driver-start').addEventListener('click', () => control('/api/driver/start'));
+$('driver-stop').addEventListener('click', () => {
+  if (confirm('Stopping the driver ends the running step sessions. Stop it?')) control('/api/driver/stop', { confirm: true });
+});
+$('queue-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  control('/api/queue', { step: Number($('q-step').value), name: $('q-name').value, destination: $('q-dest').value, content: $('q-content').value });
+});
+
+const events = new EventSource('/api/events?token=' + encodeURIComponent(token));
+events.addEventListener('snapshot', (e) => render(JSON.parse(e.data)));
+events.onerror = () => { $('error').hidden = false; $('error').textContent = 'The console connection dropped. Reload the page.'; };
+</script>
+</body>
+</html>
