@@ -1,18 +1,18 @@
 ---
-title: "Feature Brief - north-star-mode"
+title: "Feature Brief - ravintio-north-star"
 summary: "Let agents build a prototype from a loose north star, deciding and merging each feature themselves."
 status: "draft"
 version: "0.1.0"
 ---
-# Feature Brief - north-star-mode
+# Feature Brief - ravintio-north-star
 
-**Feature ID:** 0000001-north-star-mode
+**Feature ID:** 0000001-ravintio-north-star
 
 > Drafted by the agent from the human's request in the session of 2026-12-05. The human confirms it through the design gate.
 
 ## Business Goal
 
-The human wants to give a loose north star for a prototype and leave the build to the agents. Today the pipeline needs the human at every design gate and every merge, so one feature waits on the human several times. North-star mode removes those waits for prototype repos. The agents plan a roadmap, then design, build, validate, and merge each feature alone. Good practice stays enforced, and an ADR records every decision.
+The human wants to give a loose north star for a prototype and leave the build to the agents. Today the pipeline needs the human at every design gate and every merge, so one feature waits on the human several times. RAVINTIO North Star removes those waits for prototype repos. It becomes the only way of working, and a third RAVINTIO product beside Framework and Zero. The agents plan a roadmap, then design, build, validate, and merge each feature alone. Good practice stays enforced, and an ADR records every decision.
 
 ## Features
 
@@ -25,6 +25,7 @@ The human wants to give a loose north star for a prototype and leave the build t
 | Agent merge | As the agent, I squash-merge my own feature PR into `main` after a clean P3 and green CI, so that the next feature builds on it | must-have | 1 |
 | Continuous loop | As the agent, I start the next roadmap feature after each merge until the roadmap is done, so that the build continues without prompts | must-have | 1 |
 | Risk stops | As the human, I get a stop only for real risks or a north-star conflict, so that I decide only what matters | must-have | 1 |
+| Rename | As the human, I find the pack under its new name, `ravintio-north-star/`, so that it can ship as its own product | must-have | 1 |
 | Pack tests | As a maintainer, I run a test suite for the pack's scripts and hooks, so that changes to the pack are checked | should-have | 1 |
 | Housekeeping | As a maintainer, I get setup output that passes the prose check, and a correct product template | could-have | 1 |
 
@@ -34,19 +35,19 @@ The human wants to give a loose north star for a prototype and leave the build t
 
 | Component | Type | New or Existing | Responsibility |
 |-----------|------|-----------------|---------------|
-| ravintio-zero | component-pack | existing | The pipeline pack: skills, hooks, scripts, templates, standards, and setup |
+| ravintio-north-star | component-pack | existing (renamed from ravintio-zero) | The pipeline pack: skills, hooks, scripts, templates, standards, and setup |
 
 ### Data Ownership
 
 | Data Store | Owner Component | Shared With |
 |------------|----------------|-------------|
-| `plan/` working files (north star, roadmap, run artifacts) | ravintio-zero | the human (read and edit) |
+| `plan/` working files (north star, roadmap, run artifacts) | ravintio-north-star | the human (read and edit) |
 
 ### Integration Points
 
 | From | To | Method | Contract |
 |------|-----|--------|----------|
-| ravintio-zero | GitHub | `gh` CLI and REST API | Create PRs, read checks, squash-merge in north-star mode |
+| ravintio-north-star | GitHub | `gh` CLI and REST API | Create PRs, read checks, squash-merge |
 
 ## Stack
 
@@ -68,9 +69,10 @@ The human wants to give a loose north star for a prototype and leave the build t
 ## Scope Boundaries
 
 ### In Scope
+- The rename of the pack to `ravintio-north-star/`
 - North-star and roadmap templates, and a north-star skill that runs the loop
-- Changes to the orchestrator, phase skills, boot template, and standards for self-confirmed runs
-- A `merge-guard` allowance for the agent's own squash merge in north-star mode
+- Removal of every human gate and of the gated and autonomous run modes
+- A `merge-guard` allowance for the agent's own squash merge
 - A branch rule in `check-pr-into-main.mjs` for host session branches
 - A resume-detection finding for an active north star
 - A `node:test` suite for the changed scripts and hooks
@@ -78,7 +80,6 @@ The human wants to give a loose north star for a prototype and leave the build t
 
 ### Out of Scope
 - Parallel feature runs or a background driver
-- Any change to gated or autonomous mode outside north-star mode
 - Building the Svix prototype itself
 
 ### Deferred
@@ -88,9 +89,9 @@ The human wants to give a loose north star for a prototype and leave the build t
 
 | NFR | Target | Measurement |
 |-----|--------|-------------|
-| Test suite time | under 60 s | `node --test ravintio-zero/tests/` wall clock |
+| Test suite time | under 60 s | `node --test ravintio-north-star/tests/` wall clock |
 | Guard latency | under 1 s per hook call | test timing of `merge-guard.mjs` |
-| Merge safety | 0 agent merges allowed outside north-star mode | `merge-guard` tests |
+| Merge safety | 0 agent merges allowed outside the exact squash-merge shapes | `merge-guard` tests |
 
 ## Constraints and Assumptions
 
@@ -122,7 +123,8 @@ The human wants to give a loose north star for a prototype and leave the build t
 
 ## Acceptance Criteria
 
-- [ ] With `plan/north-star.md` active, a run needs no human answer from P0 to merge
+- [ ] With `plan/north-star.md` written, a run needs no human answer from P0 to merge
+- [ ] No file in the pack refers to `ravintio-zero/` as a live path
 - [ ] Every agent-made decision in a run has an ADR naming the agent as decider
-- [ ] `merge-guard` allows the agent's squash merge only in north-star mode
-- [ ] `node --test ravintio-zero/tests/` passes
+- [ ] `merge-guard` allows the agent's squash merge and blocks every other merge
+- [ ] `node --test ravintio-north-star/tests/` passes
