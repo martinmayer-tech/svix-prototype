@@ -1,0 +1,44 @@
+---
+title: "Build Log - 0000011-ship-step-order"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000011-ship-step-order
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000011-ship-step-order` |
+| Pipeline start | `2026-12-05T23:45:05Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T23:45:05Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h, set by the host session. The host allows pushes to that branch only.` |
+
+- Track: light. The row changes the step order in one skill and one script. (2026-12-05T23:45:05Z)
+- Context hygiene: every artifact of the north-star update is in git. The run continues. (2026-12-05T23:45:05Z)
+- Baseline: 84 tests, 84 pass, 0 fail, in a clean clone. The agent wrote the baseline file by hand (backlog 0000005).
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds two runs.
+- Version: 0.2.0 to 0.3.0, a minor bump.
+- Backlog 0000004 and 0000006: pulled in. They are this row. (2026-12-05T23:45:05Z)
+- Backlog 0000002, 0000005, 0000007, 0000008, 0000009, 0000010: left for later rows. (2026-12-05T23:45:05Z)
