@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "8 backlog entries across 7 themes."
+summary: "6 backlog entries across 6 themes."
 ---
 # Backlog index
 
@@ -41,10 +41,3 @@ summary: "8 backlog entries across 7 themes."
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
 | 0000008 | Stale src/ pack paths and no local skill refresh after a pack edit | low | open | 2026-12-05 |
-
-## ship
-
-| Id | Entry | Priority | Status | Filed |
-|----|-------|----------|--------|-------|
-| 0000004 | Ship sets the version after it archives the design | high | open | 2026-12-05 |
-| 0000006 | Ship writes records after the PR, and the CI marker step can't run here | medium | open | 2026-12-05 |
