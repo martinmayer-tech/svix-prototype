@@ -34,7 +34,7 @@ versionPolicy: "max-component-version"
 # releaseSize: "medium"
 
 # Optional. The command that P0, P2, and P3 run for the baseline and the full suite
-# (0000634 ADR-0365). One shell command on one line. With no key, they run the pack suite.
+# (0000634 ADR-0365). One shell command on one line. With no key, baseline-command.mjs exits 3, and P0 writes the repo's test command here.
 # baselineCommand: "go test -race ./..."
 
 # Optional. Days after `Date filed` when a backlog entry counts as stale (default 5).

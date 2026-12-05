@@ -97,3 +97,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U5-checks (code, inline, none, 2026-12-05T20:14:22Z)
 - Tests run: REQ-001, REQ-003, REQ-004, REQ-006: ravintio-north-star/tests/checks.test.mjs (2026-12-05T20:14:22Z)
 - Deviation: no hook checked the confirmation line before this run. gate-write now blocks code under an unconfirmed design, through the new hooks/enforcement/design-confirmation.mjs. (2026-12-05T20:14:22Z)
+- RED: U6-housekeeping (2026-12-05T20:15:00Z)
+- GREEN: U6-housekeeping (2026-12-05T20:15:00Z)
+- Done: U6-housekeeping (content, inline, none, 2026-12-05T20:15:01Z)
+- Tests run: REQ-008, REQ-010: ravintio-north-star/tests/housekeeping.test.mjs (2026-12-05T20:15:01Z)

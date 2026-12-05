@@ -24,7 +24,7 @@ repo/
 
 ## `ravintio-north-star/` - The pack
 
-This folder is RAVINTIO Zero itself. It is the same across every project. You do not modify it per-feature - you update it when RAVINTIO Zero evolves.
+This folder is RAVINTIO North Star itself. It is the same across every project. You do not modify it per-feature - you update it when RAVINTIO North Star evolves.
 
 ```
 ravintio-north-star/

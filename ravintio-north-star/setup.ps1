@@ -1350,8 +1350,8 @@ plan/
 1. **Feature ID** follows the format `{0000000}-{kebab-case-name}` - a 7-digit zero-padded number prefix for chronological ordering, followed by a human-chosen kebab-case name.
 2. **No nesting** - specs, ADRs, and supporting docs are flat within the feature folder. One level of subfolders only (adr/).
 3. **No code** - nothing executable lives in `plan/`. If it runs, it belongs in `src/`.
-4. **Phased features** append the phase number: `design-spec-phase-2.md`, `pipeline-run-phase-2.md`. The `design.md` is updated per phase, not duplicated.
-5. **ADRs** are numbered sequentially. Never renumber. Superseded ADRs stay with `status: superseded`.
+4. **Phased features** append the phase number: `design-spec-phase-2.md`, `pipeline-run-phase-2.md`. Each phase updates `design.md` rather than duplicating it.
+5. **ADRs** take sequential numbers. Never renumber. Superseded ADRs stay with `status: superseded`.
 
 ---
 
@@ -1380,10 +1380,10 @@ src/
 ### Path Rules - src/
 
 1. **Component ID** is kebab-case, matches the `id` in `component.yml`.
-2. **component.yml is mandatory** - every component has one. Read it before any work; update it after every build.
+2. **component.yml is mandatory** - every component has one. Read it before any work. Update it after every build.
 3. **Component-specific docs** live with the component at `src/{component-id}/docs/`. These describe the component's data contract, migrations, and technical specifics.
 4. **Feature-level docs** live in `plan/`. The component's `component.yml` references the feature via the `feature` field.
-5. **Existing components** that predate RAVINTIO are retrofitted by adding a `component.yml` at their root.
+5. **Existing components** that predate RAVINTIO get a `component.yml` at their root as a retrofit.
 
 ---
 
@@ -1407,7 +1407,7 @@ plan/current/openapi-spec.yaml
 The relationship is bidirectional:
 - `design.md` lists all component IDs
 - Each `component.yml` references its feature ID
-- The plan describes WHAT; the code IS the WHAT
+- The plan describes WHAT. The code IS the WHAT
 
 ---
 
