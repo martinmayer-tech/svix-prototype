@@ -63,3 +63,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Artifacts: story map, REQ-001, REQ-002, scope, risk register, glossary, execution plan, ADR-0015. (2026-12-05T23:47:03Z)
 - Consistency check: clean (2026-12-05T23:47:03Z)
 - Complete: P1 (2026-12-05T23:47:03Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T23:47:13Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `U1-ship and U2-metrics run inline as content and code units.` |
