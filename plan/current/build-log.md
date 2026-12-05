@@ -78,3 +78,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `U1-wording runs inline as a content unit.` |
+- RED: U1-wording (2026-12-05T22:17:20Z)
+- GREEN: U1-wording (2026-12-05T22:17:35Z)
+- Done: U1-wording (content, inline, none, 2026-12-05T22:17:35Z)
+- Tests run: REQ-001: ravintio-north-star/tests/gates.test.mjs (2026-12-05T22:17:35Z)

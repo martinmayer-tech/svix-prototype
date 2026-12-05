@@ -24,7 +24,7 @@ No phase stops for the human. Each phase checks its own end condition and moves 
 | P3 Validate and Accept | ravintio-validate-and-accept | CI green, a clean security review, and acceptance evidence |
 | P4 Ship | ravintio-ship | Archive, build report, changelog, version, PR, green CI, and the squash merge |
 
-<!-- rule: phase-context-clear --> **Context size.** If the context passes about 150,000 tokens at a phase end, compact or clear before the next phase. The `plan/current/` artifacts carry the state, so a clear loses none. Resume Detection continues from the build log.
+<!-- rule: phase-context-clear --> **Context size.** If the context passes about 150,000 tokens at a phase end, commit every artifact before the next phase. The `plan/current/` artifacts then carry the state, so a host compaction or a human clear loses none. Resume Detection continues from the build log. See `orchestrator-context-hygiene.md`.
 
 <!-- rule: phase-before-p2 --> **Before P2:** check the declared stack against installed capability skills and load relevant ones. Then apply subagent decomposition for every requirement. Consult `## Skill Map` in `design.md` for the best-fit skill, select the model tier, and dispatch per the dispatch standards below.
 

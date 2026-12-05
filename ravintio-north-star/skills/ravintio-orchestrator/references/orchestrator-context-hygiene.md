@@ -1,13 +1,17 @@
 ---
 title: "Orchestrator reference: Context hygiene"
-summary: "When to clear context and when to offer compaction."
+summary: "What the agent does at each context bookend, and why it never asks the human to clear context."
 status: "active"
-version: "1.0.0"
+version: "1.1.0"
 ---
 # Orchestrator reference: Context hygiene
 
-> Moved verbatim from `SKILL.md`. Read this file before you clear context at discovery start or after ship. The Pack Index in `SKILL.md` lists the trigger.
+> Read this file at discovery start, after ship, and at a phase end with a large context. The Pack Index in `SKILL.md` lists the trigger.
 
 ## Context Hygiene
 
-<!-- rule: orc-context-bookends --> Clear context at two bookends: discovery start (fresh runs only) and after ship completes. Issue `/clear` or the host tool's equivalent. If the tool has none, compact instead and continue. Mid-run, if context accumulates material that no longer serves the active phase, offer compaction. Advisory only: never block on it.
+<!-- rule: orc-context-bookends --> The agent can't clear or compact its own context. Only the human or the host can. The rule has two bookends: discovery start (fresh runs only) and the end of ship. At each bookend, the agent commits every artifact and continues.
+
+- The agent never asks the human to clear context and never waits for a clear. A clear prompt would add a human gate to every feature.
+- If the human clears context, or the host compacts it, resume detection continues from the files.
+- The human may still run `/clear` between features. The loop then resumes from `plan/roadmap.md` and the build log.
