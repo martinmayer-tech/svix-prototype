@@ -102,7 +102,7 @@ Ship raises the PR and waits for CI. Then:
 7. Set the row to `shipped` with the PR link. Add a change-log line. Commit it on the new branch. It ships with the next feature.
 8. In the same commit, write the post-PR records:
    - Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature.
-   - Read the PR's CI run with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. Take the run of the pipeline workflow on the PR head. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})`, with the seconds from `run_started_at` to `updated_at`. If the call returns no run, write no marker.
+   - Read the PR's CI run with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. Take the earliest run on that head. The PR close starts a later run that holds only the branch cleanup. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})`, with the seconds from `run_started_at` to `updated_at`. If the call returns no run, write no marker.
    - Set the `**PR:**` field of the feature's changelog in `plan/changelog/` to the PR link.
 
 Go back to Step 3.

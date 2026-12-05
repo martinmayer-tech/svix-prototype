@@ -88,3 +88,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs: component.yml at 0.3.0 with the ship order. architecture-overview.md gains the ship order and post-merge commit. (2026-12-05T23:48:30Z)
 - Tests run: full suite: 91 passed, 0 failed (2026-12-05T23:48:41Z)
 - Complete: P2 (2026-12-05T23:48:41Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-05T23:48:57Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Rework: REQ-002: the REST runs call returns two runs per head, the PR run and the close run. Step 5 now names the earliest run. (2026-12-05T23:48:57Z)
