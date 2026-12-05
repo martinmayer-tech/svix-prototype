@@ -1,7 +1,7 @@
 ---
 title: "ADR 0016: Reset the session branch after the cleanup run"
 summary: "After a squash the loop waits for the PR close run, then pushes with a lease or with -u by the remote state."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.4.0"
 ---
