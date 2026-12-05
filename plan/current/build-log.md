@@ -146,8 +146,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T20:26:13Z` |
-| End | `2026-12-05T20:45:10Z` |
-| Wall clock | `19` |
+| End | `2026-12-05T21:30:06Z` |
+| Wall clock | `64` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -185,6 +185,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 78 passed, 0 failed (2026-12-05T20:45:10Z)
 
 - Reopened: P4: CI fails on PR 1 because no commit holds plan/backlog/index.md, and its generated sentence is passive. The human approved the reopen and any later reopen for a miss. (2026-12-05T21:28:31Z)
+- RED: U11-backlog-setup (2026-12-05T21:29:16Z)
+- GREEN: U11-backlog-setup (2026-12-05T21:30:05Z)
+- Done: U11-backlog-setup (code, inline, none, 2026-12-05T21:30:06Z)
+
+- Rework: P4: setup now creates plan/backlog/.next-id and plan/backlog/index.md. The loop's Step 1 commits both together. The generated index sentence is now active. (2026-12-05T21:30:06Z)
+- Tests run: REQ-010: ravintio-north-star/tests/backlog-setup.test.mjs (2026-12-05T21:30:06Z)
+- Tests run: full suite: 83 passed, 0 failed (2026-12-05T21:30:06Z)
+- Complete: P4 (2026-12-05T21:30:06Z)
 
 ---
 
@@ -193,11 +201,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `298` |
+| Total wall clock | `343` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `1` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `3` |
+| Self-corrections | `4` |
 | Phases skipped | `none` |

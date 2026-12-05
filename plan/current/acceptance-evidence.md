@@ -11,8 +11,8 @@
 | Build | Not applicable. Setup in a fresh clone passes `--doctor`. |
 | Archetype gates | None installed. Exit 0. |
 | Consistency, docs, and version checks | All exit 0. The version is 0.1.0. |
-| Self-correction cycles | 0 in P3. 3 in P4, each logged as `Rework:` or `Resolved:`. |
-| Suite after ship fixes | 78 of 78 pass. |
+| Self-correction cycles | 0 in P3. 4 in P4, each logged as `Rework:` or `Resolved:`. |
+| Suite after ship fixes | 83 of 83 pass. |
 
 ## Security
 

@@ -16,7 +16,8 @@
 - `consistency-check` flags an ADR with no `**Decided by:**` line.
 - The phase skills have no run modes and no human gates. The stops cover real risks and north-star conflicts only.
 - CI allows the exact host PR footer on a `claude/` or `ccr-` head only (ADR-0011). Local sessions stay fully enforced.
-- The pack has its own suite: 78 tests under `ravintio-north-star/tests/`.
+- Setup creates `plan/backlog/.next-id` and `plan/backlog/index.md`. The loop's first step commits both together.
+- The pack has its own suite: 83 tests under `ravintio-north-star/tests/`.
 
 ## Why
 
@@ -32,10 +33,11 @@ The human wants one way of working: write a loose north star, then let the agent
 - Ship fixed `build-log-check.mjs`. It counted the P0 `product.yml` commit as P2 work.
 - Ship reopened the feature after PR 1 failed CI on the host footer. The human agreed the ADR-0011 caveat.
 - The reopen moved the log back with `git mv`. `build-log-check.mjs` now follows renames to find the log's first commit.
+- PR 1 then failed CI on the backlog index. No commit held it, and its generated sentence was passive. The human approved the reopen and any later reopen for a miss.
 
 ## Validation results
 
-- 78 of 78 tests pass. P3 ran 69 of 69 in a clean clone. Ship added 9 tests for its fixes.
+- 83 of 83 tests pass. P3 ran 69 of 69 in a clean clone. Ship added 14 tests for its fixes.
 - 20 of 25 criteria verified by a run. 5 rest on skill text.
 - Security: 0 critical, 0 high, 1 medium, 5 low, 2 informational.
 - Consistency, docs, version, and doctor checks pass.
