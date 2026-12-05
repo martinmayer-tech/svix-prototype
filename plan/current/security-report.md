@@ -23,6 +23,7 @@ No critical or high finding. The main risk is the design choice itself: the agen
 | S-003 | low | injection | ravintio-north-star | `merge-guard.mjs:66` trims only spaces and tabs, and the shape regexes have no `m` flag. A trailing newline, `;`, `&&`, `|`, `>`, `$(`, or a backtick fails the anchored match. Tests cover each case. | None. | mitigated |
 | S-004 | low | config | ravintio-north-star | `scripts/check-pr-into-main.mjs:39` passes any `ccr-` or `claude/` head with many commits. A human could name a branch that way to skip the one-commit rule. | The squash-only ruleset on `main` still folds it into one commit. | accepted |
 | S-005 | low | config | ravintio-north-star | The branch reset with `--force-with-lease` in `skills/ravintio-north-star/SKILL.md` Step 5 is an instruction, not a hook. A wrong branch name could rewrite another branch. | The lease refuses a branch that moved. The host allows pushes to one branch only. | accepted |
+| S-008 | low | config | ravintio-north-star | `scripts/check-attribution.mjs` drops the exact host footer on a `claude/` or `ccr-` head (ADR-0011). A local branch named `ccr-x` gets the same caveat. | Name local branches `feat/` or `hotfix/`, as `CLAUDE.md` requires. | accepted |
 | S-006 | informational | injection | ravintio-north-star | `scripts/resume-detect.mjs` prints a roadmap id only after `^\d{7}-[a-z0-9]+(-[a-z0-9]+)*$` matches. Repo text never reaches the output. | None. | mitigated |
 | S-007 | informational | auth | ravintio-north-star | `hooks/enforcement/design-confirmation.mjs:12` trusts a text line. The agent writes that line itself by design (ADR-0004). | None. The guard keeps the design-before-code order, not authority. | accepted |
 
@@ -53,4 +54,5 @@ No critical or high finding. The main risk is the design choice itself: the agen
 | R-002 crafted command | mitigated by `merge-guard.mjs` and `tests/merge-guard.test.mjs` |
 | R-003 missed path reference | mitigated: `tests/housekeeping.test.mjs` scan finds none |
 | R-006 installed hooks point at the old folder | mitigated: setup re-run, `--doctor` clean |
+| CI attribution step | `HEAD_REF` reaches the script through an environment variable, so the branch name never enters the shell text. |
 | R-004, R-005, R-007 | open: operational, checked in later runs |

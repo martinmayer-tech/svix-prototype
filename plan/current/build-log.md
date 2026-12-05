@@ -146,8 +146,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T20:26:13Z` |
-| End | `2026-12-05T20:27:36Z` |
-| Wall clock | `1` |
+| End | `2026-12-05T20:45:10Z` |
+| Wall clock | `19` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -164,11 +164,26 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: P4: build-log-check counted the P0 product.yml commit as P2 work. The P2 paths now leave out product.yml. (2026-12-05T20:27:36Z)
 - Deviation: ship changed a pack file, which ship Hard Limit 2 forbids. Backdating the P2 Start was the only other way to pass, and it would falsify the log. (2026-12-05T20:27:36Z)
 - Tests run: full suite: 71 passed, 0 failed (2026-12-05T20:27:36Z)
-- Complete: P4 (2026-12-05T20:27:36Z)
 
 - Blocked: P4: CI check validate-branch fails on PR 1. The host appends an attribution footer to the PR body on every write, and check-attribution.mjs rejects it. (2026-12-05T20:29:32Z)
 
 - Reopened: P4: the human agreed a caveat for the host PR footer in cloud sessions. The fix belongs to 0000001, because PR 1 cannot merge without it. (2026-12-05T20:43:26Z)
+- RED: U9-host-footer-caveat (2026-12-05T20:43:46Z)
+- GREEN: U9-host-footer-caveat (2026-12-05T20:43:53Z)
+- Done: U9-host-footer-caveat (code, inline, none, 2026-12-05T20:44:29Z)
+
+- Tests run: REQ-005: ravintio-north-star/tests/check-attribution.test.mjs (2026-12-05T20:44:29Z)
+- Tests run: full suite: 77 passed, 0 failed (2026-12-05T20:44:29Z)
+- Decision: ADR-0011, decided by the human. CI allows the exact host footer on a claude/ or ccr- head only. (2026-12-05T20:44:29Z)
+- Resolved: P4: the PR 1 attribution stop. check-attribution.mjs takes --head-ref, and CI passes the head ref. (2026-12-05T20:44:29Z)
+
+- RED: U10-build-log-check-follow (2026-12-05T20:44:59Z)
+- GREEN: U10-build-log-check-follow (2026-12-05T20:44:59Z)
+- Done: U10-build-log-check-follow (code, inline, none, 2026-12-05T20:45:10Z)
+
+- Rework: P4: the reopen moved the log back with git mv, so build-log-check dated P2 from the reopen. The log lookup now follows renames. (2026-12-05T20:45:10Z)
+- Tests run: full suite: 78 passed, 0 failed (2026-12-05T20:45:10Z)
+- Complete: P4 (2026-12-05T20:45:10Z)
 
 ---
 
@@ -177,11 +192,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `280` |
+| Total wall clock | `298` |
 | Total agents spawned | `1` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `1` |
 | Primary tier agent calls | `1` |
 | Cheaper tier agent calls | `0` |
-| Self-corrections | `1` |
+| Self-corrections | `3` |
 | Phases skipped | `none` |
