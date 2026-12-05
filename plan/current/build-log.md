@@ -77,3 +77,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `U1-reset and U2-docs run inline as content units.` |
+- RED: U1-reset (2026-12-05T23:53:43Z)
+- RED: U2-docs (2026-12-05T23:53:43Z)
+- GREEN: U1-reset (2026-12-05T23:54:03Z)
+- Done: U1-reset (content, inline, none, 2026-12-05T23:54:03Z)

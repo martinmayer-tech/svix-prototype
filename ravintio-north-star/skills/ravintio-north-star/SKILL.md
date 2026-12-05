@@ -96,9 +96,14 @@ Ship raises the PR and waits for CI. Then:
    - `gh pr merge {n} --squash --delete-branch`
    - `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash` where the host refuses `gh pr`
 5. If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
-6. Run `git fetch origin main`. Cut the next branch from `origin/main` (ADR-0008):
+6. Cut the next branch from `origin/main` (ADR-0008, ADR-0016):
+   - First wait for the PR's close run to end, for up to 5 minutes. List the runs with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. The close run is the latest run on that head, and it holds the `cleanup-branch` job. Never push before it ends, because the job can delete the new push.
+   - Run `git fetch --prune origin`.
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
-   - Where the host allows one push branch only, reset that branch to `origin/main`. Push it with `git push --force-with-lease origin {branch}`. Use this command for this case only.
+   - Where the host allows one push branch only, reset it with `git checkout -B {branch} origin/main`. Then check the remote with `git ls-remote --heads origin {branch}`:
+     - If the branch exists, push with `git push --force-with-lease origin {branch}`. Use this command for this case only.
+     - If CI deleted the branch, push with `git push -u origin {branch}` and no force.
+   - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
 7. Set the row to `shipped` with the PR link. Add a change-log line. Commit it on the new branch. It ships with the next feature.
 8. In the same commit, write the post-PR records:
    - Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature.

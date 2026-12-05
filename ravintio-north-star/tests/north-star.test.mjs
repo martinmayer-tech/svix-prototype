@@ -36,3 +36,22 @@ test("req-006-continuous-loop: skill and report template exist", () => {
   assert.match(s, /status: achieved/);
   assert.ok(existsSync(join(PACK, "templates/north-star-report.template.md")));
 });
+
+test("req-001-deleted-branch-reset: Step 5 waits for the close run, then pushes by the remote state", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
+  const step5 = t.slice(t.indexOf("### Step 5"), t.indexOf("### Step 6"));
+  const wait = step5.indexOf("close run");
+  const lease = step5.indexOf("--force-with-lease");
+  assert.ok(wait > 0 && lease > wait, "the wait on the close run comes before any push");
+  assert.match(step5, /git ls-remote --heads origin \{branch\}/);
+  assert.match(step5, /git push -u origin \{branch\}/);
+  assert.match(step5, /git checkout -B \{branch\} origin\/main/);
+});
+
+test("req-001-deleted-branch-reset: ADR-0008 has a revision for the deleted branch", () => {
+  const t = readFileSync(join(PACK, "..", "docs/adr/0008-session-branches.md"), "utf8");
+  const rev = t.slice(t.indexOf("## Revision"));
+  assert.ok(t.includes("## Revision"), "a revision section exists");
+  assert.match(rev, /ADR-0016/);
+  assert.match(rev, /deleted/);
+});
