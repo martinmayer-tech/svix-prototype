@@ -137,3 +137,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Phases skipped | `none` |
 - Deviation: docs-check ship flagged docs/architecture-overview.md as NOT updated. P2 had left it unchanged. The agent added the context rule to Communication Patterns. (2026-12-05T22:19:30Z)
 - Deviation: gate-write blocked the Step 6 write to product.yml, because Step 4 had archived design.md. The agent copied the confirmed design back to plan/current/ for that one step, then removed it. Backlog 0000004 tracks the order defect. (2026-12-05T22:20:38Z)
+- CI duration: 8s (run 47576412601, 2026-12-05T22:22:21Z)
+- Merged: PR #3 (2026-12-05T22:22:21Z)
