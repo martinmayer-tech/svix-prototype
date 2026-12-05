@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T22:15:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T22:15:54Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog 0000002 (reset a deleted session branch): left. The north-star limits exclude branch reset behaviour. (2026-12-05T22:15:06Z)
 - Adoption mode: standard iterative. Signal: plan/_archive/ holds 0000001.
 - Version: 0.1.0 to 0.2.0, a minor bump.
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-3, and a minor bump to 0.2.0. [source: agent]
+- Design confirmed: agent (2026-12-05T22:15:54Z)
+- Run speed: standard (2026-12-05T22:15:54Z)
+- Complete: P0 (2026-12-05T22:15:54Z)
