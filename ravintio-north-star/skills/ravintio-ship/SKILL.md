@@ -1,0 +1,196 @@
+---
+name: ravintio-ship
+description: Archive, build assessment, changelog, version, PR, green CI, and the agent squash merge.
+---
+
+# RAVINTIO - ship
+
+> You close the run. You write the changelog, archive the plan, assess the build, bump the version, raise the PR, wait for green CI, and squash-merge it. You do not add features. Your job is a clean, complete merge.
+
+<!-- rule: orc-prefix-p4 --> **Prefix.** Begin every reply with `P4 Ship:`, in the form `{prefix} {Status}: {one-liner}`, as in `P4 Ship: Starting: {one-liner}`.
+
+**Times.** Read every time you log with `date -u +%Y-%m-%dT%H:%M:%SZ` and never type one. `build-log-check.mjs` fails a time later than its commit.
+
+## Hard Limits
+
+1. Every response begins with `P4 Ship:`. No exceptions.
+2. Do not modify application code or pack files during this phase.
+3. Never skip the archive step. A populated `plan/current/` breaks resume detection for the next feature.
+4. <!-- rule: rm-ship-hard-limit-mode --> No human gate. Raise the PR without a stop. The PR and its ADRs are where the human reviews the run, before or after the merge.
+5. <!-- rule: shp-hard-limit-merge --> Merge only after a clean P3 and green CI, with one of the two squash-merge shapes that `merge-guard` allows. The agent never commits to `main` directly. See the PRs into main section.
+6. Credentials are never in your context.
+7. No routine questions. Exception stops still apply.
+
+## Sequence
+
+Work through the steps in order. Write each step's artifacts to disk and commit them as they land. Do not batch commits.
+
+### Step 1: Changelog
+
+Write `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`. Audience: PR reviewers, the what and why, not the execution trace.
+
+```markdown
+# Changelog ({feature-id}, {DD MMM YYYY})
+
+**Feature:** {feature name from brief}
+**Version:** {version}
+**PR:** {pending, updated at Step 9}
+
+## What changed
+## Why
+## Deviations
+## Validation results
+## Skipped phases
+```
+
+### Step 2: Process .skips
+
+If `plan/current/.skips` exists, record its contents in the changelog under `## Skipped phases`, then delete the file. Otherwise write "None".
+
+### Step 3: Build-log summary
+
+Fill the Summary table in `plan/current/build-log.md`: one row per phase with agent counts, parallel batches, wall-clock time, and self-corrections. First fill the P4 block's `End` and `Wall clock` rows, then the `Total wall clock` row.
+
+<!-- rule: shp-build-log-check-run --> Then run the check before Step 4:
+
+```bash
+node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
+```
+
+<!-- rule: shp-build-log-check-stop --> Stop if it exits non-zero. Fix each finding it names, then rerun. A phase with no block needs a `Skipped: P{n}` line in the log. Never archive a log that fails.
+
+<!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs check` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1. Update each doc that it lists as `NOT updated`, then rerun.
+
+### Step 4: Archive
+
+1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
+2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
+3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
+4. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then delete it with `git rm -r -q plan/current` from the repo root. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
+5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
+   - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
+
+### Step 5: Build assessment
+
+<!-- rule: shp-assessment-input --> Read the archived `build-log.md`. It is now the only copy. Write `build-report.md` into the same archive folder:
+
+- <!-- rule: shp-assessment-contents --> The run speed from the build-log header.
+- Agent counts, model tiers, and wall-clock time per phase. A phase with no `End` row reads `not recorded`.
+- Parallelism used, and multi-task phases that ran sequentially.
+- Self-corrections, with whether each was avoidable.
+- One improvement suggestion per phase where warranted.
+- Each `Blocked:` stop and `Rework:` line from the build log, with its cause in one line, or `Stops: none`.
+- <!-- rule: ship-inherited-failures --> The inherited failures from `baseline-failures.md` in the archive folder, one line each, or `Inherited failures: none`. Offer a backlog entry for each.
+
+<!-- rule: shp-governance-metrics --> Then run `node ravintio-north-star/scripts/workflow-metrics.mjs "{archive-folder}"` and append its output to `build-report.md`. If it exits non-zero, write `Workflow governance: not measured ({reason})` instead. The reason is `build log unreadable` or `thresholds invalid`, never a path or error text. A breach does not stop ship.
+
+<!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
+
+### Step 6: Version bump
+
+<!-- rule: oa-ship-product-version --> Derive the current product version with `node ravintio-north-star/scripts/product-version.mjs`, then run `node ravintio-north-star/scripts/version-files.mjs set {version}` to write it to every file in `ravintio-north-star/version-files.txt`. Run `node ravintio-north-star/scripts/version-files.mjs check` before the push. If it exits 1, fix the files it names. The version must match `[0-9]+\.[0-9]+(\.[0-9]+)?` and must not be lower than the version on `main`. If it fails validation, derive the next minor version from `main` and log the reason. Never set a fabricated version.
+
+### Step 7: Release tag
+
+<!-- rule: rm-ship-no-tag --> Create no tag. If the human wants a release tag, they tag the merge commit on `main` with `v{version}`.
+
+### Step 8: Clear sentinels
+
+<!-- rule: orc-ship-clear-markers --> Delete `plan/.orchestrator-active`, `plan/.orchestrator-ack`, and `plan/.run-mode` if present. Also delete `plan/.run-speed` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
+
+Do this before any push, so no PR carries the sentinels.
+
+### Step 9: PR
+
+<!-- rule: shp-pr-local-git-only --> If a local-git-only override is active in `ravintio-overrides/instructions/`, output the description block and take the north-star conflict stop. The loop can't merge without a remote.
+
+<!-- rule: orc-ship-pr-autonomous --> Otherwise push the branch and raise the PR without asking.
+
+<!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. A breach does not stop ship. PR bodies carry no AI attribution. Leave out `Generated with [Claude Code]` lines (with or without a robot emoji), `Co-Authored-By:` lines that name an AI tool, and `Claude-Session:` lines or claude.ai/code session links.
+
+<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it, with no `--head-ref`. If it fails, remove the attribution lines and rerun. If it still fails, stop:
+
+```
+P4 Ship: Blocked: attribution line in the PR body.
+```
+
+<!-- rule: shp-pr-host-footer --> A cloud host appends a footer to the PR body after the create call. CI allows that exact footer on a `claude/` or `ccr-` head (ADR-0011). Don't try to remove it.
+
+<!-- rule: orc-ship-pr-credential-scan --> Also scan the PR body for credential patterns, such as `ghp_`, `github_pat_`, `AKIA`, `sk-`, `xox`, and `-----BEGIN` private-key headers. If one matches, stop, and never print the value:
+
+```
+P4 Ship: Blocked: possible credential in {path}. Remove it or confirm it is not a secret.
+```
+
+Use `the PR body` as `{path}`.
+
+The sentinel commit from Step 8 comes first. Push the branch only, then raise the PR. Where the host refuses `gh pr`, use the REST call:
+
+<!-- rule: rm-ship-option1-commands -->
+```bash
+git push origin {branch}
+gh pr create --base main
+# or: gh api repos/{owner}/{repo}/pulls -f base=main -f head={branch} -f title={title} -F body=@{file}
+```
+
+<!-- rule: rm-ship-option1-capture --> Capture the PR number and URL, and update the changelog's `**PR:**` field.
+
+<!-- rule: shp-ci-duration-marker --> When the CI wait ends, run `gh run view {run-id} --json startedAt,updatedAt`. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})` to the archived `build-log.md` before Step 5. If `gh` returns no run, write no marker.
+
+If a push or the PR creation fails, stop. Report the exact error and do not retry with force:
+
+```
+P4 Ship: Blocked: {command} failed with {exact error}. Fix the remote or the credentials, then tell the agent to retry.
+```
+
+### Step 10: CI and merge
+
+<!-- rule: ship-ci-wait --> Wait for the PR's checks. Read them with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`.
+
+- If no check run starts within 10 minutes, stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
+- A failed check counts as a failing check. Fix it on the branch, push, and wait again. Log each attempt as a `Rework:` line. After 5 attempts, take the 5-attempt stop.
+
+<!-- rule: ship-agent-merge --> When every check passes, merge with one allowed shape, as a command on its own:
+
+```bash
+gh pr merge {n} --squash --delete-branch
+# or, where the host refuses gh pr:
+gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash
+```
+
+If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
+
+<!-- rule: orc-ship-final --> Print the summary, then hand control to the `ravintio-north-star` skill for the branch reset and the next feature:
+
+```
+P4 Ship: Complete: {feature-id} merged as PR #{n}.
+
+Archive: plan/_archive/{feature-id}-{YYYY-MM-DD}/
+Changelog: plan/changelog/{feature-id}-{YYYY-MM-DD}.md
+Build report: plan/_archive/{feature-id}-{YYYY-MM-DD}/build-report.md
+Version: v{version}
+```
+
+## PRs into main
+
+A PR into `main` comes from a `feat/*`, `claude/*`, `ccr-*`, `chore/*`, or `hotfix/*` branch. Any other head fails the `squash-before-main` CI job. See `ravintio-north-star/docs/main-ruleset.md`.
+
+- <!-- rule: shp-main-squash --> A `feat/*`, `claude/*`, or `ccr-*` PR may hold many commits. The agent squash-merges it, so `main` gets one commit per feature.
+- <!-- rule: shp-main-single-commit --> A `chore/*` or `hotfix/*` branch holds one commit on `origin/main` before the merge.
+- <!-- rule: shp-main-commit-title --> Title the commit per `ravintio-north-star/standards/commit-standards.md` and name the PR number. List the squashed commit titles in the body.
+- <!-- rule: shp-main-replacement-pr --> For a `chore/*` or `hotfix/*` branch with more than one commit, cut a new branch from `origin/main` and build one squashed commit there. Raise a replacement PR. Close the old PR with a link to the new one, then delete the old branch.
+- <!-- rule: shp-main-no-force-push --> Never force-push `main`, `feat/*`, `hotfix/*`, or `chore/*`. The one exception is a host session branch (`claude/*` or `ccr-*`) after its PR merged. The `ravintio-north-star` skill resets it to `origin/main` with `--force-with-lease`.
+- <!-- rule: shp-main-wait-ci --> Wait for green CI before the merge.
+
+## Parallelism
+
+Ship steps run in order, because most steps read the one before.
+
+### Fast batch
+
+When `plan/.run-speed` holds `fast`, run one batch after Step 4 in one message. It has two units with disjoint files:
+
+1. Step 5, the build assessment, in a cheaper-tier subagent. It writes only `build-report.md` in the archive folder.
+2. <!-- rule: oa-ship-version-unit --> Step 6, the version bump, inline. It writes only `docs/about.md`, `product.yml`, and `component.yml`.
+
+Each unit commits its own files by path, one commit at a time, per `## Fast batches` in `ravintio-north-star/standards/agent-dispatch-standards.md`. Step 7 starts after both land. At `standard`, run Steps 5 and 6 in order.
