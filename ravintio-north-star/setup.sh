@@ -1271,6 +1271,23 @@ EOF
     echo "  + plan/feature-structure.md (created)"
   fi
 
+  # The backlog counter and its index start together, so the first commit
+  # holds both and the CI index check passes on the first PR.
+  if [ ! -f "$plan_dir/backlog/.next-id" ]; then
+    if node "$SCRIPT_DIR/scripts/reserve-id.mjs" --init-only --file "$plan_dir/backlog/.next-id"; then
+      echo "  + plan/backlog/.next-id (created)"
+    else
+      echo "  ! Warning: could not create plan/backlog/.next-id, continuing" >&2
+    fi
+  fi
+  if [ ! -f "$plan_dir/backlog/index.md" ]; then
+    if node "$SCRIPT_DIR/scripts/backlog-index.mjs" --root "$PROJECT_ROOT" >/dev/null; then
+      echo "  + plan/backlog/index.md (created)"
+    else
+      echo "  ! Warning: could not create plan/backlog/index.md, continuing" >&2
+    fi
+  fi
+
   # Add tool ignore rules to keep context windows lean
   local ignore_content="
 # RAVINTIO - Token Reduction (keeps agent semantic search from bloating context)

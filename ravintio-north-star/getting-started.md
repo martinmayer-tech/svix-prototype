@@ -67,6 +67,7 @@ Setup installs:
 - The `CLAUDE.md` boot file.
 - Git hooks and the orchestrator sentinel machinery, activated automatically.
 - The `plan/current/` folder.
+- The backlog id counter `plan/backlog/.next-id` and the backlog index `plan/backlog/index.md`. The loop commits both together at its first step.
 
 Setup removes skills that you place straight into `.claude/skills/`. Keep your own skills in `ravintio-overrides/capability-skills/`, and setup installs them with the pack's skills.
 

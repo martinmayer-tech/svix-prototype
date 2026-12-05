@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Reserves a block of ids from a counter file under an exclusive lock (0000199).
 //
-// Usage: node reserve-id.mjs [qty] [--file path] [--init] [--commit]
+// Usage: node reserve-id.mjs [qty] [--file path] [--init | --init-only] [--commit]
 //   qty     how many ids to reserve, 1 to 1000. Default 1.
 //   --file  the counter file. Default plan/backlog/.next-id under the current folder.
 //   --init  if the counter is missing, create it from the highest id in the
 //           backlog, archive, changelog, and roadmap folders beside it, plus one.
+//   --init-only  create the counter as --init does, reserve no id, and print
+//           nothing. An existing counter stays as it is. Setup uses it.
 //   --commit  after the reservation, commit the counter file alone (0000247).
 //             It refuses on a branch that starts with initiative/ (0000352).
 //
@@ -27,10 +29,11 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const opts = { qty: 1, file: path.join('plan', 'backlog', '.next-id'), init: false, commit: false };
+  const opts = { qty: 1, file: path.join('plan', 'backlog', '.next-id'), init: false, initOnly: false, commit: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--init') opts.init = true;
+    else if (arg === '--init-only') opts.initOnly = true;
     else if (arg === '--commit') opts.commit = true;
     else if (arg === '--file') {
       if (i + 1 >= argv.length) fail('--file needs a path');
@@ -94,6 +97,15 @@ function writeCounter(file, value, width) {
 const opts = parseArgs(process.argv.slice(2));
 const file = path.resolve(opts.file);
 const lockPath = `${file}.lock`;
+
+// Creates a missing counter and stops. It reserves no id, so setup spends none.
+if (opts.initOnly) {
+  if (!fs.existsSync(file)) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    writeCounter(file, highestId(path.dirname(path.dirname(file))) + 1, 7);
+  }
+  process.exit(0);
+}
 
 // The branch the counter commit would land on, or '' if git can't say (0000352).
 function currentBranch() {

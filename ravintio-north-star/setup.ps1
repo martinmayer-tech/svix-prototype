@@ -1428,6 +1428,21 @@ If the repo already has code:
         Write-Host "  + plan/feature-structure.md (created)"
     }
 
+    # The backlog counter and its index start together, so the first commit
+    # holds both and the CI index check passes on the first PR.
+    $backlogCounter = Join-Path (Join-Path $planDir "backlog") ".next-id"
+    if (-not (Test-Path $backlogCounter)) {
+        & node (Join-Path (Join-Path $ScriptDir 'scripts') 'reserve-id.mjs') '--init-only' '--file' $backlogCounter
+        if ($LASTEXITCODE -eq 0) { Write-Host "  + plan/backlog/.next-id (created)" }
+        else { Write-Warning "Could not create plan/backlog/.next-id, continuing" }
+    }
+    $backlogIndex = Join-Path (Join-Path $planDir "backlog") "index.md"
+    if (-not (Test-Path $backlogIndex)) {
+        & node (Join-Path (Join-Path $ScriptDir 'scripts') 'backlog-index.mjs') '--root' $ProjectRoot | Out-Null
+        if ($LASTEXITCODE -eq 0) { Write-Host "  + plan/backlog/index.md (created)" }
+        else { Write-Warning "Could not create plan/backlog/index.md, continuing" }
+    }
+
     # Add tool ignore rules to keep context windows lean
     $ignoreContent = @"
 

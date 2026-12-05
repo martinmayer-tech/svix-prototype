@@ -51,6 +51,8 @@ flowchart TD
 
 ### Step 1: Read the north star
 
+<!-- rule: ns-backlog-bootstrap --> First check that `plan/backlog/.next-id` and `plan/backlog/index.md` both have a commit, with `git ls-files`. If either has none, commit both in one commit of their own. Setup creates them, and CI checks the index on every PR. If either file is missing, run setup again first.
+
 Run `node ravintio-north-star/scripts/resume-detect.mjs`. Act on its north-star finding:
 
 - **`north star missing`:** ask one question, then wait. `hh:mm Supervise: Question: Write the north star for this repo: the goal, any limits, and the quality bar.` Write the answer to `plan/north-star.md` from the template, and commit it.
