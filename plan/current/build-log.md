@@ -71,8 +71,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T20:08:05Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T20:22:32Z` |
+| Wall clock | `14m` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -111,3 +111,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U7-docs (content, inline, none, 2026-12-05T20:22:12Z)
 - Tests run: REQ-009: ravintio-north-star/tests/housekeeping.test.mjs (2026-12-05T20:22:12Z)
 - Deviation: the repo has one component, so docs/architecture-overview.md holds the component registry and the dependency graph. No separate files exist for them. (2026-12-05T20:22:12Z)
+- Tests run: full suite: 69 passed, 0 failed (2026-12-05T20:22:32Z)
+- Batches: the run speed is standard, so one agent ran U1 to U7 inline in Concurrency plan batch order. No subagent ran. (2026-12-05T20:22:32Z)
+- Complete: P2 (2026-12-05T20:22:32Z)
