@@ -94,8 +94,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T23:48:57Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T23:49:28Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -103,3 +103,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Rework: REQ-002: the REST runs call returns two runs per head, the PR run and the close run. Step 5 now names the earliest run. (2026-12-05T23:48:57Z)
+- Checks: tests 91 of 91, consistency, docs, prose, backlog, archetype gates, check-pr-into-main. All exit 0. (2026-12-05T23:49:28Z)
+- Security: no critical or high finding. (2026-12-05T23:49:28Z)
+- Accepted: agent (2026-12-05T23:49:28Z)
+- Complete: P3 (2026-12-05T23:49:28Z)
