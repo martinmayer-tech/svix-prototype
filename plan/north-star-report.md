@@ -32,3 +32,9 @@ None.
 
 - 0000002: reset a session branch that CI deleted. The CI cleanup job deleted the branch again after PR 3.
 - 0000004: ship sets the version after it archives the design, so `gate-write` blocks the version bump.
+- 0000005: the baseline recorder can't read the pack's own node:test output.
+- 0000006: ship writes records after the PR, and the CI marker step can't run on this host.
+- 0000007: P2 doesn't run the docs ship check.
+- 0000008: stale `src/ravintio-north-star/` paths and no local skill refresh after a pack edit.
+- 0000009: the PR guard blocks a PR create command whose text names the squash command.
+- 0000010: `plan/.run-speed` shows as an untracked file during a run.
