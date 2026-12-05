@@ -50,3 +50,18 @@ test("req-007-risk-stops: boot Hard Limits 3 and 4 let the agent decide additive
   assert.match(t, /3\. \*\*No direct schema modification\.\*\*.*additive change itself/);
   assert.match(t, /4\. \*\*Destructive schema operations require human approval\.\*\*/);
 });
+
+test("req-001-context-hygiene-wording: context rules name agent actions and never ask the human to clear", () => {
+  const refs = [
+    "skills/ravintio-orchestrator/SKILL.md",
+    "skills/ravintio-orchestrator/references/orchestrator-context-hygiene.md",
+    "skills/ravintio-orchestrator/references/orchestrator-phase-invocation.md",
+    "skills/ravintio-orchestrator/references/orchestrator-p0-start-actions.md",
+  ];
+  for (const r of refs) {
+    assert.doesNotMatch(read(r), /Issue `\/clear`|compact instead|compact or clear|Clearing context/, r);
+  }
+  const hygiene = read("skills/ravintio-orchestrator/references/orchestrator-context-hygiene.md");
+  assert.match(hygiene, /never asks the human to clear context/);
+  assert.match(hygiene, /commits every artifact/);
+});

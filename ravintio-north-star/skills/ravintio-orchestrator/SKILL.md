@@ -95,7 +95,7 @@ Read these reference files before you act on their topic. Each holds rules moved
 | Confirming the design | `references/orchestrator-p0-gate.md` |
 | Invoking P1, P2, P3, or P4 | `references/orchestrator-phase-invocation.md` |
 | An exception stop, or writing a `Blocked:` line | `references/orchestrator-exception-stops.md` |
-| Clearing context at discovery start or after ship | `references/orchestrator-context-hygiene.md` |
+| Context hygiene at discovery start, after ship, or a large phase end | `references/orchestrator-context-hygiene.md` |
 
 ---
 

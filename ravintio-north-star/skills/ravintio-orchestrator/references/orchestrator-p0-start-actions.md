@@ -6,7 +6,7 @@
 
 Perform in order, before the self-check begins:
 
-1. <!-- rule: p0-start-context-reset --> **Context reset** (fresh starts only): apply the Context Hygiene procedure.
+1. <!-- rule: p0-start-context-reset --> **Context hygiene** (fresh starts only): commit every artifact and continue, as `orchestrator-context-hygiene.md` states. Never ask the human to clear context.
 
 2. <!-- rule: p0-start-preflight --> **Pre-flight** (fresh starts only): run `git branch --show-current` and report it. Check that the previous roadmap feature merged and that the branch starts at `origin/main`. The `ravintio-north-star` skill cuts or resets the branch after each merge. Take the feature id from the roadmap row.
 

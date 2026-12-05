@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "ravintio-north-star"
 name: "RAVINTIO North Star"
-feature: "0000001-ravintio-north-star"
-version: "0.1.0"
+feature: "0000003-context-clear-wording"
+version: "0.2.0"
 status: "active"
 type: "component-pack"
 domain: "developer-tooling"
@@ -35,6 +35,7 @@ exceptions:
   - "Supports Claude Code only."
   - "Has no run modes and no human gates. The north star is the only routine human input."
   - "Runs one feature at a time. It has no parallel feature runs and no background driver."
+  - "Does not clear or compact its own context, and never asks the human to clear it. It commits every artifact at each context bookend."
 
 stack:
   language: "bash | powershell | javascript"
