@@ -135,3 +135,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `5` |
 | Phases skipped | `none` |
+- Deviation: docs-check ship flagged docs/architecture-overview.md as NOT updated. P2 had left it unchanged. The agent added the context rule to Communication Patterns. (2026-12-05T22:19:30Z)

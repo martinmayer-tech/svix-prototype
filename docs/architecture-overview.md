@@ -28,6 +28,8 @@ flowchart LR
 
 Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line.
 
+The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
+
 ## Data Ownership
 
 | Data Store | Owner | Consumers |
