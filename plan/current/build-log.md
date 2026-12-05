@@ -120,12 +120,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-05T20:22:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-05T20:26:07Z` |
+| Wall clock | `4m` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `1` |
-| Notes | `The docs edit pass runs in one subagent while the agent runs the checks and the security review.` |
+| Notes | `One subagent ran the docs edit pass while the agent ran the checks and the security review.` |
 
+
+- Docs edit: README.md: a fragment became a full sentence (2026-12-05T20:26:07Z)
+- Docs edit: docs/architecture-overview.md: "fixes its scope" became "sets its scope" (2026-12-05T20:26:07Z)
+- Docs edit: getting-started.md step 5: two wording fixes, one unclear "it" and one repeat (2026-12-05T20:26:07Z)
+- Docs edit: pipeline-reference.md: the conflict item splits term and definition (2026-12-05T20:26:07Z)
+- Docs edit: workflows/feature-pipeline.md: seven fixes to long sentences, a repeat, and the actor (2026-12-05T20:26:07Z)
+- Docs edit pass: 11 edits, 1 cycle, prose-check exit 0 (2026-12-05T20:26:07Z)
+- Checks: lint, tests, consistency, docs, version, and archetype gates pass. 0 self-correct cycles. (2026-12-05T20:26:07Z)
+- Security: 0 critical, 0 high, 1 medium, 4 low, 2 informational (2026-12-05T20:26:07Z)
+- Verification: 20 verified, 5 unverified (docs only), 0 failed (2026-12-05T20:26:07Z)
+- Complete: P3 (2026-12-05T20:26:07Z)
