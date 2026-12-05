@@ -168,6 +168,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 - Blocked: P4: CI check validate-branch fails on PR 1. The host appends an attribution footer to the PR body on every write, and check-attribution.mjs rejects it. (2026-12-05T20:29:32Z)
 
+- Reopened: P4: the human agreed a caveat for the host PR footer in cloud sessions. The fix belongs to 0000001, because PR 1 cannot merge without it. (2026-12-05T20:43:26Z)
+
 ---
 
 ## Summary
