@@ -39,7 +39,8 @@ const METRICS = [
   { key: "ci-duration-seconds", label: "Longest CI run (seconds)" },
 ];
 
-// "CI duration: {seconds}s (run {run-id}, {timestamp})", written by ship.
+// "CI duration: {seconds}s (run {run-id}, {timestamp})", written by the north-star
+// skill after the merge. With no marker the CI row reads "not measured".
 const CI_DURATION = /^CI duration: (\d+)s \(run ([^,)\s]+)[,)]/;
 
 function fail(msg, code = 1) {
@@ -202,7 +203,7 @@ const shown = [
   String(tally.blocked),
   String(tally.design),
   String(tally.gate),
-  tally.ci.run ? `${tally.ci.seconds} (run ${tally.ci.run})` : "0",
+  tally.ci.run ? `${tally.ci.seconds} (run ${tally.ci.run})` : "not measured",
 ];
 
 let breaches = 0;

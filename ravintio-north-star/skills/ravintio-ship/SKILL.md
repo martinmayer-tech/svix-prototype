@@ -34,7 +34,7 @@ Write `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`. Audience: PR reviewers, the
 
 **Feature:** {feature name from brief}
 **Version:** {version}
-**PR:** {pending, updated at Step 9}
+**PR:** {pending. The north-star skill sets the link in its post-merge commit}
 
 ## What changed
 ## Why
@@ -51,7 +51,7 @@ If `plan/current/.skips` exists, record its contents in the changelog under `## 
 
 Fill the Summary table in `plan/current/build-log.md`: one row per phase with agent counts, parallel batches, wall-clock time, and self-corrections. First fill the P4 block's `End` and `Wall clock` rows, then the `Total wall clock` row.
 
-<!-- rule: shp-build-log-check-run --> Then run the check before Step 4:
+<!-- rule: shp-build-log-check-run --> Then run the check before Step 4 and the archive:
 
 ```bash
 node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
@@ -61,7 +61,13 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 
 <!-- rule: docs-ship-check --> If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs check` and `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` before the archive. Stop on exit 1. Update each doc that it lists as `NOT updated`, then rerun.
 
-### Step 4: Archive
+### Step 4: Version bump
+
+<!-- rule: oa-ship-product-version --> Take the version from `design.md`. Under a `versionPolicy` other than `explicit`, derive it with `node ravintio-north-star/scripts/product-version.mjs`. Then run `node ravintio-north-star/scripts/version-files.mjs set {version}` to write it to every file in `ravintio-north-star/version-files.txt`. Run `node ravintio-north-star/scripts/version-files.mjs check` before the push. If it exits 1, fix the files it names. The version must match `[0-9]+\.[0-9]+(\.[0-9]+)?` and must not be lower than the version on `main`. If it fails validation, derive the next minor version from `main` and log the reason. Never set a fabricated version.
+
+This step runs before the archive, while `plan/current/design.md` still exists. `gate-write` needs the design for the `product.yml` write.
+
+### Step 5: Archive
 
 1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
 2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
@@ -70,7 +76,7 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
    - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
 
-### Step 5: Build assessment
+### Step 6: Build assessment
 
 <!-- rule: shp-assessment-input --> Read the archived `build-log.md`. It is now the only copy. Write `build-report.md` into the same archive folder:
 
@@ -85,10 +91,6 @@ node ravintio-north-star/scripts/build-log-check.mjs plan/current/build-log.md
 <!-- rule: shp-governance-metrics --> Then run `node ravintio-north-star/scripts/workflow-metrics.mjs "{archive-folder}"` and append its output to `build-report.md`. If it exits non-zero, write `Workflow governance: not measured ({reason})` instead. The reason is `build log unreadable` or `thresholds invalid`, never a path or error text. A breach does not stop ship.
 
 <!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
-
-### Step 6: Version bump
-
-<!-- rule: oa-ship-product-version --> Derive the current product version with `node ravintio-north-star/scripts/product-version.mjs`, then run `node ravintio-north-star/scripts/version-files.mjs set {version}` to write it to every file in `ravintio-north-star/version-files.txt`. Run `node ravintio-north-star/scripts/version-files.mjs check` before the push. If it exits 1, fix the files it names. The version must match `[0-9]+\.[0-9]+(\.[0-9]+)?` and must not be lower than the version on `main`. If it fails validation, derive the next minor version from `main` and log the reason. Never set a fabricated version.
 
 ### Step 7: Release tag
 
@@ -133,9 +135,9 @@ gh pr create --base main
 # or: gh api repos/{owner}/{repo}/pulls -f base=main -f head={branch} -f title={title} -F body=@{file}
 ```
 
-<!-- rule: rm-ship-option1-capture --> Capture the PR number and URL, and update the changelog's `**PR:**` field.
+<!-- rule: rm-ship-option1-capture --> Capture the PR number and URL. Make no record commit after the PR exists, apart from CI fixes. Each push starts CI again. The north-star skill writes the PR link and the CI marker in its post-merge commit.
 
-<!-- rule: shp-ci-duration-marker --> When the CI wait ends, run `gh run view {run-id} --json startedAt,updatedAt`. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})` to the archived `build-log.md` before Step 5. If `gh` returns no run, write no marker.
+<!-- rule: shp-ci-duration-marker --> The CI duration marker needs the finished CI run, so ship doesn't write it. The north-star skill appends it after the merge. The build report therefore reads `not measured` in its CI row.
 
 If a push or the PR creation fails, stop. Report the exact error and do not retry with force:
 
@@ -188,9 +190,4 @@ Ship steps run in order, because most steps read the one before.
 
 ### Fast batch
 
-When `plan/.run-speed` holds `fast`, run one batch after Step 4 in one message. It has two units with disjoint files:
-
-1. Step 5, the build assessment, in a cheaper-tier subagent. It writes only `build-report.md` in the archive folder.
-2. <!-- rule: oa-ship-version-unit --> Step 6, the version bump, inline. It writes only `docs/about.md`, `product.yml`, and `component.yml`.
-
-Each unit commits its own files by path, one commit at a time, per `## Fast batches` in `ravintio-north-star/standards/agent-dispatch-standards.md`. Step 7 starts after both land. At `standard`, run Steps 5 and 6 in order.
+Ship has no fast batch. Its steps run in order at both speeds, because each step reads the one before.

@@ -16,7 +16,7 @@ Read this file when you write a marker line or read a workflow governance sectio
 | `Blocked:` stops | `blocked-stops` | Exception Stops in the orchestrator |
 | Mid-pipeline design changes | `design-changes` | The mid-pipeline change reference |
 | Human corrections at stops | `gate-corrections` | The orchestrator, in a `Resolved:` line that changes the agent's choice |
-| Longest CI run (seconds) | `ci-duration-seconds` | The ship skill, when the CI wait ends |
+| Longest CI run (seconds) | `ci-duration-seconds` | The north-star skill, in its post-merge commit. Ship reports `not measured` |
 
 ## Marker lines
 

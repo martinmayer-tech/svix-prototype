@@ -89,11 +89,14 @@ Phases run in order at either speed, and every exception stop stays in place. Ea
 
 ## Ship Phase
 
-Ship is the terminal phase. It runs three steps in order.
+Ship is the terminal phase. It runs four steps in order.
 
-1. **Archive.** Ship writes the changelog entry to `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`, then archives `plan/current/` to `plan/_archive/{feature-id}-{date}/` and clears it. Ship deletes the orchestrator sentinel last, after the archive completes.
-2. **Build assessment.** An assessment sub-agent reads the archived `build-log.md` and produces a structured efficiency report at `plan/_archive/{feature-id}-{date}/build-report.md`.
-3. **Version and PR.** The agent sets the version in the files listed in `ravintio-north-star/version-files.txt`, checks the PR body for attribution lines, then raises the PR. It creates no tag. It waits for green CI and squash-merges the PR. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent outputs a PR description and takes the north-star conflict stop.
+1. **Version.** Ship writes the changelog entry to `plan/changelog/{feature-id}-{YYYY-MM-DD}.md`. It then sets the version in the files listed in `ravintio-north-star/version-files.txt`, while `plan/current/design.md` still exists.
+2. **Archive.** Ship archives `plan/current/` to `plan/_archive/{feature-id}-{date}/` and clears it. Ship deletes the orchestrator sentinel last, after the archive completes.
+3. **Build assessment.** An assessment sub-agent reads the archived `build-log.md` and produces a structured efficiency report at `plan/_archive/{feature-id}-{date}/build-report.md`.
+4. **PR.** The agent checks the PR body for attribution lines, then raises the PR. It creates no tag. It waits for green CI and squash-merges the PR. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent outputs a PR description and takes the north-star conflict stop.
+
+After the merge, the `ravintio-north-star` skill makes one post-merge commit. It holds the shipped roadmap row, the `Merged:` line, the CI duration marker, and the changelog PR link. Ship makes no record commit after the PR exists, so CI runs once per PR head.
 
 ### Build Log
 
