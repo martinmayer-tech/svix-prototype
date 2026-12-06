@@ -70,9 +70,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:38:00Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:40:41Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `161` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -93,3 +93,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3-init (code, inline, none, 2026-12-06T05:40:14Z)
 - RED: U4-docs (docs, 2026-12-06T05:40:23Z)
 - U4-docs RED check: docs-check ship exits 1 with 2 breaches, the overview and the decisions index. (2026-12-06T05:40:23Z)
+- GREEN: U4-docs (docs, 2026-12-06T05:40:24Z)
+- Done: U4-docs (docs, inline, none, 2026-12-06T05:40:24Z)
+- Docs ship check: ok (2026-12-06T05:40:24Z)
+- Full suite: 149 of 149 pass (2026-12-06T05:40:41Z)
+- Complete: P2 (2026-12-06T05:40:41Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:40:41Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
