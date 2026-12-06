@@ -75,3 +75,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-review (content, 2026-12-06T02:33:03Z)
+- GREEN: U1-review (content, 2026-12-06T02:33:37Z)
+- Done: U1-review (content, inline, none, 2026-12-06T02:33:37Z)
+- Tests run: REQ-001: ravintio-north-star/tests/review-skills.test.mjs (2026-12-06T02:33:37Z)
