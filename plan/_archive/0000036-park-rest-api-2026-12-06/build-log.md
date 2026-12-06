@@ -125,9 +125,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:41:36Z` |
-| End | `2026-12-06T05:41:42Z` |
+| End | `2026-12-06T05:42:34Z` |
 | Wall clock | `0` |
-| Wall clock (s) | `6` |
+| Wall clock (s) | `58` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -137,6 +137,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Self-corrections: 2: the init folder defect surfaced at P0, and the docs ship check wanted the overview and the decisions index (2026-12-06T05:41:42Z)
 - Complete: P4 (2026-12-06T05:41:42Z)
 
+- P4 closed: 2026-12-06T05:42:34Z
 ---
 
 ## Summary
@@ -144,8 +145,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `5` |
-| Total wall clock (s) | `319` |
+| Total wall clock | `6` |
+| Total wall clock (s) | `371` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -153,3 +154,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 14s (run 47614334934, 2026-12-06T05:42:52Z)
+- Merged: PR #22 (2026-12-06T05:42:34Z)
