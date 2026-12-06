@@ -90,3 +90,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs ship check: ok after one fix. The architecture overview lacked the new hook message and PR form. (2026-12-06T04:30:12Z)
 - Tests run: full suite: 132 passed, 0 failed (2026-12-06T04:30:15Z)
 - Complete: P2 (2026-12-06T04:30:15Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:30:24Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
