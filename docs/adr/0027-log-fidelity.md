@@ -1,7 +1,7 @@
 ---
 title: "ADR 0027: Record wall clocks in seconds and refuse a same-second GREEN"
 summary: "Phase blocks gain an optional seconds row. build-log-mark.mjs refuses a GREEN in the same second as its RED."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.13.0"
 ---
