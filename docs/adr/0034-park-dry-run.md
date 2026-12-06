@@ -1,7 +1,7 @@
 ---
 title: "ADR 0034: Park dry run"
 summary: "park and finish-pr take --dry-run, which makes the live list call, prints each planned step, and writes nothing."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.18.0"
 ---
