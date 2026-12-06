@@ -97,10 +97,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T00:00:38Z` |
+| End | `2026-12-06T00:01:21Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Checks: tests 99 of 99, baseline script check on TAP, consistency, docs, prose, backlog, archetype gates, check-pr-into-main. All exit 0. (2026-12-06T00:01:21Z)
+- Security: no critical or high finding. (2026-12-06T00:01:21Z)
+- Accepted: agent (2026-12-06T00:01:21Z)
+- Complete: P3 (2026-12-06T00:01:21Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T00:01:21Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
