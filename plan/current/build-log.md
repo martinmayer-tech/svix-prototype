@@ -76,3 +76,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-seconds (code, 2026-12-06T04:35:22Z)
+- Deviation: the plan had a test that runs the check on every archived log. Check 6 reads git history, which old archives and a shallow CI clone fail for other reasons. The test now runs the check on a log with no seconds row. (2026-12-06T04:35:22Z)

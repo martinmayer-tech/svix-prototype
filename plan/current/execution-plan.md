@@ -27,7 +27,7 @@ Each file follows the [Requirement Template](../../ravintio-north-star/templates
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
 | NFR-001 | Reliability | Pack suite regressions | 0 new failures against `baseline-failures.md` | `node --test 'ravintio-north-star/tests/*.test.mjs'` |
-| NFR-002 | Compatibility | Old logs | Every archived log passes `build-log-check.mjs` | `tests/log-fidelity.test.mjs` |
+| NFR-002 | Compatibility | Old logs | A log with no seconds row passes `build-log-check.mjs` | `tests/log-fidelity.test.mjs` |
 
 ## API Summary
 

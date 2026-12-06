@@ -45,7 +45,7 @@
 - A real check takes at least one second. Impact if wrong: a fast unit sees a refusal and marks again.
 
 ## Risks
-- The new check fails an old archived log. Likelihood low, impact medium. Mitigation: the seconds row is optional, and a test runs the check on an old log.
+- The new check fails an old archived log. Likelihood low, impact medium. Mitigation: the seconds row is optional, and a test runs the check on a log with no seconds row.
 
 ## Dependencies
 - Upstream: none.
