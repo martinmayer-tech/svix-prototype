@@ -20,7 +20,7 @@ Read this file when you write a marker line or read a workflow governance sectio
 
 ## Marker lines
 
-- <!-- rule: orc-gov-markers --> `Rework: REQ-{nnn}: {reason} ({ISO-8601 timestamp})`
+- <!-- rule: orc-gov-markers --> `Rework: REQ-{nnn} ({unit}): {reason} ({ISO-8601 timestamp})`. The unit is optional. Name it when the fix touches one unit.
 - <!-- rule: gov-marker-pin-update --> `Pin update: {suite file}: {reason} ({ISO-8601 timestamp})`. It marks a planned edit of a pinned test, where the plan names the suite. It is not a rework.
 - <!-- rule: oa-gov-marker-blocked --> `Blocked: {exception} ({ISO-8601 timestamp})`
 - <!-- rule: oa-gov-marker-req-change --> `Requirement change: {cosmetic | additive | contradictory}: {what changed} ({ISO-8601 timestamp})`
@@ -41,7 +41,7 @@ Write each marker line to `build-log.md`. A loop may also write markers to its `
 
 `workflow-metrics.mjs` also prints a `## Dispatch by class and tier` section after the governance table. It reads the `Done:` lines described in `agent-dispatch-standards.md` and lists the unit count and the rework count for each class and tier pair.
 
-- A `Rework: REQ-{nnn}:` marker counts toward the class and tier of the last classified `Done:` line before it that names that requirement. With none, it counts as `unclassified`.
+- A `Rework:` marker that names a unit counts toward the class and tier of that unit's last classified `Done:` line. A marker with no unit counts toward the last classified `Done:` line before it that names that requirement. With none, it counts as `unclassified`.
 - A `Done:` line without class fields counts as `unclassified`.
 - The section reports and never blocks. No threshold applies. Later runs use it to tune the tier and effort table.
 

@@ -49,3 +49,40 @@ test("req-001-p4-close: Step 5 runs the close script with the merge time", () =>
   const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
   assert.match(ship, /provisional/);
 });
+
+function dispatch(t, lines) {
+  const dir = tempDir(t);
+  writeFileSync(join(dir, "build-log.md"), ["# Build Log", "", ...lines, ""].join("\n"));
+  const r = runScript("scripts/workflow-metrics.mjs", [dir]);
+  assert.equal(r.status, 0, r.stderr);
+  return r.stdout.slice(r.stdout.indexOf("## Dispatch by class and tier"));
+}
+
+test("req-002-rework-unit: a rework that names its unit counts toward that unit", (t) => {
+  const out = dispatch(t, [
+    "- Done: U1-ship (content, inline, none, 2026-12-05T23:48:06Z)",
+    "- Done: U2-metrics (code, inline, none, 2026-12-05T23:48:20Z)",
+    "- Rework: REQ-002 (U2-metrics): the runs call returns two runs (2026-12-05T23:48:57Z)",
+  ]);
+  assert.match(out, /^\| code \| inline \| 1 \| 1 \|$/m);
+  assert.match(out, /^\| content \| inline \| 1 \| 0 \|$/m);
+  assert.doesNotMatch(out, /unclassified/);
+});
+
+test("req-002-rework-unit: a rework with no unit keeps the REQ-id rule", (t) => {
+  const out = dispatch(t, [
+    "- Done: U2-metrics (code, inline, none, 2026-12-05T23:48:20Z)",
+    "- Rework: REQ-002: the runs call returns two runs (2026-12-05T23:48:57Z)",
+  ]);
+  assert.match(out, /^\| unclassified \| unclassified \| 0 \| 1 \|$/m);
+});
+
+test("req-002-rework-unit: the skills and the standard name the unit form", () => {
+  for (const p of [
+    "skills/ravintio-implement/SKILL.md",
+    "skills/ravintio-validate-and-accept/SKILL.md",
+    "standards/workflow-governance-standards.md",
+  ]) {
+    assert.match(readFileSync(join(PACK, p), "utf8"), /Rework: REQ-\{nnn\} \(\{unit\}\): \{reason\}/, p);
+  }
+});
