@@ -122,9 +122,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:39:31Z` |
-| End | `2026-12-06T04:40:07Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `36` |
+| End | `2026-12-06T04:41:20Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `109` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -133,14 +133,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 2: the plan's archived-log test was dropped because check 6 reads git history, and the docs ship check wanted the overview and the decisions index (2026-12-06T04:40:07Z)
 - Complete: P4 (2026-12-06T04:40:07Z)
+- P4 closed: 2026-12-06T04:41:20Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `7` |
-| Total wall clock (s) | `425` |
+| Total wall clock | `8` |
+| Total wall clock (s) | `498` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -148,3 +149,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 10s (run 47609398593, 2026-12-06T04:41:40Z)
+- Merged: PR #19 (2026-12-06T04:41:20Z)
