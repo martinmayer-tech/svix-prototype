@@ -27,3 +27,19 @@ test("req-001-workflow-review: the template holds the sections the skill names",
   assert.ok(sections.length >= 5, "the template has its sections");
   for (const s of sections) assert.ok(skill.includes(s), `the skill names the section ${s}`);
 });
+
+test("req-002-north-star-review-report: the template holds the downloadable report sections", () => {
+  const t = read("templates/north-star-review-report.template.md");
+  for (const s of ["Result", "Run flow", "What changed", "Evidence from live runs", "Decisions",
+    "Departures from the rules", "Not verified", "Stops", "Open backlog", "Next step"]) {
+    assert.match(t, new RegExp(`^## ${s}$`, "m"), `the template has ## ${s}`);
+  }
+  assert.match(t, /not recorded/);
+});
+
+test("req-002-north-star-review-report: Step 6 writes the report from the template and offers it", () => {
+  const t = read("skills/ravintio-north-star/SKILL.md");
+  const step6 = t.slice(t.indexOf("### Step 6"), t.indexOf("## Context"));
+  assert.match(step6, /templates\/north-star-review-report\.template\.md/);
+  assert.match(step6, /offer/i);
+});

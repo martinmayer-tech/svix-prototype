@@ -120,7 +120,8 @@ When no `planned` or `active` row remains:
 1. Write `plan/north-star-report.md` from the template. Source every row from the roadmap, the archives, `docs/adr/`, and the backlog. Never infer a number.
 2. Set `status: achieved` in `plan/north-star.md`.
 3. Commit both, raise a PR, and merge it as in Step 5.
-4. Print `hh:mm Supervise: Complete: north star achieved. Report: plan/north-star-report.md` and stop.
+4. Write the downloadable report from `ravintio-north-star/templates/north-star-review-report.template.md` (ADR-0022). Source each number as the template says. Save it in the scratchpad as `north-star-{goal-slug}-report.md`, lowercase and hyphenated. Offer it to the human as a download. `plan/north-star-report.md` stays the repo record.
+5. Print `hh:mm Supervise: Complete: north star achieved. Report: plan/north-star-report.md` and stop.
 
 The human restarts the loop by extending the goal and setting `status: active`.
 
