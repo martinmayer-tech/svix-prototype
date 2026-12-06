@@ -12,7 +12,7 @@ Conventions for every downstream phase:
 - <!-- rule: phase-push-cadence --> **Push cadence:** push the feature branch at each phase end. A failed push is an exception stop (see Exception Stops).
 - <!-- rule: phase-skills-inbox --> **Skills inbox:** re-check at each transition.
 - <!-- rule: phase-run-speed --> **Run speed:** read `plan/.run-speed`. At `fast`, dispatch the phase's fast batch.
-- <!-- rule: phase-close-block --> **Close the block:** when a phase completes, read the clock with `date -u +%Y-%m-%dT%H:%M:%SZ`, fill `End` and `Wall clock`, and add a `Complete: P<n> ({time})` line. Never type a time.
+- <!-- rule: phase-close-block --> **Close the block:** when a phase completes, read the clock with `date -u +%Y-%m-%dT%H:%M:%SZ`, fill `End`, `Wall clock`, and `Wall clock (s)`, and add a `Complete: P<n> ({time})` line. Never type a time.
 - <!-- rule: phase-start-time-check --> **Start time:** write the block with the `Start` time you read when the phase begins. `build-log-check.mjs` fails a `Start` later than the first artifact commit of that phase and names the phase.
 
 No phase stops for the human. Each phase checks its own end condition and moves on. Exception stops still apply.

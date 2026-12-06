@@ -49,7 +49,7 @@ If `plan/current/.skips` exists, record its contents in the changelog under `## 
 
 ### Step 3: Build-log summary
 
-Fill the Summary table in `plan/current/build-log.md`: one row per phase with agent counts, parallel batches, wall-clock time, and self-corrections. First fill the P4 block's `End` and `Wall clock` rows, then the `Total wall clock` row. These times are provisional. After the squash, the north-star skill sets them again from the merge time with `build-log-close.mjs`.
+Fill the Summary table in `plan/current/build-log.md`: one row per phase with agent counts, parallel batches, wall-clock time, and self-corrections. First fill the P4 block's `End`, `Wall clock`, and `Wall clock (s)` rows. Then fill the `Total wall clock` and `Total wall clock (s)` rows. These times are provisional. After the squash, the north-star skill sets them again from the merge time with `build-log-close.mjs`.
 
 <!-- rule: shp-build-log-check-run --> Then run the check before Step 4 and the archive:
 

@@ -85,3 +85,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-marks (code, 2026-12-06T04:36:29Z)
 - Tests run: REQ-002: ravintio-north-star/tests/log-fidelity.test.mjs (2026-12-06T04:36:29Z)
 - Done: U2-marks (code, inline, none, 2026-12-06T04:36:29Z)
+- RED: U3-docs (docs, 2026-12-06T04:36:49Z)
+- U3-docs RED check: docs-check ship exits 1 with 2 breaches, the overview and the decisions index. (2026-12-06T04:36:49Z)
