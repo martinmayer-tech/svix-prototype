@@ -139,3 +139,10 @@ test("req-002-rules: the P0 start, phase, and ship rules name the script command
   assert.ok(at >= 0, "ship Step 3 has the Summary paragraph");
   assert.match(ship.slice(at, ship.indexOf("\n\n", at)), /build-log-phase\.mjs summary/);
 });
+
+test("req-003-init-folder: init creates a missing log folder", (t) => {
+  const log = join(tempDir(t), "plan", "current", "build-log.md");
+  const r = phase(log, ["init", "0000999-demo"], "2026-12-06T05:00:00Z");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(readFileSync(log, "utf8"), /^# Build Log - 0000999-demo$/m);
+});
