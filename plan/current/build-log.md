@@ -50,10 +50,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T00:05:59Z` |
+| End | `2026-12-06T00:07:22Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Artifacts: story map, REQ-001 to REQ-003, scope, risk register, glossary, execution plan, ADR-0018. (2026-12-06T00:07:22Z)
+- Consistency check: clean (2026-12-06T00:07:22Z)
+- Complete: P1 (2026-12-06T00:07:22Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T00:07:22Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
