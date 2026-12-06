@@ -39,6 +39,9 @@
  *  13. A Complete: P<n> line is not timed before the first commit of that
  *      phase's artefacts. P4 uses plan/changelog (0000617).
  *
+ *  Checks 10 and 13 read branch history, which the squash replaces. A log that holds a
+ *  "- Merged: PR #n (time)" line skips both, and the output names the skip (0000040).
+ *
  * Every finding names the phase or the unit. Exit codes: 0 = clean, 1 = findings.
  */
 
@@ -255,6 +258,9 @@ function commitTimes(path) {
   }
 }
 
+// A merged log skips checks 10 and 13, because the squash replaced their history (0000040).
+const merged = /^\s*[-*]\s*Merged:\s*PR #\d+ \(/m.test(text);
+
 // Check 10: a phase Start is not later than the first commit of its artifacts (0000576).
 // The first artifact commit is the oldest commit after the one that added the log
 // that touches the phase's artifact paths, on the first-parent line without merges. P2 counts any path outside plan/ and docs/.
@@ -273,7 +279,7 @@ function commitTimes(path) {
     execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   try {
     const dir = dirname(file);
-    const added = git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
+    const added = merged ? "" : git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
     if (added) {
       for (const [n, paths] of Object.entries(PHASE_PATHS)) {
         const body = blocks.get(Number(n));
@@ -310,7 +316,7 @@ function commitTimes(path) {
     execFileSync("git", args, { cwd, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   try {
     const dir = dirname(file);
-    const added = git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
+    const added = merged ? "" : git(dir, ["log", "--follow", "--diff-filter=A", "--format=%H", "-1", "--", basename(file)]);
     if (added) {
       const first = {};
       let fence = null;
@@ -342,6 +348,7 @@ if (blank(total) || /^not recorded$/i.test(total)) {
   findings.push(`Total wall clock: blank or "not recorded"`);
 }
 
+if (merged) console.log("build-log-check: checks 10 and 13 skipped: the log holds a Merged: line");
 if (findings.length === 0) {
   console.log("build-log-check: clean");
   process.exit(0);
