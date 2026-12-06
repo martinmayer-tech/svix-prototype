@@ -78,3 +78,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-script (code, 2026-12-06T05:31:12Z)
+- Self-correction: the template-row test cut the template at the table separator. The test now cuts at the block divider. (2026-12-06T05:32:15Z)
+- GREEN: U1-script (code, 2026-12-06T05:32:22Z)
+- Tests run: REQ-001: ravintio-north-star/tests/phase-block.test.mjs (2026-12-06T05:32:22Z)
+- Done: U1-script (code, inline, none, 2026-12-06T05:32:22Z)
