@@ -85,3 +85,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: ravintio-north-star/tests/post-squash.test.mjs (2026-12-06T04:21:51Z)
 - Done: U2-records (code, inline, none, 2026-12-06T04:21:51Z)
 - RED: U3-step5 (docs, 2026-12-06T04:22:09Z)
+- GREEN: U3-step5 (docs, 2026-12-06T04:22:42Z)
+- Tests run: REQ-003: ravintio-north-star/tests/post-squash.test.mjs, ravintio-north-star/tests/north-star.test.mjs, ravintio-north-star/tests/branch-reset.test.mjs, ravintio-north-star/tests/run-metrics.test.mjs, ravintio-north-star/tests/ship-order.test.mjs (2026-12-06T04:22:42Z)
+- Done: U3-step5 (docs, inline, none, 2026-12-06T04:22:42Z)
