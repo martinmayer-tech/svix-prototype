@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T09:34:58Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T09:35:45Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `47` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.16.0 to 0.17.0, a minor bump. (2026-12-06T09:35:36Z)
 - Backlog 0000038: pulled in. It is this row. (2026-12-06T09:35:36Z)
 - Finding: ship rule shp-pr-attribution-check did not run for PR 16 to PR 24. Those bodies held a footer that the check flags. The agent runs the check from PR 25 on. (2026-12-06T09:35:36Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-3, and a minor bump to 0.17.0. [source: agent] (2026-12-06T09:35:45Z)
+- Design confirmed: agent (2026-12-06T09:35:45Z)
+- Run speed: standard (2026-12-06T09:35:45Z)
+- Complete: P0 (2026-12-06T09:35:45Z)
