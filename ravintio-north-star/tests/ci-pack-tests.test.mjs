@@ -2,7 +2,7 @@
 // pack suite on every open or updated PR (feature 0000029).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { PACK } from "./helpers.mjs";
 
@@ -31,4 +31,11 @@ test("req-001-pack-tests-job: the job skips the close event and reads the repo o
   assert.match(j, /if: github\.event_name == 'pull_request' && github\.event\.action != 'closed'\n/);
   assert.match(j, /permissions:\n\s+contents: read\n/);
   assert.doesNotMatch(j, /: write/);
+});
+
+// A repo with no workflow copy has nothing to compare, so the test skips.
+const COPY = join(PACK, "..", ".github/workflows/ravintio.yml");
+
+test("req-002-workflow-copy-and-live-run: the repo workflow matches the pack file", { skip: !existsSync(COPY) }, () => {
+  assert.equal(readFileSync(COPY, "utf8"), workflow());
 });
