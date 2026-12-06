@@ -114,3 +114,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Checks: clean-clone suite 163 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and syntax all exit 0 (2026-12-06T09:48:36Z)
 - Live: finish-pr and park dry runs ran against GitHub. State matched before and after, and no PR exists for the chore branch (2026-12-06T09:48:36Z)
 - Complete: P3 (2026-12-06T09:48:36Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T09:48:46Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
