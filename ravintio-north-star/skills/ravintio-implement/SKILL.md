@@ -100,6 +100,9 @@ Every requirement must have a mapped test whose name includes the requirement ID
 <!-- rule: implement-affected-tests -->
 - **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite.
 
+<!-- rule: implement-local-copy -->
+- **Copy pack edits to the local copy.** If a unit changes a file under `ravintio-north-star/skills/` or `ravintio-north-star/hooks/enforcement/`, copy it to the same path under `.claude/`. Claude Code runs the `.claude/` copy, so the copy must match before the next tool call. P3 diffs the trees.
+
 <!-- rule: implement-docs-check -->
 - **Check the living docs before the suite.** If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` after the docs of the last requirement land. Fix each finding before the full suite starts. P4 Step 3 runs the same check again as the last gate.
 

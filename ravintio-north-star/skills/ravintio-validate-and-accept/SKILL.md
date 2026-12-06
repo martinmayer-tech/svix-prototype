@@ -46,6 +46,7 @@ Run the stack's declared checks in this order:
    - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. The script reads the pack runner format and node:test TAP output. For another runner, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
+   - <!-- rule: p3-local-copy-diff --> **Local copy.** If the run changed a pack skill or hook, run `diff -rq ravintio-north-star/skills .claude/skills` and `diff -rq ravintio-north-star/hooks/enforcement .claude/hooks/enforcement`. Only `.ravintio-manifest` may differ. Copy any other file across, then rerun the diff.
 5. **Build**
 6. <!-- rule: ob-validate-archetype-gates --> **Archetype gates**: run `node ravintio-north-star/scripts/archetype-gates.mjs`. Exit 1 fails the check. Self-correct it like any other.
 
