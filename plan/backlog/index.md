@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "2 backlog entries across 1 themes."
+summary: "1 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -10,5 +10,4 @@ summary: "2 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000034 | No pack script opens or closes a phase block | medium | open | 2026-12-06 |
 | 0000033 | park.mjs calls gh pr, which the host refuses | low | open | 2026-12-06 |

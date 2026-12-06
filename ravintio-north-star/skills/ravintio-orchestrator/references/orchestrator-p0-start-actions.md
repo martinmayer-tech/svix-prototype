@@ -23,7 +23,7 @@ Perform in order, before the self-check begins:
    - Write `design.md` in a call of its own before any write outside `plan/` and `docs/`. The `gate-write` hook blocks those writes while no design exists.
    - Write each path from the repo root, never a bare name after `cd`. The hook resolves a bare name against the call's folder, so it reads the name as a path outside the design.
 
-6. <!-- rule: p0-start-build-log --> **Create the build log** from `ravintio-north-star/templates/build-log.template.md`. Fill the header. On resume, append rather than overwrite. Append a `### P0: Discovery` block before any discovery work (Hard Limit 9). At ship, complete the summary table.
+6. <!-- rule: p0-start-build-log --> **Create the build log** with `node ravintio-north-star/scripts/build-log-phase.mjs init {feature-id} --speed {speed}` (ADR-0029). It writes the header from `ravintio-north-star/templates/build-log.template.md` and refuses an existing log. On resume, append rather than overwrite. Run `build-log-phase.mjs open 0 --skills {skills}` before any discovery work (Hard Limit 9). At ship, `summary` completes the Summary table.
 
 7. <!-- rule: p0-start-repo-instructions --> **Load repo instructions**: read all `.md` files in `ravintio-overrides/instructions/` (if present). Write their contents into `design.md` under `## Repo Instructions` once it exists, or `## Repo Instructions: None`.
 
