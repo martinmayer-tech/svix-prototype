@@ -9,7 +9,8 @@
  *   1. Phases P0 to P4 each have a "### P<n>:" block, unless a line
  *      "Skipped: P<n>" marks the phase as skipped.
  *   2. Each block has a readable Start and End, and a whole-number Wall clock.
- *   3. Wall clock is within one minute of End minus Start.
+ *   3. Wall clock is within one minute of End minus Start. A "Wall clock (s)" row, where
+ *      present, is a whole number of seconds equal to End minus Start (0000032).
  *   4. The Summary "Total wall clock" row is filled and not "not recorded".
  *   5. A closed block (its End holds a time) holds a "Complete: P<n>" line,
  *      unless a "Skipped: P<n>" line excuses the phase (0000358).
@@ -94,6 +95,14 @@ for (let n = 0; n <= 4; n++) {
   else if (!ISO.test(end)) { findings.push(`P${n}: End is not an ISO-8601 UTC time`); readable = false; }
   if (blank(wall)) { findings.push(`P${n}: Wall clock is blank`); continue; }
   if (!/^\d+$/.test(wall)) { findings.push(`P${n}: Wall clock is not a whole number of minutes`); continue; }
+  const secs = field(body, "Wall clock \\(s\\)");
+  if (secs !== null) {
+    const exact = readable ? (Date.parse(end) - Date.parse(start)) / 1000 : null;
+    if (!/^\d+$/.test(secs)) findings.push(`P${n}: Wall clock (s) is not a whole number of seconds`);
+    else if (exact !== null && exact >= 0 && Number(secs) !== exact) {
+      findings.push(`P${n}: Wall clock (s) ${secs} differs from the ${exact} seconds between Start and End`);
+    }
+  }
   if (readable) {
     const span = (Date.parse(end) - Date.parse(start)) / 60000;
     if (span < 0) findings.push(`P${n}: End is before Start`);

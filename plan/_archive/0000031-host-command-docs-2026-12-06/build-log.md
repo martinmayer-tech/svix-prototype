@@ -115,7 +115,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:31:05Z` |
-| End | `2026-12-06T04:31:05Z` |
+| End | `2026-12-06T04:31:57Z` |
 | Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
@@ -125,13 +125,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 1 consistency-check finding: the plan lacked a living docs unit. 1 docs ship check finding: the overview lacked the change. The agent fixed each one and ran the check again. (2026-12-06T04:31:05Z)
 - Complete: P4 (2026-12-06T04:31:05Z)
+- P4 closed: 2026-12-06T04:31:57Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `4` |
+| Total wall clock | `5` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -139,3 +140,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 13s (run 47608642838, 2026-12-06T04:32:16Z)
+- Merged: PR #18 (2026-12-06T04:31:57Z)
