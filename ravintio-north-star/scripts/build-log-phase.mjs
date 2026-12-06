@@ -4,6 +4,7 @@
 // Usage: node build-log-phase.mjs <command> [args] [--log path]
 //   init <feature-id> [--speed standard|fast] [--tool T] [--primary-model M] [--cheaper-model M]
 //        Writes the template header and "## Phase Log". Refuses an existing log.
+//        Creates the log folder when it is missing (0000036).
 //   open <n> --skills S [--tier primary|cheaper] [--notes N]
 //        Appends a "### P<n>: {name}" block with Start read from the clock. Refuses n outside
 //        0 to 4, a second block for n, or another open block (End still "pending").
@@ -21,7 +22,8 @@
 // The default log is plan/current/build-log.md. A refusal exits 2 with one stderr line and
 // changes no file. build-log-close.mjs still resets P4 at the squash (ADR-0020).
 
-import { readFileSync, writeFileSync, lstatSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, lstatSync, existsSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 const NAMES = ['Discovery', 'Plan', 'Implement', 'Validate and Accept', 'Ship'];
 const COMMANDS = {
@@ -134,6 +136,11 @@ if (command === 'init') {
   if (existsSync(log)) refuse(`${log} exists. Append with open instead`);
   const speed = flags.speed ?? 'standard';
   if (!['standard', 'fast'].includes(speed)) refuse('--speed must be standard or fast');
+  try {
+    mkdirSync(dirname(log), { recursive: true });
+  } catch {
+    refuse(`cannot create the folder for ${log}`);
+  }
   write(`---
 title: "Build Log - ${id}"
 summary: "Working record of the pipeline run, maintained by the orchestrator."
