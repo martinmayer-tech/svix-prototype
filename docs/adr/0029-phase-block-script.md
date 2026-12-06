@@ -1,7 +1,7 @@
 ---
 title: "ADR 0029: Write build-log blocks and the Summary from one pack script"
 summary: "build-log-phase.mjs writes the header, phase blocks, log lines, and the Summary with real clock reads."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.14.0"
 ---

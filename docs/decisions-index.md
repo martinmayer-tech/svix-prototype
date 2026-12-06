@@ -34,7 +34,7 @@
 | [ADR-0026](adr/0026-host-command-docs.md) | Lead with the REST PR form and name the read route in merge-guard | accepted |
 | [ADR-0027](adr/0027-log-fidelity.md) | Record wall clocks in seconds and refuse a same-second GREEN | accepted |
 | [ADR-0028](adr/0028-roadmap-open-backlog.md) | Two-feature roadmap for backlog 0000033 and 0000034 | accepted |
-| [ADR-0029](adr/0029-phase-block-script.md) | Write build-log blocks and the Summary from one pack script | proposed |
+| [ADR-0029](adr/0029-phase-block-script.md) | Write build-log blocks and the Summary from one pack script | accepted |
 
 ## Status key
 
