@@ -75,3 +75,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-close (code, 2026-12-06T02:20:48Z)
+- GREEN: U1-close (code, 2026-12-06T02:21:18Z)
+- Done: U1-close (code, inline, none, 2026-12-06T02:21:18Z)
+- Tests run: REQ-001: ravintio-north-star/tests/run-metrics.test.mjs, ravintio-north-star/tests/north-star.test.mjs, ravintio-north-star/tests/ship-order.test.mjs (2026-12-06T02:21:18Z)
