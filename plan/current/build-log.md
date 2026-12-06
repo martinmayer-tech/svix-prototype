@@ -67,8 +67,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:20:34Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T02:22:23Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,4 +87,38 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-docs (docs, 2026-12-06T02:22:20Z)
 - Done: U3-docs (docs, inline, none, 2026-12-06T02:22:20Z)
 - Docs ship check: ok (2026-12-06T02:22:20Z)
+- Tests run: full suite: 108 passed, 0 failed (2026-12-06T02:22:23Z)
+- Complete: P2 (2026-12-06T02:22:23Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:22:23Z` |
+| End | `2026-12-06T02:23:57Z` |
+| Wall clock | `1` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `P2 close and P3 open rebuilt from the suite output time. merge-guard blocked the command that held them.` |
 - Rework: REQ-001 (U1-close): merge-guard blocked a read of merged_at, so Step 5 now reads closed_at. (2026-12-06T02:22:55Z)
+- Checks: tests 108 of 108, baseline check, local copy diff, consistency, docs, prose, backlog, archetype gates, check-pr-into-main. All exit 0. (2026-12-06T02:23:35Z)
+- Security: no finding. (2026-12-06T02:23:35Z)
+- Accepted: agent (2026-12-06T02:23:35Z)
+- Complete: P3 (2026-12-06T02:23:57Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:23:58Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
