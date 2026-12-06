@@ -116,3 +116,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security: no finding. (2026-12-06T04:39:25Z)
 - Accepted: agent (2026-12-06T04:39:25Z)
 - Complete: P3 (2026-12-06T04:39:25Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:39:31Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
