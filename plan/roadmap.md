@@ -20,6 +20,10 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 6 | 0000020-run-metrics | Run metrics | The P4 block covers the archive and PR, and rework maps to its unit (backlog 0000015, 0000016) | shipped | [#12](https://github.com/martinmayer-tech/svix-prototype/pull/12) |
 | 7 | 0000021-lease-push-test | Lease push test | A test drives the branch reset against a local bare remote (backlog 0000017) | shipped | [#13](https://github.com/martinmayer-tech/svix-prototype/pull/13) |
 | 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | shipped | [#14](https://github.com/martinmayer-tech/svix-prototype/pull/14) |
+| 9 | 0000029-ci-pack-tests | CI pack tests | CI runs the pack test suite on every PR (backlog 0000023) | active | - |
+| 10 | 0000030-post-squash-script | Post-squash script | Pack scripts wait for CI and write the post-squash records (backlog 0000024) | planned | - |
+| 11 | 0000031-host-command-docs | Host command docs | Ship leads with the PR form the host allows, and merge-guard names the read workarounds (backlog 0000025, 0000026) | planned | - |
+| 12 | 0000032-log-fidelity | Log fidelity | Phase times keep seconds, and docs units log a real RED (backlog 0000027, 0000028) | planned | - |
 
 ## Change log
 
@@ -44,3 +48,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T02:31:10Z: 0000021-lease-push-test set to shipped (PR 13 squashed into main).
 - 2026-12-06T02:31:38Z: 0000022-review-skills set to active (first planned row).
 - 2026-12-06T02:37:17Z: 0000022-review-skills set to shipped (PR 14 squashed into main).
+- 2026-12-06T04:07:53Z: rows 9 to 12 added from the new north star (ADR-0023).
+- 2026-12-06T04:08:24Z: 0000029-ci-pack-tests set to active (first planned row).

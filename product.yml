@@ -1,8 +1,8 @@
 # product.yml: product-level manifest.
 id: "svix-prototype"
 name: "Svix Prototype"
-version: "0.9.0"
-feature: "0000022-review-skills"
+version: "0.10.0"
+feature: "0000029-ci-pack-tests"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
