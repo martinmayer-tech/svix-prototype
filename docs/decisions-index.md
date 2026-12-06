@@ -31,6 +31,7 @@
 | [ADR-0023](adr/0023-roadmap-review-backlog.md) | Four-feature roadmap for the review backlog | accepted |
 | [ADR-0024](adr/0024-ci-pack-tests.md) | Run the pack suite in a CI job with a shell glob | accepted |
 | [ADR-0025](adr/0025-post-squash-scripts.md) | Run the CI waits and post-squash records from pack scripts | accepted |
+| [ADR-0026](adr/0026-host-command-docs.md) | Lead with the REST PR form and name the read route in merge-guard | accepted |
 
 ## Status key
 
