@@ -1,7 +1,7 @@
 ---
 title: "ADR 0024: Run the pack suite in a CI job with a shell glob"
 summary: "A pack-tests job runs node --test on the pack suite for every open or updated PR, with no new action."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.10.0"
 ---

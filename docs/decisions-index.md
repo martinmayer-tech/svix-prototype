@@ -29,7 +29,7 @@
 | [ADR-0021](adr/0021-branch-reset-script.md) | Run the branch reset from one tested script | accepted |
 | [ADR-0022](adr/0022-review-skills.md) | Add a workflow review skill and a downloadable north star report | accepted |
 | [ADR-0023](adr/0023-roadmap-review-backlog.md) | Four-feature roadmap for the review backlog | accepted |
-| [ADR-0024](adr/0024-ci-pack-tests.md) | Run the pack suite in a CI job with a shell glob | proposed |
+| [ADR-0024](adr/0024-ci-pack-tests.md) | Run the pack suite in a CI job with a shell glob | accepted |
 
 ## Status key
 

@@ -1,16 +1,10 @@
 ---
 title: "Backlog index"
-summary: "6 backlog entries across 4 themes."
+summary: "5 backlog entries across 3 themes."
 ---
 # Backlog index
 
 `node ravintio-north-star/scripts/backlog-index.mjs` writes this file, and CI checks it.
-
-## ci
-
-| Id | Entry | Priority | Status | Filed |
-|----|-------|----------|--------|-------|
-| 0000023 | CI runs no pack tests | high | open | 2026-12-06 |
 
 ## hooks
 
