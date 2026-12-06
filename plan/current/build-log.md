@@ -69,9 +69,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:30:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:33:16Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `156` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -89,3 +89,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2-rules (docs, inline, none, 2026-12-06T05:32:57Z)
 - RED: U3-docs (docs, 2026-12-06T05:33:06Z)
 - U3-docs RED check: docs-check ship exits 1 on the overview. The decisions index lacks the ADR-0029 row. (2026-12-06T05:33:06Z)
+- GREEN: U3-docs (docs, 2026-12-06T05:33:07Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T05:33:07Z)
+- Docs ship check: ok (2026-12-06T05:33:07Z)
+- Full suite: 142 of 142 pass (2026-12-06T05:33:16Z)
+- Complete: P2 (2026-12-06T05:33:16Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:33:16Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
