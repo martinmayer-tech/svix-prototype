@@ -49,7 +49,7 @@ If `plan/current/.skips` exists, record its contents in the changelog under `## 
 
 ### Step 3: Build-log summary
 
-Fill the Summary table in `plan/current/build-log.md`: one row per phase with agent counts, parallel batches, wall-clock time, and self-corrections. First fill the P4 block's `End`, `Wall clock`, and `Wall clock (s)` rows. Then fill the `Total wall clock` and `Total wall clock (s)` rows. These times are provisional. After the squash, the north-star skill sets them again from the merge time with `build-log-close.mjs`.
+Fill the Summary table in `plan/current/build-log.md` with `node ravintio-north-star/scripts/build-log-phase.mjs summary --self-corrections {n}` (ADR-0029). Add `--skipped {list}` for any skipped phase. First log a `Self-corrections:` line with `build-log-phase.mjs line`. The script fills the P4 block's `End`, `Wall clock`, and `Wall clock (s)` rows and adds `Complete: P4`. It works out each Summary total from the blocks. These times are provisional. After the squash, the north-star skill sets them again from the merge time with `build-log-close.mjs`.
 
 <!-- rule: shp-build-log-check-run --> Then run the check before Step 4 and the archive:
 

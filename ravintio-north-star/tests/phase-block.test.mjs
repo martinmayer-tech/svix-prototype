@@ -118,3 +118,24 @@ test("req-001-phase-blocks: each refusal exits 2 and leaves the log as it was", 
   assert.equal(phase(log, ["open", "0", "--skills", "x"], "2026-12-06T05:00:30Z").status, 2, "a second block for P0");
   assert.equal(readFileSync(log, "utf8"), closed);
 });
+
+function rule(file, id) {
+  const t = readFileSync(join(PACK, file), "utf8");
+  const start = t.indexOf(`<!-- rule: ${id} -->`);
+  assert.ok(start >= 0, `${file} has rule ${id}`);
+  const end = t.indexOf("\n", start);
+  return t.slice(start, end < 0 ? undefined : end);
+}
+
+test("req-002-rules: the P0 start, phase, and ship rules name the script commands", () => {
+  const ref = "skills/ravintio-orchestrator/references/";
+  const p0 = rule(`${ref}orchestrator-p0-start-actions.md`, "p0-start-build-log");
+  assert.match(p0, /build-log-phase\.mjs init/);
+  assert.match(p0, /open 0/);
+  assert.match(rule(`${ref}orchestrator-phase-invocation.md`, "phase-build-log-first"), /build-log-phase\.mjs open/);
+  assert.match(rule(`${ref}orchestrator-phase-invocation.md`, "phase-close-block"), /build-log-phase\.mjs close/);
+  const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
+  const at = ship.indexOf("Fill the Summary table");
+  assert.ok(at >= 0, "ship Step 3 has the Summary paragraph");
+  assert.match(ship.slice(at, ship.indexOf("\n\n", at)), /build-log-phase\.mjs summary/);
+});

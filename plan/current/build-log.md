@@ -83,3 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-script (code, 2026-12-06T05:32:22Z)
 - Tests run: REQ-001: ravintio-north-star/tests/phase-block.test.mjs (2026-12-06T05:32:22Z)
 - Done: U1-script (code, inline, none, 2026-12-06T05:32:22Z)
+- RED: U2-rules (docs, 2026-12-06T05:32:35Z)
+- GREEN: U2-rules (docs, 2026-12-06T05:32:57Z)
+- Tests run: REQ-002: ravintio-north-star/tests/phase-block.test.mjs (2026-12-06T05:32:57Z)
+- Done: U2-rules (docs, inline, none, 2026-12-06T05:32:57Z)
