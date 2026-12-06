@@ -110,7 +110,7 @@ Do this before any push, so no PR carries the sentinels.
 
 <!-- rule: shp-pr-title-body --> Title: `{feature-id}: {one-line summary}`. Here `{feature-id}` is the first 7 digits of the feature id, as in `0000392`. Body: summary bullets, key decisions, validation results, test plan. Add an `## Acceptance evidence` section with the contents of the archived `acceptance-evidence.md`. Add the same `## Workflow governance` section from `build-report.md`, or the `Workflow governance: not measured ({reason})` line. A breach does not stop ship. PR bodies carry no AI attribution. Leave out `Generated with [Claude Code]` lines (with or without a robot emoji), `Co-Authored-By:` lines that name an AI tool, and `Claude-Session:` lines or claude.ai/code session links.
 
-<!-- rule: shp-pr-attribution-check --> Before `gh pr create`, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it, with no `--head-ref`. If it fails, remove the attribution lines and rerun. If it still fails, stop:
+<!-- rule: shp-pr-attribution-check --> Before the PR create call, write the PR body to a temporary file and run `node ravintio-north-star/scripts/check-attribution.mjs <file>` on it, with no `--head-ref`. If it fails, remove the attribution lines and rerun. If it still fails, stop:
 
 ```
 P4 Ship: Blocked: attribution line in the PR body.
@@ -126,15 +126,15 @@ P4 Ship: Blocked: possible credential in {path}. Remove it or confirm it is not 
 
 Use `the PR body` as `{path}`.
 
-The sentinel commit from Step 8 comes first. Push the branch only, then raise the PR. Where the host refuses `gh pr`, use the REST call:
+The sentinel commit from Step 8 comes first. Push the branch only, then raise the PR with the REST call. It works on every host, and a cloud host refuses `gh pr`:
 
 <!-- rule: shp-pr-request-file --> Write the PR body, or a JSON request file with the title, head, base, and body, with the Write tool. Then run the create call as a command on its own: `gh api repos/{owner}/{repo}/pulls --input {file}`. `merge-guard` blocks any Bash command that holds `gh`, `api`, and the guarded word. A body inside a here-document can hold that word, so the create call never builds the body inline.
 
 <!-- rule: rm-ship-option1-commands -->
 ```bash
 git push origin {branch}
-gh pr create --base main
-# or: gh api repos/{owner}/{repo}/pulls -f base=main -f head={branch} -f title={title} -F body=@{file}
+gh api repos/{owner}/{repo}/pulls --input {file}
+# or, where the host allows gh pr: gh pr create --base main --body-file {file}
 ```
 
 <!-- rule: rm-ship-option1-capture --> Capture the PR number and URL. Make no record commit after the PR exists, apart from CI fixes. Each push starts CI again. The north-star skill writes the PR link and the CI marker in its post-merge commit.
