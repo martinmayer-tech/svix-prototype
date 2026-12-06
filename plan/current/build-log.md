@@ -78,3 +78,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-start (code, 2026-12-06T09:36:49Z)
+- GREEN: U1-start (code, 2026-12-06T09:38:30Z)
+- Tests run: run-scripts.test.mjs U1 tests, 2 pass, 0 fail (2026-12-06T09:38:30Z)
+- Done: U1-start (code, inline, none, 2026-12-06T09:38:34Z)
+- RED: U2-archive (code, 2026-12-06T09:39:24Z)
+- GREEN: U2-archive (code, 2026-12-06T09:40:03Z)
+- Tests run: run-scripts.test.mjs, 5 pass, 0 fail. Self-correction: the first block slice cut at its own heading, and the fix searches from the next line (2026-12-06T09:40:03Z)
+- Done: U2-archive (code, inline, none, 2026-12-06T09:40:03Z)
