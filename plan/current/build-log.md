@@ -102,12 +102,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T09:41:46Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T09:42:40Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `54` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: clean-clone suite 159 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and syntax all exit 0 (2026-12-06T09:42:40Z)
+- Live: run-start and run-archive ran in a clone of HEAD. The P0 to P3 rows match the typed 0000040 table (2026-12-06T09:42:40Z)
+- Complete: P3 (2026-12-06T09:42:40Z)
