@@ -11,9 +11,11 @@
  * After the governance table it prints "## Dispatch by class and tier": units
  * and rework per class and tier pair. A classified Done line reads
  * "Done: {unit} ({class}, {tier}, {effort}, {timestamp})". A Done line without
- * class fields counts as unclassified. A Rework marker counts toward the class
- * and tier of the last classified Done line before it that names the same
- * REQ id, or toward unclassified when none exists. The section never changes
+ * class fields counts as unclassified. A Rework marker that names a unit, as in
+ * "Rework: REQ-002 (U2-metrics): ...", counts toward the class and tier of the
+ * last classified Done line for that unit (0000020 ADR-0020). Otherwise it counts
+ * toward the last classified Done line before it that names the same REQ id, or
+ * toward unclassified when none exists. The section never changes
  * the exit code.
  *
  * Exit codes:
@@ -115,15 +117,17 @@ function countMarkers(text, tally) {
     }
     if (fence !== null) continue;
     const line = raw.replace(LIST_PREFIX, "");
-    const rework = /^Rework: (REQ-\d+):/.exec(line);
+    const rework = /^Rework: (REQ-\d+)(?: \(([\w-]+)\))?:/.exec(line);
     if (line.startsWith("Done:")) {
       const done = CLASSIFIED_DONE.exec(line);
       const key = done ? `${done[2]}\t${done[3]}` : UNCLASSIFIED;
       bump(tally.dispatch, key, "units");
       const req = /REQ-\d+/.exec(done ? done[1] : line);
       if (done && req) tally.lastDone.set(req[0], key);
+      if (done) tally.lastUnit.set(done[1].trim(), key);
     } else if (rework) {
-      bump(tally.dispatch, tally.lastDone.get(rework[1]) || UNCLASSIFIED, "rework");
+      const byUnit = rework[2] && tally.lastUnit.get(rework[2]);
+      bump(tally.dispatch, byUnit || tally.lastDone.get(rework[1]) || UNCLASSIFIED, "rework");
       tally.rework.set(rework[1], (tally.rework.get(rework[1]) || 0) + 1);
     } else if (line.startsWith("Blocked:")) {
       tally.blocked++;
@@ -172,7 +176,7 @@ function readThresholds(path) {
 
 const { standard, folder } = parseArgs(process.argv.slice(2));
 
-const tally = { rework: new Map(), blocked: 0, design: 0, gate: 0, ci: { seconds: 0, run: null }, dispatch: new Map(), lastDone: new Map() };
+const tally = { rework: new Map(), blocked: 0, design: 0, gate: 0, ci: { seconds: 0, run: null }, dispatch: new Map(), lastDone: new Map(), lastUnit: new Map() };
 countMarkers(readText(join(folder, "build-log.md")), tally);
 
 let loopFiles = [];

@@ -109,6 +109,7 @@ Ship raises the PR and waits for CI. Then:
    - Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature.
    - Read the PR's CI run with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. Take the earliest run on that head. The PR close starts a later run that holds only the branch cleanup. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})`, with the seconds from `run_started_at` to `updated_at`. If the call returns no run, write no marker.
    - Set the `**PR:**` field of the feature's changelog in `plan/changelog/` to the PR link.
+   - Close the P4 block at the merge time with `node ravintio-north-star/scripts/build-log-close.mjs {archived build log} --end {merge time}`. Take the merge time from the PR's `closed_at`, which matches the squash time. A command that names the other time field trips `merge-guard`. The script sets the P4 `End`, P4 `Wall clock`, and `Total wall clock`, and appends a `P4 closed:` line (ADR-0020).
 
 Go back to Step 3.
 
