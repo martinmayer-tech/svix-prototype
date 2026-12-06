@@ -1,0 +1,47 @@
+---
+title: "Build Log - 0000031-host-command-docs"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000031-host-command-docs
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000031-host-command-docs` |
+| Pipeline start | `2026-12-06T04:26:41Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:26:42Z` |
+| End | `2026-12-06T04:27:22Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main 7a65f0a plus the PR 17 records.` |
+- Track: light. The row changes ship text, the merge-guard message, and the hook standard. (2026-12-06T04:26:42Z)
+- Context hygiene: every artifact of 0000030 is in git. The run continues. (2026-12-06T04:26:42Z)
+- Baseline: 128 tests, 128 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T04:26:42Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds eleven runs. (2026-12-06T04:26:42Z)
+- Version: 0.11.0 to 0.12.0, a minor bump. (2026-12-06T04:26:42Z)
+- Backlog 0000025 and 0000026: pulled in. They are this row. (2026-12-06T04:26:42Z)
+- Finding: park.mjs runs gh pr list and gh pr create in code, not only in a comment. The host refuses both. A REST rewrite needs its own tests, so the agent files it as a new backlog entry. (2026-12-06T04:26:42Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.12.0. [source: agent] (2026-12-06T04:27:22Z)
+- Design confirmed: agent (2026-12-06T04:27:22Z)
+- Run speed: standard (2026-12-06T04:27:22Z)
+- Complete: P0 (2026-12-06T04:27:22Z)
