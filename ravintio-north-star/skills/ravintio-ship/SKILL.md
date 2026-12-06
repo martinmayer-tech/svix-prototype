@@ -69,26 +69,31 @@ This step runs before the archive, while `plan/current/design.md` still exists. 
 
 ### Step 5: Archive
 
-1. Determine the archive path: `plan/_archive/{feature-id}-{YYYY-MM-DD}/`. If it exists, suffix `-2`, `-3`, and so on.
-2. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path.
-3. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
-4. <!-- rule: shp-archive-copy --> Copy all of `plan/current/` to the archive path, then delete it with `git rm -r -q plan/current` from the repo root. Use that literal path, with no `cd` and no glob, because the Claude Code safety check refuses a plain recursive delete. Never use an atomic move.
-5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
+1. Search the repo for links pointing at `plan/current/...` (living docs, `docs/decisions-index.md`, `src/*/docs/`). Update each to the archive path that Step 5.4 prints.
+2. <!-- rule: shp-archive-adrs --> Set each of the run's ADRs in `docs/adr/` to status `accepted`. Add one row per new ADR to `docs/decisions-index.md`: the `[ADR-{NNNN}]` link, the title, and the status. The archive links to `docs/adr/` and holds no copy.
+3. Write the agent's sections of the build report to `plan/current/build-report.md`, as Step 6 lists them.
+4. <!-- rule: shp-archive-copy --> Run `node ravintio-north-star/scripts/run-archive.mjs {feature-id}` from the repo root (ADR-0033). The script does these steps:
+   - It refuses a log that fails `build-log-check.mjs`, or a missing `plan/current/build-report.md`.
+   - It picks `plan/_archive/{feature-id}-{YYYY-MM-DD}/`, with `-2`, `-3`, and onwards when that folder exists.
+   - It writes the build report, copies all of `plan/current/`, and compares the file lists.
+   - It removes `plan/current/` and the sentinels, then prints the paths to commit.
+   Never use an atomic move. If the script refuses, fix what it names and run it again.
+5. <!-- rule: shp-archive-git-add --> `git add` everything: the archive, the deletions, and the link updates. Use the paths that `run-archive.mjs` prints. Untracked artifacts must not be left behind. Check with `git status --porcelain` before committing.
    - Write each `git add` path as a literal. Never pass a path as a shell variable. The `block-forced-add` hook cannot read the flags behind a variable, so it blocks the call.
 
 ### Step 6: Build assessment
 
-<!-- rule: shp-assessment-input --> Read the archived `build-log.md`. It is now the only copy. Write `build-report.md` into the same archive folder:
+<!-- rule: shp-assessment-input --> `run-archive.mjs` in Step 5 writes `build-report.md` in the archive folder. It reads the run speed and the phase table from the log. Write the agent's sections to `plan/current/build-report.md` before the script runs:
 
-- <!-- rule: shp-assessment-contents --> The run speed from the build-log header.
-- Agent counts, model tiers, and wall-clock time per phase. A phase with no `End` row reads `not recorded`.
+- <!-- rule: shp-assessment-contents --> The script writes the run speed from the build-log header.
+- The script writes agent counts, model tiers, and wall-clock time per phase. A phase with no block reads `skipped`.
 - Parallelism used, and multi-task phases that ran sequentially.
 - Self-corrections, with whether each was avoidable.
 - One improvement suggestion per phase where warranted.
 - Each `Blocked:` stop and `Rework:` line from the build log, with its cause in one line, or `Stops: none`.
-- <!-- rule: ship-inherited-failures --> The inherited failures from `baseline-failures.md` in the archive folder, one line each, or `Inherited failures: none`. Offer a backlog entry for each.
+- <!-- rule: ship-inherited-failures --> The inherited failures from `plan/current/baseline-failures.md`, one line each, or `Inherited failures: none`. Offer a backlog entry for each.
 
-<!-- rule: shp-governance-metrics --> Then run `node ravintio-north-star/scripts/workflow-metrics.mjs "{archive-folder}"` and append its output to `build-report.md`. If it exits non-zero, write `Workflow governance: not measured ({reason})` instead. The reason is `build log unreadable` or `thresholds invalid`, never a path or error text. A breach does not stop ship.
+<!-- rule: shp-governance-metrics --> The script then runs `node ravintio-north-star/scripts/workflow-metrics.mjs` on the run and appends its output. If it exits non-zero, the script writes `Workflow governance: not measured (thresholds invalid)` instead. The log check passed already, so the log is readable. A breach does not stop ship.
 
 <!-- rule: shp-no-fabrication --> Source every metric from the build log. Never infer or fabricate. If the build log shows no evidence of routing or parallelism, treat it as not applied.
 
@@ -98,7 +103,7 @@ This step runs before the archive, while `plan/current/design.md` still exists. 
 
 ### Step 8: Clear sentinels
 
-<!-- rule: orc-ship-clear-markers --> Delete `plan/.orchestrator-active`, `plan/.orchestrator-ack`, and `plan/.run-mode` if present. Also delete `plan/.run-speed` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
+<!-- rule: orc-ship-clear-markers --> `run-archive.mjs` in Step 5 deletes `plan/.orchestrator-active`, `plan/.orchestrator-ack`, and `plan/.run-speed`. Delete `plan/.run-mode` and `plan/.feature-id` if present. Stage the deletions and commit. Confirm with `git ls-files` that none remain tracked. Then run `git ls-files -ci --exclude-standard`. If it lists a file, stop with `P4 Ship: Blocked: a committed file matches an ignore rule: {files}`, unstage it, and never force-add.
 
 Do this before any push, so no PR carries the sentinels.
 

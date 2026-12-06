@@ -77,7 +77,7 @@ Skip this step if `plan/roadmap.md` exists.
 2. If a row is `active`, resume it. Hand it to the orchestrator's resume detection.
 3. Otherwise take the first `planned` row. If none remains, go to Step 6.
 4. Before the start, check the row against the north star's Limits. If it breaks one, take the north-star conflict stop.
-5. Set the row to `active`. Add a change-log line and commit.
+5. Run `node ravintio-north-star/scripts/run-start.mjs {feature-id}`. It sets the row to `active`, adds the change-log line, and opens P0. Commit the paths it prints.
 
 ### Step 4: Run the feature
 
