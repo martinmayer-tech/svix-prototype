@@ -75,3 +75,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-reset (code, 2026-12-06T02:27:52Z)
+- Tests run: REQ-001: ravintio-north-star/tests/branch-reset.test.mjs (2026-12-06T02:28:16Z)
