@@ -192,3 +192,12 @@ test("req-002-park-rules: rule resume-park and the Park Command name the REST fo
   assert.match(park, /repos\/\{owner\}\/\{repo\}\/pulls/);
   assert.doesNotMatch(park, /gh pr /);
 });
+
+test("req-003-rules: the Park Command runs the dry run before a live park", () => {
+  const cmds = readFileSync(join(PACK, "skills/ravintio-orchestrator/references/orchestrator-session-commands.md"), "utf8");
+  const at = cmds.indexOf("## Park Command");
+  const park = cmds.slice(at, cmds.indexOf("\n## ", at + 1));
+  const dry = park.indexOf("park.mjs park --dry-run");
+  assert.ok(dry >= 0, "the Park Command names park --dry-run");
+  assert.ok(dry < park.indexOf("park.mjs park --entry"), "the dry run comes before the live park");
+});

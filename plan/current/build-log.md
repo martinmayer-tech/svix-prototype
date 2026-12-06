@@ -86,3 +86,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-park (code, 2026-12-06T09:47:01Z)
 - Tests run: park.test.mjs, 9 pass, 0 fail. U2 shares the U1 change, because park calls finish-pr (2026-12-06T09:47:01Z)
 - Done: U2-park (code, inline, none, 2026-12-06T09:47:01Z)
+- RED: U3-rules (docs, 2026-12-06T09:47:11Z)
+- GREEN: U3-rules (docs, 2026-12-06T09:47:22Z)
+- Tests run: park.test.mjs, 10 pass, 0 fail. Prose check ok (2026-12-06T09:47:22Z)
+- Done: U3-rules (docs, inline, none, 2026-12-06T09:47:22Z)

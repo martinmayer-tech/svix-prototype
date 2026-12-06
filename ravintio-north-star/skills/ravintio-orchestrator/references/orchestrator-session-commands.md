@@ -30,7 +30,7 @@ When the human says "pause" or similar:
 When the human says "park" or similar, shelve the feature on its branch and return the working tree to `main`. The git and `gh api` steps live in `scripts/park.mjs` beside this skill. Its header documents the arguments.
 
 1. Read `ravintio-north-star/templates/park.template.md` and write `plan/current/park.md` on the feature branch. Fill all four fields: phase reached, last artifact, head commit, and reason.
-2. Commit `park.md`, then push the feature branch. Run `node scripts/park.mjs park --entry {entry file} --backlog-id {next backlog id} --repo {owner}/{repo}` to do steps 2 to 5.
+2. Commit `park.md`, then push the feature branch. First run `node scripts/park.mjs park --dry-run --entry {entry file} --backlog-id {next backlog id} --repo {owner}/{repo}` (ADR-0034). It makes the live list call, prints each push and the create call, and changes nothing. If it fails, report the error and stop. Then run `node scripts/park.mjs park --entry {entry file} --backlog-id {next backlog id} --repo {owner}/{repo}` to do steps 2 to 5.
 3. Cut `chore/park-{feature-id}` from `main`. Add a backlog entry from `ravintio-north-star/templates/backlog-entry.template.md` with status `parked` and a `**Parked branch:**` field that names the feature branch. Write the entry outside the working tree and pass its path as `--entry`.
 4. Push the chore branch and create the PR with a POST to `repos/{owner}/{repo}/pulls` through `gh api` (ADR-0030). The host refuses `gh pr` commands.
 5. Check out `main`. Confirm: `{prefix}: Parked: {feature-id} on {branch}. Chore PR raised. Merge it to file the parked entry.`
