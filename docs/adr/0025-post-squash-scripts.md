@@ -1,7 +1,7 @@
 ---
 title: "ADR 0025: Run the CI waits and post-squash records from pack scripts"
 summary: "Two scripts replace the scratchpad helpers for Step 5, and Merged takes the PR closed_at time."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.11.0"
 ---

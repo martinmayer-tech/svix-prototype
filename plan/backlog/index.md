@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "5 backlog entries across 3 themes."
+summary: "4 backlog entries across 3 themes."
 ---
 # Backlog index
 
@@ -22,6 +22,5 @@ summary: "5 backlog entries across 3 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000024 | No pack script writes the post-squash records or waits for CI | medium | open | 2026-12-06 |
 | 0000025 | Ship names gh pr create, which the host refuses | medium | open | 2026-12-06 |
 | 0000028 | Docs units log all three markers at one time | low | open | 2026-12-06 |
