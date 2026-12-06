@@ -1,7 +1,7 @@
 ---
 title: "ADR 0018: Keep the local copy in step, name the PR create form, and ignore run files"
 summary: "P2 copies pack edits to .claude/, ship writes the PR request with the Write tool, and setup ignores two run files."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.6.0"
 ---
