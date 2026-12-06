@@ -85,3 +85,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-docs-check (content, 2026-12-06T00:00:17Z)
 - Done: U2-docs-check (content, inline, none, 2026-12-06T00:00:17Z)
 - Tests run: REQ-002: ravintio-north-star/tests/gates.test.mjs (2026-12-06T00:00:17Z)
+- RED: U3-docs (docs, 2026-12-06T00:00:27Z)
+- GREEN: U3-docs (docs, 2026-12-06T00:00:32Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T00:00:32Z)
+- Docs ship check: ok, 2 docs updated (2026-12-06T00:00:32Z)
