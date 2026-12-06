@@ -17,7 +17,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 3 | 0000012-deleted-branch-reset | Deleted branch reset | The loop recovers when CI has deleted the session branch (backlog 0000002) | shipped | [#7](https://github.com/martinmayer-tech/svix-prototype/pull/7) |
 | 4 | 0000013-check-automation | Check automation | The baseline recorder reads node:test output, and P2 runs the docs ship check (backlog 0000005, 0000007) | shipped | [#8](https://github.com/martinmayer-tech/svix-prototype/pull/8) |
 | 5 | 0000014-pack-housekeeping | Pack housekeeping | Correct pack paths, a local skill refresh step, a PR guard note, and ignore rules (backlog 0000008, 0000009, 0000010) | shipped | [#9](https://github.com/martinmayer-tech/svix-prototype/pull/9) |
-| 6 | 0000020-run-metrics | Run metrics | The P4 block covers the archive and PR, and rework maps to its unit (backlog 0000015, 0000016) | planned | - |
+| 6 | 0000020-run-metrics | Run metrics | The P4 block covers the archive and PR, and rework maps to its unit (backlog 0000015, 0000016) | active | - |
 | 7 | 0000021-lease-push-test | Lease push test | A test drives the branch reset against a local bare remote (backlog 0000017) | planned | - |
 | 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | planned | - |
 
@@ -38,3 +38,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T00:04:48Z: 0000014-pack-housekeeping set to active (first planned row).
 - 2026-12-06T00:13:18Z: 0000014-pack-housekeeping set to shipped (PR 9 squashed into main).
 - 2026-12-06T02:17:45Z: rows 6 to 8 added from the new north star (ADR-0019).
+- 2026-12-06T02:18:29Z: 0000020-run-metrics set to active (first planned row).
