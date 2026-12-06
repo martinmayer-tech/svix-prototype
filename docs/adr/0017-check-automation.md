@@ -1,7 +1,7 @@
 ---
 title: "ADR 0017: Read TAP in the baseline script and check docs at the P2 close"
 summary: "baseline-failures.mjs detects node:test TAP output. ravintio-implement runs the docs ship check before its full suite."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.5.0"
 ---
