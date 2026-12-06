@@ -2,7 +2,7 @@
 
 **Feature:** Pack housekeeping
 **Version:** 0.6.0
-**PR:** pending
+**PR:** [#9](https://github.com/martinmayer-tech/svix-prototype/pull/9)
 
 ## What changed
 
