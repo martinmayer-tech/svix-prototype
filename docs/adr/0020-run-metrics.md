@@ -1,7 +1,7 @@
 ---
 title: "ADR 0020: Close P4 at the merge time and name the unit in rework markers"
 summary: "A script closes the P4 block after the squash. A Rework line may name its unit for the dispatch table."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.7.0"
 ---
