@@ -30,7 +30,7 @@ Answer each unchecked item yourself before you go on. Completeness loop (toggle 
 Read `ravintio-north-star/templates/design.template.md`, then write `plan/current/design.md`. After confirmation the design is immutable for the run: changes go through the mid-pipeline change protocol.
 
 <!-- rule: p0-gate-pack-paths -->
-If the run edits a pack file, list `src/ravintio-north-star/` and `ravintio-north-star/` in `## Component Paths`. The two trees hold the same files, and `gate-write` blocks a write to a folder the list omits.
+If the run edits a pack file, list `ravintio-north-star/` and `.claude/` in `## Component Paths`. Setup copies the pack skills and hooks to `.claude/`, and Claude Code runs that copy. If the repo also holds `src/ravintio-north-star/`, list it too. `gate-write` blocks a write to a folder the list omits.
 
 <!-- rule: p0-gate-agent-confirm -->
 When every checklist item holds, write the confirmation line under `## Confirmation`, with the time from `date -u`:

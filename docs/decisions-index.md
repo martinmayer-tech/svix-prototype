@@ -23,6 +23,7 @@
 | [ADR-0015](adr/0015-ship-step-order.md) | Ship sets the version first and writes post-PR records after the merge | accepted |
 | [ADR-0016](adr/0016-deleted-branch-reset.md) | Reset the session branch after the cleanup run | accepted |
 | [ADR-0017](adr/0017-check-automation.md) | Read TAP in the baseline script and check docs at the P2 close | accepted |
+| [ADR-0018](adr/0018-pack-housekeeping.md) | Keep the local copy in step, name the PR create form, and ignore run files | accepted |
 
 ## Status key
 

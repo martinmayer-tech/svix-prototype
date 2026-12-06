@@ -1203,7 +1203,7 @@ function Initialize-RavintioRepo {
         else {
             # Append the pack's required ignore lines that the consumer file lacks (0000624).
             # The list must match required_ignore_lines in setup.sh.
-            $REQUIRED_IGNORE_LINES = @("plan/.initiative-ack", "plan/.prefix-misses.log")
+            $REQUIRED_IGNORE_LINES = @("plan/.initiative-ack", "plan/.prefix-misses.log", "plan/.run-speed", "plan/.orchestrator-loaded")
             $existingLines = @(Get-Content -Path $gitignoreDest)
             $addedLines = @()
             foreach ($ignoreLine in $REQUIRED_IGNORE_LINES) {

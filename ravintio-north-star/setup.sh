@@ -1054,7 +1054,7 @@ initialize_repo() {
     else
       # Append the pack's required ignore lines that the consumer file lacks (0000624).
       # The list must match REQUIRED_IGNORE_LINES in setup.ps1.
-      local required_ignore_lines=("plan/.initiative-ack" "plan/.prefix-misses.log")
+      local required_ignore_lines=("plan/.initiative-ack" "plan/.prefix-misses.log" "plan/.run-speed" "plan/.orchestrator-loaded")
       local added_lines=() ignore_line
       for ignore_line in "${required_ignore_lines[@]}"; do
         if ! grep -qxF -- "$ignore_line" "$gitignore_dest"; then

@@ -128,6 +128,8 @@ Use `the PR body` as `{path}`.
 
 The sentinel commit from Step 8 comes first. Push the branch only, then raise the PR. Where the host refuses `gh pr`, use the REST call:
 
+<!-- rule: shp-pr-request-file --> Write the PR body, or a JSON request file with the title, head, base, and body, with the Write tool. Then run the create call as a command on its own: `gh api repos/{owner}/{repo}/pulls --input {file}`. `merge-guard` blocks any Bash command that holds `gh`, `api`, and the guarded word. A body inside a here-document can hold that word, so the create call never builds the body inline.
+
 <!-- rule: rm-ship-option1-commands -->
 ```bash
 git push origin {branch}
