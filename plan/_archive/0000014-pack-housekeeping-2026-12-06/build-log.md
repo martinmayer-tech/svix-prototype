@@ -146,3 +146,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Self-corrections | `4` |
 | Phases skipped | `none` |
 - Self-correction: build-log-check flagged three RED markers at one time. The agent reverted the U2 and U3 files in the tree, saw each test fail, restored them, and saw each pass. (2026-12-06T00:11:44Z)
+- CI duration: 10s (run 47586524894, 2026-12-06T00:13:18Z)
+- Merged: PR #9 (2026-12-06T00:13:18Z)
