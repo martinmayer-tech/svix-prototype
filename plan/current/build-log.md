@@ -68,8 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:28:36Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:30:15Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -84,3 +84,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-guard (code, 2026-12-06T04:29:52Z)
 - Tests run: REQ-002: ravintio-north-star/tests/host-commands.test.mjs, ravintio-north-star/tests/merge-guard.test.mjs, ravintio-north-star/tests/housekeeping.test.mjs (2026-12-06T04:29:52Z)
 - Done: U2-guard (code, inline, none, 2026-12-06T04:29:52Z)
+- RED: U3-docs (docs, 2026-12-06T04:29:58Z)
+- GREEN: U3-docs (docs, 2026-12-06T04:30:12Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T04:30:12Z)
+- Docs ship check: ok after one fix. The architecture overview lacked the new hook message and PR form. (2026-12-06T04:30:12Z)
+- Tests run: full suite: 132 passed, 0 failed (2026-12-06T04:30:15Z)
+- Complete: P2 (2026-12-06T04:30:15Z)
