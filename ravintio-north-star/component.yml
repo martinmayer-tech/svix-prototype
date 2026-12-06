@@ -112,7 +112,8 @@ quality:
     - "ratchet-check treats a reworded criterion as remove plus add and blocks it. The .ratchet-approve marker is the intended path for legitimate rewording."
     - "product-version.mjs parses only the constrained product.template.yml shape, not arbitrary YAML"
     - "baseline-failures.mjs reads the pack runner format and node:test TAP output. For other runners, P0 and P3 compare failing suites by name by hand."
-    - "merge-guard reads the whole Bash command text, heredocs included. A Bash call that writes text naming a merge command is blocked. Write such files with the Write tool."
+    - "merge-guard reads the whole Bash command text, heredocs included. A Bash call that writes text naming a merge command is blocked. Write such files with the Write tool. A PR create call reads its request file with --input."
+    - "Claude Code runs the skill and hook copies in .claude/, which git ignores. P2 copies each pack edit there, and P3 diffs the trees."
     - "Node 22 does not run a bare test folder with --test, so the suite command uses a quoted glob."
 
 pipeline:
