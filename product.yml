@@ -1,8 +1,8 @@
 # product.yml: product-level manifest.
 id: "svix-prototype"
 name: "Svix Prototype"
-version: "0.15.0"
-feature: "0000036-park-rest-api"
+version: "0.16.0"
+feature: "0000040-archive-log-check"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
