@@ -1,0 +1,44 @@
+---
+title: "Build Log - 0000035-phase-block-script"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000035-phase-block-script
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000035-phase-block-script` |
+| Pipeline start | `2026-12-06T05:28:49Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:29:07Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main 2812377.` |
+- Track: light. The row adds one build-log script and names it in four rules. (2026-12-06T05:29:07Z)
+- Context hygiene: every artifact of 0000032 is in git. The run continues. (2026-12-06T05:29:07Z)
+- Baseline: 137 tests, 137 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T05:29:07Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds thirteen runs. (2026-12-06T05:29:07Z)
+- Version: 0.13.0 to 0.14.0, a minor bump. (2026-12-06T05:29:07Z)
+- Backlog 0000034: pulled in. It is this row. Row 14 takes 0000033. (2026-12-06T05:29:07Z)
+- Choice: the script also writes the log header and the Summary, because the same scratch helpers wrote both. ADR-0029 records it. (2026-12-06T05:29:07Z)
