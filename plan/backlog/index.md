@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "4 backlog entries across 3 themes."
+summary: "5 backlog entries across 3 themes."
 ---
 # Backlog index
 
@@ -24,3 +24,4 @@ summary: "4 backlog entries across 3 themes."
 |----|-------|----------|--------|-------|
 | 0000025 | Ship names gh pr create, which the host refuses | medium | open | 2026-12-06 |
 | 0000028 | Docs units log all three markers at one time | low | open | 2026-12-06 |
+| 0000033 | park.mjs calls gh pr, which the host refuses | low | open | 2026-12-06 |
