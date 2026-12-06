@@ -115,11 +115,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T00:01:21Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T00:01:33Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 2 prose-check findings before commits, one in the design and one in the P3 test step. The agent shortened each sentence and ran the check again. (2026-12-06T00:01:33Z)
+- Complete: P4 (2026-12-06T00:01:33Z)
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `5` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `2` |
+| Phases skipped | `none` |
