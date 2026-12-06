@@ -1,7 +1,7 @@
 ---
 title: "ADR 0033: Start and archive each run from pack scripts"
 summary: "run-start.mjs opens the P0 block before the baseline. run-archive.mjs writes the build report table from the log and archives the run."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.17.0"
 ---
