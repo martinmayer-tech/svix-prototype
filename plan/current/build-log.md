@@ -84,3 +84,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-records (code, 2026-12-06T04:21:50Z)
 - Tests run: REQ-002: ravintio-north-star/tests/post-squash.test.mjs (2026-12-06T04:21:51Z)
 - Done: U2-records (code, inline, none, 2026-12-06T04:21:51Z)
+- RED: U3-step5 (docs, 2026-12-06T04:22:09Z)

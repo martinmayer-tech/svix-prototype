@@ -83,3 +83,16 @@ test("req-002-post-squash-records: a refusal exits 2 and changes no file", () =>
     assert.deepEqual(files(dir), before);
   }
 });
+
+test("req-003-step-5-calls: Step 5 runs the wait and records scripts in order", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
+  const step5 = t.slice(t.indexOf("### Step 5"), t.indexOf("### Step 6"));
+  const checks = step5.indexOf("scripts/ci-wait.mjs checks");
+  const squash = step5.indexOf("merge_method=squash");
+  const close = step5.indexOf("scripts/ci-wait.mjs close");
+  const reset = step5.indexOf("scripts/branch-reset.mjs");
+  const records = step5.indexOf("scripts/post-squash.mjs");
+  assert.ok(checks > 0 && checks < squash, "the check wait comes before the squash");
+  assert.ok(close > squash && close < reset, "the close wait comes between the squash and the reset");
+  assert.ok(records > reset, "the records follow the reset");
+});
