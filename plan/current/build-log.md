@@ -26,8 +26,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:18:43Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T02:19:29Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Adoption mode: standard iterative. Signal: plan/_archive/ holds six runs. (2026-12-06T02:18:43Z)
 - Version: 0.6.0 to 0.7.0, a minor bump. (2026-12-06T02:18:43Z)
 - Backlog 0000015 and 0000016: pulled in. They are this row. (2026-12-06T02:18:43Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.7.0. [source: agent] (2026-12-06T02:19:29Z)
+- Design confirmed: agent (2026-12-06T02:19:29Z)
+- Run speed: standard (2026-12-06T02:19:29Z)
+- Complete: P0 (2026-12-06T02:19:29Z)
