@@ -67,8 +67,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T00:07:22Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T00:09:25Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -89,3 +89,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4-docs (docs, 2026-12-06T00:09:15Z)
 - Done: U4-docs (docs, inline, none, 2026-12-06T00:09:15Z)
 - Docs ship check: one change-word breach in docs/architecture-overview.md. The agent reworded it, and the rerun passed. (2026-12-06T00:09:15Z)
+- Tests run: full suite: 102 passed, 0 failed (2026-12-06T00:09:25Z)
+- Complete: P2 (2026-12-06T00:09:25Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T00:09:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
