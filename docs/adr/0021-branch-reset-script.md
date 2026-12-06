@@ -1,7 +1,7 @@
 ---
 title: "ADR 0021: Run the branch reset from one tested script"
 summary: "A script holds the post-squash reset, and a bare-remote test drives both push paths."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.8.0"
 ---
