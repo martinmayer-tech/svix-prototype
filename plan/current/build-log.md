@@ -87,3 +87,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-rules (docs, 2026-12-06T05:32:57Z)
 - Tests run: REQ-002: ravintio-north-star/tests/phase-block.test.mjs (2026-12-06T05:32:57Z)
 - Done: U2-rules (docs, inline, none, 2026-12-06T05:32:57Z)
+- RED: U3-docs (docs, 2026-12-06T05:33:06Z)
+- U3-docs RED check: docs-check ship exits 1 on the overview. The decisions index lacks the ADR-0029 row. (2026-12-06T05:33:06Z)
