@@ -26,6 +26,7 @@ responsibilities:
   - "Run the TDD trio per requirement: test-writer (RED), implementer (GREEN), refactor"
   - "Keep a build log per run and check it at ship with build-log-check.mjs"
   - "Govern living docs with docs-check.mjs and prose with prose-check.mjs, in git hooks and CI"
+  - "Run the pack suite in the CI pack-tests job on every open or updated PR"
   - "Set the product version across the files in version-files.txt at ship, before the archive"
   - "Install git hooks (pre-commit, pre-push, commit-msg) and the CI workflow (hooks/ravintio.yml)"
   - "Offer starter archetypes through setup.sh archetype"

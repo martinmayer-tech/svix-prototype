@@ -22,7 +22,7 @@ Six repo settings need admin rights, so the agent cannot set them. A human turns
 | `dependabot-security-updates` | **Settings** > **Advanced Security** > **Dependabot security updates** |
 | `private-vulnerability-reporting` | **Settings** > **Advanced Security** > **Private vulnerability reporting** |
 | `topics` | Repo home > **About** > **Topics** |
-| `squash-check-required` | **Settings** > **Rules** > the `main` ruleset > add the `squash-before-main` required check. See [main-ruleset.md](main-ruleset.md) |
+| `squash-check-required` | **Settings** > **Rules** > the `main` ruleset > add the `squash-before-main` and `pack-tests` required checks. See [main-ruleset.md](main-ruleset.md) |
 
 ## Notes
 

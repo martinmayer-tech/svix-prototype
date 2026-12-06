@@ -32,7 +32,7 @@ The files in `plan/` and `docs/` carry all run state. The agent commits every ar
 
 Ship sets the version while `plan/current/design.md` exists, then archives the run. After the squash, the north-star skill makes one commit with the shipped row, the CI duration, and the changelog PR link. That commit also closes the P4 block at the merge time with `build-log-close.mjs`. CI therefore runs once per PR head.
 
-The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then runs `branch-reset.mjs`. The script pushes with the lease if the branch exists, or with `-u` if CI deleted it.
+CI runs the pack suite in the `pack-tests` job on every open or updated PR. The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then runs `branch-reset.mjs`. The script pushes with the lease if the branch exists, or with `-u` if CI deleted it.
 
 On request, the `ravintio-workflow-review` skill checks archived runs against the pack rules and files one backlog entry per gap. At loop end, the north-star skill also writes a downloadable report from a template.
 
