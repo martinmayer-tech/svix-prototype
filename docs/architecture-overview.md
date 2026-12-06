@@ -26,7 +26,7 @@ flowchart LR
     S --> L
 ```
 
-Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line.
+Setup copies the pack's skills and hooks into `.claude/`. Claude Code runs the hooks on each tool call. A run that edits the pack copies each edited file to `.claude/`, and P3 diffs the two trees. `merge-guard` allows only two exact squash-merge shapes. Its block message points a search to the Grep tool. Ship raises each PR with the REST create form, which works on every host. `gate-write` blocks code until `plan/current/design.md` holds a confirmation line.
 
 The files in `plan/` and `docs/` carry all run state. The agent commits every artifact at each context bookend and never asks the human to clear context. After a host compaction or a human `/clear`, resume detection continues from the files.
 
