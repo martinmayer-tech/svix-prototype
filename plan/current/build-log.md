@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:29:07Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:29:32Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `25` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -42,3 +42,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.13.0 to 0.14.0, a minor bump. (2026-12-06T05:29:07Z)
 - Backlog 0000034: pulled in. It is this row. Row 14 takes 0000033. (2026-12-06T05:29:07Z)
 - Choice: the script also writes the log header and the Summary, because the same scratch helpers wrote both. ADR-0029 records it. (2026-12-06T05:29:07Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.14.0. [source: agent] (2026-12-06T05:29:32Z)
+- Design confirmed: agent (2026-12-06T05:29:32Z)
+- Run speed: standard (2026-12-06T05:29:32Z)
+- Complete: P0 (2026-12-06T05:29:32Z)
