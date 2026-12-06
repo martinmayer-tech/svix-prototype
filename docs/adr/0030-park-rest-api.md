@@ -1,7 +1,7 @@
 ---
 title: "ADR 0030: Raise the park chore PR through the REST API"
 summary: "park.mjs lists and creates the chore PR with gh api and a --repo argument. build-log-phase.mjs init makes its folder."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.15.0"
 ---
