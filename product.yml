@@ -1,8 +1,8 @@
 # product.yml: product-level manifest.
 id: "svix-prototype"
 name: "Svix Prototype"
-version: "0.17.0"
-feature: "0000041-run-scripts"
+version: "0.18.0"
+feature: "0000042-park-dry-run"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
