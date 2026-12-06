@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-06T05:43:04Z
+**Achieved:** 2026-12-06T09:50:10Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-Both open backlog entries, 0000033 and 0000034, shipped in two features, PR 21 and PR 22. A tested pack script now writes the build-log header, phase blocks, and the Summary. The park script raises its chore PR through the REST API, with the first park tests.
+The three entries from the 0000029 to 0000036 workflow review, 0000037 to 0000039, shipped in three features, PR 24 to PR 26. Every archived build log now passes the log check. Pack scripts start and archive each run, so P0 times the baseline and the report table comes from the log. Park takes a dry run that checks its calls live and raises no PR.
 
 ## Shipped features
 
@@ -29,6 +29,9 @@ Both open backlog entries, 0000033 and 0000034, shipped in two features, PR 21 a
 | 12 | 0000032-log-fidelity | Log fidelity | [#19](https://github.com/martinmayer-tech/svix-prototype/pull/19) | 0.13.0 |
 | 13 | 0000035-phase-block-script | Phase block script | [#21](https://github.com/martinmayer-tech/svix-prototype/pull/21) | 0.14.0 |
 | 14 | 0000036-park-rest-api | Park REST API | [#22](https://github.com/martinmayer-tech/svix-prototype/pull/22) | 0.15.0 |
+| 15 | 0000040-archive-log-check | Archive log check | [#24](https://github.com/martinmayer-tech/svix-prototype/pull/24) | 0.16.0 |
+| 16 | 0000041-run-scripts | Run scripts | [#25](https://github.com/martinmayer-tech/svix-prototype/pull/25) | 0.17.0 |
+| 17 | 0000042-park-dry-run | Park dry run | [#26](https://github.com/martinmayer-tech/svix-prototype/pull/26) | 0.18.0 |
 
 ## Decisions
 
@@ -53,10 +56,20 @@ Both open backlog entries, 0000033 and 0000034, shipped in two features, PR 21 a
 | ADR-0028 | Two-feature roadmap for backlog 0000033 and 0000034 | agent |
 | ADR-0029 | Write build-log blocks and the Summary from one pack script | agent |
 | ADR-0030 | Raise the park chore PR through the REST API | agent |
+| ADR-0031 | Three-feature roadmap for backlog 0000037 to 0000039 | agent |
+| ADR-0032 | Skip the history checks on a merged build log | agent |
+| ADR-0033 | Start and archive each run from pack scripts | agent |
+| ADR-0034 | Park dry run | agent |
 
 ## Stops
 
 None.
+
+## Departures
+
+- PR 16 to PR 24 skipped `check-attribution.mjs`, and each body held a host footer that the check flags. PR 25 and PR 26 passed the check.
+- Backlog 0000037 named check 6. The failing rule was check 13.
+- The 0000040 P0 read 1 second, because the baseline ran before the block opened. `run-start.mjs` now opens the block first.
 
 ## Open items
 
