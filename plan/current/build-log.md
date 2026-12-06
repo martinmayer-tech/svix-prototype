@@ -28,6 +28,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Start | `2026-12-06T04:33:02Z` |
 | End | `2026-12-06T04:33:39Z` |
 | Wall clock | `0` |
+| Wall clock (s) | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -53,6 +54,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Start | `2026-12-06T04:33:40Z` |
 | End | `2026-12-06T04:34:28Z` |
 | Wall clock | `0` |
+| Wall clock (s) | `48` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -70,6 +72,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Start | `2026-12-06T04:34:28Z` |
 | End | `2026-12-06T04:37:55Z` |
 | Wall clock | `3` |
+| Wall clock (s) | `207` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -98,11 +101,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:38:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:39:25Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `75` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Live check: the log check flagged a wrong P2 seconds value, and a real-clock same-second GREEN exited 2. (2026-12-06T04:39:25Z)
+- Seconds rows added to this run's log for P0 to P3. The scratch helpers now write them. (2026-12-06T04:39:25Z)
+- Checks: tests 137 of 137, baseline check, local copy diff, consistency, docs, prose, backlog, archetype gates, check-pr-into-main, node --check. All exit 0. (2026-12-06T04:39:25Z)
+- Security: no finding. (2026-12-06T04:39:25Z)
+- Accepted: agent (2026-12-06T04:39:25Z)
+- Complete: P3 (2026-12-06T04:39:25Z)
