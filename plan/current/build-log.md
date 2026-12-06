@@ -100,12 +100,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:33:16Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:33:49Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `33` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Live check: open 4 with P3 open exited 2, and the log hash stayed the same. (2026-12-06T05:33:49Z)
+- Checks: tests 142 of 142, baseline check, local copy diff, consistency, docs, prose, backlog, archetype gates, check-pr-into-main, node --check. All exit 0. (2026-12-06T05:33:49Z)
+- Security: no finding. (2026-12-06T05:33:49Z)
+- Accepted: agent (2026-12-06T05:33:49Z)
+- Complete: P3 (2026-12-06T05:33:49Z)
