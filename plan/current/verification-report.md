@@ -14,7 +14,7 @@
 |-----------|--------|---------|----------|
 | REQ-001 AC-1 Blocks | Test and live use | verified | P2 closed at 156 seconds, and P3 opened, on this run's log |
 | REQ-001 AC-2 Summary | Test, live at ship | verified | A full script-written log passes `build-log-check.mjs` |
-| REQ-001 AC-3 Refusals | Test and live use | verified | Eleven refusal cases each exit 2 with no change. The live `open 4` refusal matched |
+| REQ-001 AC-3 Refusals | Test and live use | verified | Thirteen refusal cases each exit 2 with no change. The live `open 4` refusal matched |
 | REQ-002 AC-4 Rules | Test | verified | The four rules name `init`, `open`, `close`, and `summary` |
 
 ## Notes
