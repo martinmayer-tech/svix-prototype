@@ -80,3 +80,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-ship (code, 2026-12-06T04:29:04Z)
 - Tests run: REQ-001: ravintio-north-star/tests/host-commands.test.mjs, ravintio-north-star/tests/housekeeping.test.mjs, ravintio-north-star/tests/ship-order.test.mjs (2026-12-06T04:29:04Z)
 - Done: U1-ship (code, inline, none, 2026-12-06T04:29:04Z)
+- RED: U2-guard (code, 2026-12-06T04:29:32Z)
