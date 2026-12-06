@@ -1,0 +1,47 @@
+---
+title: "Build Log - 0000029-ci-pack-tests"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000029-ci-pack-tests
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000029-ci-pack-tests` |
+| Pipeline start | `2026-12-06T04:09:38Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:09:44Z` |
+| End | `2026-12-06T04:10:24Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main 7704e4d plus the review and roadmap commits.` |
+- Track: light. The row adds one CI job and one test. (2026-12-06T04:09:44Z)
+- Context hygiene: every artifact of the review and the roadmap is in git. The run continues. (2026-12-06T04:09:44Z)
+- Baseline: 116 tests, 116 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T04:09:44Z)
+- Probe: the suite passes 116 of 116 in a fresh clone with no git identity and a shell-expanded glob, in about 2s. (2026-12-06T04:09:44Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds nine runs. (2026-12-06T04:09:44Z)
+- Version: 0.9.0 to 0.10.0, a minor bump. (2026-12-06T04:09:44Z)
+- Backlog 0000023: pulled in. It is this row. (2026-12-06T04:09:44Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.10.0. [source: agent] (2026-12-06T04:10:24Z)
+- Design confirmed: agent (2026-12-06T04:10:24Z)
+- Run speed: standard (2026-12-06T04:10:24Z)
+- Complete: P0 (2026-12-06T04:10:24Z)
