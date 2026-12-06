@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-06T00:13:53Z
+**Achieved:** 2026-12-06T02:38:00Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-All eight entries from the 0000003 workflow review shipped in four features, PR 6 to PR 9. Ship now sets the version before the archive, and the loop recovers when CI deletes the session branch. The baseline script reads node:test output, P2 checks living docs, and pack edits reach `.claude/`.
+All five open backlog entries, 0000015 to 0000019, shipped in three features, PR 12 to PR 14. P4 now closes at the squash time, and rework maps to its unit. One tested script runs the branch reset. A workflow review skill and a north star report template now exist.
 
 ## Shipped features
 
@@ -20,6 +20,9 @@ All eight entries from the 0000003 workflow review shipped in four features, PR 
 | 3 | 0000012-deleted-branch-reset | Deleted branch reset | [#7](https://github.com/martinmayer-tech/svix-prototype/pull/7) | 0.4.0 |
 | 4 | 0000013-check-automation | Check automation | [#8](https://github.com/martinmayer-tech/svix-prototype/pull/8) | 0.5.0 |
 | 5 | 0000014-pack-housekeeping | Pack housekeeping | [#9](https://github.com/martinmayer-tech/svix-prototype/pull/9) | 0.6.0 |
+| 6 | 0000020-run-metrics | Run metrics | [#12](https://github.com/martinmayer-tech/svix-prototype/pull/12) | 0.7.0 |
+| 7 | 0000021-lease-push-test | Lease push test | [#13](https://github.com/martinmayer-tech/svix-prototype/pull/13) | 0.8.0 |
+| 8 | 0000022-review-skills | Review skills | [#14](https://github.com/martinmayer-tech/svix-prototype/pull/14) | 0.9.0 |
 
 ## Decisions
 
@@ -32,6 +35,10 @@ All eight entries from the 0000003 workflow review shipped in four features, PR 
 | ADR-0016 | Reset the session branch after the cleanup run | agent |
 | ADR-0017 | Read TAP in the baseline script and check docs at the P2 close | agent |
 | ADR-0018 | Keep the local copy in step, name the PR create form, and ignore run files | agent |
+| ADR-0019 | Three-feature roadmap for the open backlog | agent |
+| ADR-0020 | Close P4 at the merge time and name the unit in rework markers | agent |
+| ADR-0021 | Run the branch reset from one tested script | agent |
+| ADR-0022 | Add a workflow review skill and a downloadable north star report | agent |
 
 ## Stops
 
@@ -39,6 +46,4 @@ None.
 
 ## Open items
 
-- 0000015: the P4 wall clock ends before the archive and the PR.
-- 0000016: `Rework:` lines keyed by a requirement show as unclassified in the metrics.
-- 0000017: the lease push path has no live or local test.
+None. The backlog holds 0 entries.
