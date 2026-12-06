@@ -28,7 +28,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 14 | 0000036-park-rest-api | Park REST API | The park script uses the REST API, with tests (backlog 0000033) | shipped | [#22](https://github.com/martinmayer-tech/svix-prototype/pull/22) |
 | 15 | 0000040-archive-log-check | Archive log check | The log check passes archived logs on main (backlog 0000037) | shipped | [#24](https://github.com/martinmayer-tech/svix-prototype/pull/24) |
 | 16 | 0000041-run-scripts | Run scripts | Pack scripts run the P0 start and the P4 archive (backlog 0000038) | shipped | [#25](https://github.com/martinmayer-tech/svix-prototype/pull/25) |
-| 17 | 0000042-park-dry-run | Park dry run | Park runs live with no PR raised (backlog 0000039) | active | - |
+| 17 | 0000042-park-dry-run | Park dry run | Park runs live with no PR raised (backlog 0000039) | shipped | [#26](https://github.com/martinmayer-tech/svix-prototype/pull/26) |
 
 ## Change log
 
@@ -73,3 +73,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T09:34:58Z: 0000041-run-scripts set to active (first planned row).
 - 2026-12-06T09:44:15Z: 0000041-run-scripts set to shipped (PR 25 squashed into main).
 - 2026-12-06T09:44:23Z: 0000042-park-dry-run set to active (first planned row).
+- 2026-12-06T09:49:58Z: 0000042-park-dry-run set to shipped (PR 26 squashed into main).
