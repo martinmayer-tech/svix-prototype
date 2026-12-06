@@ -78,3 +78,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-finish (code, 2026-12-06T09:46:31Z)
+- RED: U2-park (code, 2026-12-06T09:46:53Z)
+- GREEN: U1-finish (code, 2026-12-06T09:46:59Z)
+- Tests run: park.test.mjs, 9 pass, 0 fail (2026-12-06T09:47:00Z)
+- Done: U1-finish (code, inline, none, 2026-12-06T09:47:00Z)
+- GREEN: U2-park (code, 2026-12-06T09:47:01Z)
+- Tests run: park.test.mjs, 9 pass, 0 fail. U2 shares the U1 change, because park calls finish-pr (2026-12-06T09:47:01Z)
+- Done: U2-park (code, inline, none, 2026-12-06T09:47:01Z)

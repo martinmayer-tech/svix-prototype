@@ -19,6 +19,9 @@
 //   --feature-id  Defaults to the branch name without its "feat/" prefix.
 //   --branch      The feature branch. Defaults to the current branch.
 //   --confirmed   Pass it to discard only after the human confirms.
+//   --dry-run     For park and finish-pr. Runs every check and the live list call,
+//                 then prints each planned step on a "dry run:" line. It runs no git
+//                 write, no fetch, and no POST, and stays on the feature branch (0000042).
 //
 // Subcommands:
 //   park       Checks that plan/current/park.md is committed, pushes the
@@ -106,6 +109,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--confirmed') opts.confirmed = true;
+    else if (a === '--dry-run') opts.dryRun = true;
     else if (a.startsWith('--')) {
       const value = argv[++i];
       if (value === undefined) throw new ParkError(`${a} needs a value.`);
@@ -213,7 +217,28 @@ function removeEntry(ctx) {
   }
 }
 
-function finishPr(ctx) {
+const commitMessage = (ctx) => `chore(backlog): park ${ctx.featureId}`;
+// The create fields, shared by the live call and the dry-run line.
+const createFields = (ctx) => ({
+  title: commitMessage(ctx),
+  head: ctx.chore,
+  base: MAIN,
+  body: `Files the parked backlog entry for ${ctx.branch}. The work stays on that branch.`,
+});
+
+// Prints the finish-pr writes that a live run would make, and makes none of them.
+function finishPrDryRun(ctx) {
+  const remote = run('git', ['ls-remote', '--heads', REMOTE, headRef(ctx.chore)], { allowFail: true }).out;
+  const fields = createFields(ctx);
+  checkEntryPath(ctx);
+  console.log(`dry run: cut ${ctx.chore} from ${REMOTE}/${remote ? ctx.chore : MAIN}`);
+  console.log(`dry run: write ${ctx.entryPath}`);
+  console.log(`dry run: commit "${commitMessage(ctx)}"`);
+  console.log(`dry run: push ${REMOTE} ${pushSpec(ctx.chore)}`);
+  console.log(`dry run: POST repos/${ctx.repo}/pulls title="${fields.title}" head="${fields.head}" base="${fields.base}"`);
+}
+
+function finishPr(ctx, dryRun = false) {
   const owner = ctx.repo.split('/')[0];
   const head = encodeURIComponent(`${owner}:${ctx.chore}`);
   const listed = run(GH, ['api', `repos/${ctx.repo}/pulls?head=${head}&state=all`]).out;
@@ -225,7 +250,11 @@ function finishPr(ctx) {
   }
   if (!Array.isArray(existing)) throw new ParkError(`gh api returned no PR list for ${ctx.chore}.`);
   if (existing.length) {
-    console.log(`A PR for ${ctx.chore} already exists. Skipping the chore branch.`);
+    console.log(dryRun
+      ? `dry run: a PR for ${ctx.chore} exists. Skip the chore branch.`
+      : `A PR for ${ctx.chore} already exists. Skipping the chore branch.`);
+  } else if (dryRun) {
+    finishPrDryRun(ctx);
   } else {
     git('fetch', REMOTE, MAIN);
     const remoteChore = `refs/remotes/${REMOTE}/${ctx.chore}`;
@@ -239,19 +268,17 @@ function finishPr(ctx) {
     try {
       git('add', '--', ctx.entryPath);
       if (!gitOk('diff', '--cached', '--quiet')) {
-        commitOffMain(`chore(backlog): park ${ctx.featureId}`);
+        commitOffMain(commitMessage(ctx));
       }
     } catch (err) {
       removeEntry(ctx);
       throw err;
     }
     git('push', '-u', REMOTE, pushSpec(ctx.chore));
+    const fields = createFields(ctx);
     const created = run(GH, [
       'api', '-X', 'POST',
-      '-f', `title=chore(backlog): park ${ctx.featureId}`,
-      '-f', `head=${ctx.chore}`,
-      '-f', `base=${MAIN}`,
-      '-f', `body=Files the parked backlog entry for ${ctx.branch}. The work stays on that branch.`,
+      ...Object.entries(fields).flatMap(([k, v]) => ['-f', `${k}=${v}`]),
       `repos/${ctx.repo}/pulls`,
     ]).out;
     let url = '';
@@ -261,6 +288,11 @@ function finishPr(ctx) {
       // The PR exists. A response that is not JSON only loses the printed link.
     }
     if (url) console.log(url);
+  }
+  if (dryRun) {
+    console.log(`dry run: check out ${MAIN}`);
+    console.log(`Dry run: nothing changed. The working tree stays on ${ctx.branch}.`);
+    return;
   }
   git('checkout', MAIN);
   console.log(`Parked ${ctx.branch}. The working tree is on ${MAIN}.`);
@@ -290,8 +322,9 @@ function park(opts) {
     throw new ParkError(`${PARK_RECORD} has uncommitted changes. Commit it first.`);
   }
   onFeatureBranch(ctx, () => {
-    git('push', '-u', REMOTE, pushSpec(ctx.branch));
-    finishPr(ctx);
+    if (opts.dryRun) console.log(`dry run: push ${REMOTE} ${pushSpec(ctx.branch)}`);
+    else git('push', '-u', REMOTE, pushSpec(ctx.branch));
+    finishPr(ctx, opts.dryRun);
   });
 }
 
@@ -299,7 +332,7 @@ function finishPrCommand(opts) {
   const ctx = parkContext(opts);
   if (currentBranch() !== ctx.branch) throw new ParkError(`Check out ${ctx.branch} before you run finish-pr.`);
   checkSinglePark(ctx);
-  onFeatureBranch(ctx, () => finishPr(ctx));
+  onFeatureBranch(ctx, () => finishPr(ctx, opts.dryRun));
 }
 
 function resume(opts) {
