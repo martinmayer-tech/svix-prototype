@@ -104,12 +104,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:40:41Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:41:18Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `37` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Live check: the REST list form with the encoded owner:branch filter returned 21 PRs for the session branch and 0 for an unused chore branch. (2026-12-06T05:41:18Z)
+- Live check: init with the real clock created a missing plan/current/ folder and exited 0. (2026-12-06T05:41:18Z)
+- Checks: tests 149 of 149, baseline check, local copy diff, consistency, docs, prose, backlog, archetype gates, check-pr-into-main, node --check. All exit 0. (2026-12-06T05:41:18Z)
+- Security: no finding. (2026-12-06T05:41:18Z)
+- Accepted: agent (2026-12-06T05:41:18Z)
+- Complete: P3 (2026-12-06T05:41:18Z)
