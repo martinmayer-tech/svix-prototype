@@ -87,3 +87,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-docs (docs, 2026-12-06T02:22:20Z)
 - Done: U3-docs (docs, inline, none, 2026-12-06T02:22:20Z)
 - Docs ship check: ok (2026-12-06T02:22:20Z)
+- Rework: REQ-001 (U1-close): merge-guard blocked a read of merged_at, so Step 5 now reads closed_at. (2026-12-06T02:22:55Z)

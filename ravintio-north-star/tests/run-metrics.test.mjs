@@ -46,6 +46,9 @@ test("req-001-p4-close: Step 5 runs the close script with the merge time", () =>
   const t = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
   const step5 = t.slice(t.indexOf("### Step 5"), t.indexOf("### Step 6"));
   assert.match(step5, /build-log-close\.mjs/);
+  // A command that names merged_at trips merge-guard, so Step 5 reads closed_at.
+  assert.match(step5, /`closed_at`/);
+  assert.doesNotMatch(step5, /`merged_at`/);
   const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
   assert.match(ship, /provisional/);
 });
