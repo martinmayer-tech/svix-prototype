@@ -114,8 +114,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:23:58Z` |
-| End | `2026-12-06T02:24:12Z` |
-| Wall clock | `0` |
+| End | `2026-12-06T02:25:27Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -124,13 +124,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 2 prose-check findings before commits. 1 P3 rework: Step 5 named merged_at, which trips merge-guard. The agent fixed each one and ran the check again. (2026-12-06T02:24:12Z)
 - Complete: P4 (2026-12-06T02:24:12Z)
+- P4 closed: 2026-12-06T02:25:27Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `5` |
+| Total wall clock | `6` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -138,3 +139,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- CI duration: 16s (run 47598090742, 2026-12-06T02:25:42Z)
+- Merged: PR #12 (2026-12-06T02:25:42Z)

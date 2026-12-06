@@ -32,7 +32,7 @@ The files in `plan/` and `docs/` carry all run state. The agent commits every ar
 
 Ship sets the version while `plan/current/design.md` exists, then archives the run. After the squash, the north-star skill makes one commit with the shipped row, the CI duration, and the changelog PR link. That commit also closes the P4 block at the merge time with `build-log-close.mjs`. CI therefore runs once per PR head.
 
-The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then pushes the reset branch again.
+The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then runs `branch-reset.mjs`. The script pushes with the lease if the branch exists, or with `-u` if CI deleted it.
 
 `baseline-failures.mjs` records and checks the baseline from node:test TAP output or the pack runner format. P2 runs the docs ship check before its full suite, and P4 runs it again.
 
