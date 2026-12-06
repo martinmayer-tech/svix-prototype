@@ -120,9 +120,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:34:02Z` |
-| End | `2026-12-06T05:34:08Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `6` |
+| End | `2026-12-06T05:35:02Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `60` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -132,6 +132,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Self-corrections: 2: the template-row test cut the template at the table separator, and the docs ship check wanted the overview (2026-12-06T05:34:08Z)
 - Complete: P4 (2026-12-06T05:34:08Z)
 
+- P4 closed: 2026-12-06T05:35:02Z
 ---
 
 ## Summary
@@ -139,8 +140,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `5` |
-| Total wall clock (s) | `319` |
+| Total wall clock | `6` |
+| Total wall clock (s) | `373` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -148,3 +149,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 12s (run 47613739768, 2026-12-06T05:35:21Z)
+- Merged: PR #21 (2026-12-06T05:35:02Z)

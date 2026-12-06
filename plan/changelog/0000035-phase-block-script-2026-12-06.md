@@ -2,7 +2,7 @@
 
 **Feature:** Phase block script
 **Version:** 0.14.0
-**PR:** pending
+**PR:** [#21](https://github.com/martinmayer-tech/svix-prototype/pull/21)
 
 ## What changed
 

@@ -24,7 +24,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 10 | 0000030-post-squash-script | Post-squash script | Pack scripts wait for CI and write the post-squash records (backlog 0000024) | shipped | [#17](https://github.com/martinmayer-tech/svix-prototype/pull/17) |
 | 11 | 0000031-host-command-docs | Host command docs | Ship leads with the PR form the host allows, and merge-guard names the read workarounds (backlog 0000025, 0000026) | shipped | [#18](https://github.com/martinmayer-tech/svix-prototype/pull/18) |
 | 12 | 0000032-log-fidelity | Log fidelity | Phase times keep seconds, and docs units log a real RED (backlog 0000027, 0000028) | shipped | [#19](https://github.com/martinmayer-tech/svix-prototype/pull/19) |
-| 13 | 0000035-phase-block-script | Phase block script | A tested pack script opens and closes each build-log phase block (backlog 0000034) | active | - |
+| 13 | 0000035-phase-block-script | Phase block script | A tested pack script opens and closes each build-log phase block (backlog 0000034) | shipped | [#21](https://github.com/martinmayer-tech/svix-prototype/pull/21) |
 | 14 | 0000036-park-rest-api | Park REST API | The park script uses the REST API, with tests (backlog 0000033) | planned | - |
 
 ## Change log
@@ -61,3 +61,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T04:41:40Z: 0000032-log-fidelity set to shipped (PR 19 squashed into main).
 - 2026-12-06T05:27:46Z: rows 13 and 14 added from the new north star (ADR-0028).
 - 2026-12-06T05:27:52Z: 0000035-phase-block-script set to active (first planned row).
+- 2026-12-06T05:35:21Z: 0000035-phase-block-script set to shipped (PR 21 squashed into main).
