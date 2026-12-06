@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T09:30:15Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T09:30:16Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -43,3 +43,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog 0000037: pulled in. It is this row. (2026-12-06T09:30:15Z)
 - Build log: init made plan/current/ itself, with no hand step. (2026-12-06T09:30:15Z)
 - Finding: all 15 archived logs fail only on Early Complete lines from check 13. Backlog 0000037 names check 6 in error. (2026-12-06T09:30:15Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.16.0. [source: agent] (2026-12-06T09:30:15Z)
+- Design confirmed: agent (2026-12-06T09:30:15Z)
+- Run speed: standard (2026-12-06T09:30:16Z)
+- Complete: P0 (2026-12-06T09:30:16Z)
