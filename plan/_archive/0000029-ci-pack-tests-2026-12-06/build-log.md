@@ -114,8 +114,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:14:33Z` |
-| End | `2026-12-06T04:15:20Z` |
-| Wall clock | `0` |
+| End | `2026-12-06T04:16:53Z` |
+| Wall clock | `2` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -125,13 +125,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Departure: the agent wrote ADR-0023 and ADR-0024 before it reserved their numbers. reserve-id.mjs then returned 0023 and 0024, so no number clashed. (2026-12-06T04:14:33Z)
 - Self-corrections: 1 docs ship check finding: the decisions index lacked ADR-0023 and ADR-0024. 1 ADR counter fix at ship. The agent fixed each one and ran the check again. (2026-12-06T04:15:20Z)
 - Complete: P4 (2026-12-06T04:15:20Z)
+- P4 closed: 2026-12-06T04:16:53Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `5` |
+| Total wall clock | `7` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -139,3 +140,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 10s (run 47607366749, 2026-12-06T04:17:28Z)
+- Merged: PR #16 (2026-12-06T04:17:28Z)

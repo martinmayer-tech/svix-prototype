@@ -89,24 +89,25 @@ You may add, split, reorder, or drop `planned` rows when a feature teaches you s
 
 Ship raises the PR and waits for CI. Then:
 
-1. Read the PR's check runs with `gh api repos/{owner}/{repo}/commits/{sha}/check-runs`. Wait while any run has the status `queued` or `in_progress`.
-2. If no check run starts within 10 minutes, stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
+1. Run `node ravintio-north-star/scripts/ci-wait.mjs checks {sha} --repo {owner}/{repo}` (ADR-0025). It reads `gh api repos/{owner}/{repo}/commits/{sha}/check-runs` and waits while any run has the status `queued` or `in_progress`. It exits 0 when every run passes, 1 when one fails, and 3 on time-out.
+2. If no check run starts within 10 minutes, the script exits 3. Stop: `P4 Ship: Blocked: no CI check run started for PR #{n} within 10 minutes.`
 3. A failed check counts as a failing check. Fix it on the branch, push, and wait again. After 5 attempts, take the 5-attempt stop.
 4. When every check passes, merge with one allowed shape, as a command on its own:
    - `gh pr merge {n} --squash --delete-branch`
    - `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=squash` where the host refuses `gh pr`
 5. If the merge fails, stop: `P4 Ship: Blocked: merge of PR #{n} failed with {exact error}.`
 6. Cut the next branch from `origin/main` (ADR-0008, ADR-0016):
-   - First wait for the PR's close run to end, for up to 5 minutes. List the runs with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. The close run is the latest run on that head, and it holds the `cleanup-branch` job. Never push before it ends, because the job can delete the new push.
+   - First wait for the PR's close run to end, for up to 5 minutes, with `node ravintio-north-star/scripts/ci-wait.mjs close {sha} --repo {owner}/{repo}`. It lists the runs with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. The close run is the latest run on that head, and it holds the `cleanup-branch` job. Never push before it ends, because the job can delete the new push. If the script exits 3, run it once more, then stop.
    - Run `git fetch --prune origin`.
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
    - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}` (ADR-0021). It refuses a dirty tree, fetches with `--prune`, and pushes by the remote state. A bare-remote test covers both paths. The script runs these steps. Reset with `git checkout -B {branch} origin/main`. Then check the remote with `git ls-remote --heads origin {branch}`:
      - If the branch exists, push with `git push --force-with-lease origin {branch}`. Use this command for this case only.
      - If CI deleted the branch, push with `git push -u origin {branch}` and no force.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
-7. Set the row to `shipped` with the PR link. Add a change-log line. Commit it on the new branch. It ships with the next feature.
-8. In the same commit, write the post-PR records:
-   - Append `Merged: PR #{n} ({ISO-8601 timestamp})` to the archived build log of the feature.
+7. Run `node ravintio-north-star/scripts/post-squash.mjs {feature-id} {n} {sha} --repo {owner}/{repo}` from the repo root (ADR-0025). It writes the records in items 7 and 8, and exits 2 with no change if a read or check fails. Commit them on the new branch in one commit. They ship with the next feature.
+   - Set the row to `shipped` with the PR link. Add a change-log line.
+8. The post-PR records, which the script writes:
+   - Append `Merged: PR #{n} ({closed_at})` to the archived build log of the feature.
    - Read the PR's CI run with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. Take the earliest run on that head. The PR close starts a later run that holds only the branch cleanup. Append `CI duration: {seconds}s (run {run-id}, {ISO-8601 timestamp})`, with the seconds from `run_started_at` to `updated_at`. If the call returns no run, write no marker.
    - Set the `**PR:**` field of the feature's changelog in `plan/changelog/` to the PR link.
    - Close the P4 block at the merge time with `node ravintio-north-star/scripts/build-log-close.mjs {archived build log} --end {merge time}`. Take the merge time from the PR's `closed_at`, which matches the squash time. A command that names the other time field trips `merge-guard`. The script sets the P4 `End`, P4 `Wall clock`, and `Total wall clock`, and appends a `P4 closed:` line (ADR-0020).

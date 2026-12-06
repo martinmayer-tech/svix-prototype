@@ -64,3 +64,7 @@ Add a `pack-tests` job to `hooks/ravintio.yml` and its repo copy:
 ## Superseded By
 
 - None
+
+## Revision
+
+2026-12-06, feature 0000029-ci-pack-tests, after PR 16. The runner reported Node v24.22.3, so the quoted glob would also run there. The shell glob keeps the step working on Node 20.
