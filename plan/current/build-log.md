@@ -94,3 +94,17 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs ship check: ok after one fix. The post-squash commit of 0000029 edited the accepted ADR-0024 in place, so the note moved to a Revision section. (2026-12-06T04:23:20Z)
 - Tests run: full suite: 128 passed, 0 failed (2026-12-06T04:23:23Z)
 - Complete: P2 (2026-12-06T04:23:23Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:23:32Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
