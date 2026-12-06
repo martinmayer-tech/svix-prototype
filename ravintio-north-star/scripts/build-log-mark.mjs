@@ -11,7 +11,8 @@
 // The line goes above the "---" divider that precedes a "## Summary" heading, so it stays inside
 // the newest phase block (0000630 ADR-0364). With no divider it goes before the heading.
 // With no heading it goes at the end.
-// A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind,
+// A refusal exits 2 with one stderr line and changes no file. A refusal is a bad kind, a GREEN in
+// the same second as the unit's latest RED (0000032), a malformed RAVINTIO_MARK_CLOCK,
 // a missing unit, a missing Done flag, a class outside the five unit classes, an inline or docs
 // unit with no earlier RED and GREEN line (0000653), a log that does not exist, or a symlinked log.
 
@@ -46,7 +47,12 @@ const unit = positional.slice(1).join(' ').trim();
 if (!unit) refuse('the unit is missing');
 if (/[\r\n]/.test(unit)) refuse('the unit holds a line break');
 
-const time = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+// RAVINTIO_MARK_CLOCK replaces the clock for tests, in the ISO-8601 UTC form (0000032).
+const clock = process.env.RAVINTIO_MARK_CLOCK;
+if (clock !== undefined && clock !== '' && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(clock)) {
+  refuse('RAVINTIO_MARK_CLOCK must be an ISO-8601 UTC time');
+}
+const time = clock || new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 let line;
 for (const name of ['class', 'tier', 'effort']) {
   if (flags[name] !== undefined && /[\r\n,()]/.test(flags[name])) refuse(`--${name} holds a character that breaks the line`);
@@ -78,6 +84,14 @@ if (kind === 'Done' && (flags.tier === 'inline' || flags.class === 'docs')) {
       refuse(`${flags.tier === 'inline' ? 'an inline' : 'a docs'} unit needs a "${word}: ${unit}" line before Done`);
     }
   }
+}
+
+if (kind === 'GREEN') {
+  // A unit runs its check between RED and GREEN, so GREEN never shares the second of its RED (0000032).
+  const escaped = unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const reds = [...text.matchAll(new RegExp(`^\\s*(?:[-*]\\s*)?RED:\\s*${escaped}\\s+\\((?:[^,)]*,\\s*)?([^,)]+)\\)\\s*$`, 'gm'))];
+  const last = reds.length ? reds[reds.length - 1][1].trim() : null;
+  if (last === time) refuse(`GREEN falls in the same second as "RED: ${unit}". Run the unit's check, then mark GREEN`);
 }
 
 const lines = text.split('\n');
