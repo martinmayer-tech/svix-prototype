@@ -80,3 +80,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-reset (code, 2026-12-06T02:28:35Z)
 - Done: U1-reset (code, inline, none, 2026-12-06T02:28:35Z)
 - Tests run: REQ-002: ravintio-north-star/tests/branch-reset.test.mjs, ravintio-north-star/tests/north-star.test.mjs, ravintio-north-star/tests/run-metrics.test.mjs (2026-12-06T02:28:35Z)
+- RED: U2-docs (docs, 2026-12-06T02:28:44Z)
+- GREEN: U2-docs (docs, 2026-12-06T02:28:44Z)
+- Done: U2-docs (docs, inline, none, 2026-12-06T02:28:44Z)
+- Docs ship check: ok (2026-12-06T02:28:44Z)
