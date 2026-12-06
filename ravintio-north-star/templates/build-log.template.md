@@ -38,7 +38,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 
 ---
 
-<!-- Copy and fill in this block at each phase boundary. Headings use the form
+<!-- build-log-phase.mjs writes this block (ADR-0029). Run "open <n>" at each phase start
+     and "close <n>" at its end. Never write a block by hand. Headings use the form
      "### P<n>: {Phase Name}" with n from 1 to 4 and the phase names
      P1: Plan, P2: Implement, P3: Validate and Accept, P4: Ship.
 

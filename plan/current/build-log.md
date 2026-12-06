@@ -86,3 +86,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-archive (code, 2026-12-06T09:40:03Z)
 - Tests run: run-scripts.test.mjs, 5 pass, 0 fail. Self-correction: the first block slice cut at its own heading, and the fix searches from the next line (2026-12-06T09:40:03Z)
 - Done: U2-archive (code, inline, none, 2026-12-06T09:40:03Z)
+- RED: U3-rules (docs, 2026-12-06T09:40:21Z)
+- GREEN: U3-rules (docs, 2026-12-06T09:41:19Z)
+- Tests run: run-scripts.test.mjs, 6 pass. Full suite 159 pass, 0 fail. Prose check ok on 4 files (2026-12-06T09:41:19Z)
+- Done: U3-rules (docs, inline, none, 2026-12-06T09:41:19Z)

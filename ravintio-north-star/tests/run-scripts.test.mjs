@@ -145,3 +145,25 @@ test("req-002-run-archive: each refusal exits 2 and changes no file", (t) => {
     assert.equal(listing(dir), before, why);
   }
 });
+
+const read = (p) => readFileSync(join(PACK, p), "utf8");
+const after = (text, start, end) => {
+  const at = text.indexOf(start);
+  assert.ok(at >= 0, `missing ${start}`);
+  const stop = text.indexOf(end, at + start.length);
+  return text.slice(at, stop < 0 ? undefined : stop);
+};
+
+test("req-003-rules: the P0 start rules, ship Steps 5, 6, and 8, and the template name the scripts", () => {
+  const p0 = read("skills/ravintio-orchestrator/references/orchestrator-p0-start-actions.md");
+  for (const id of ["p0-start-baseline", "p0-start-sentinel", "p0-start-build-log"]) {
+    assert.match(after(p0, `<!-- rule: ${id} -->`, "<!-- rule:"), /run-start\.mjs/, id);
+  }
+  const ship = read("skills/ravintio-ship/SKILL.md");
+  for (const [step, next] of [["### Step 5:", "### Step 6:"], ["### Step 6:", "### Step 7:"], ["### Step 8:", "### Step 9:"]]) {
+    assert.match(after(ship, step, next), /run-archive\.mjs/, step);
+  }
+  const template = read("templates/build-log.template.md");
+  assert.doesNotMatch(template, /Copy and fill in this block/);
+  assert.match(after(template, "<!--", "-->"), /build-log-phase\.mjs/);
+});
