@@ -91,3 +91,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-init (code, 2026-12-06T05:40:14Z)
 - Tests run: REQ-003: ravintio-north-star/tests/phase-block.test.mjs (2026-12-06T05:40:14Z)
 - Done: U3-init (code, inline, none, 2026-12-06T05:40:14Z)
+- RED: U4-docs (docs, 2026-12-06T05:40:23Z)
+- U4-docs RED check: docs-check ship exits 1 with 2 breaches, the overview and the decisions index. (2026-12-06T05:40:23Z)
