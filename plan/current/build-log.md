@@ -76,3 +76,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: U1-wait (code, 2026-12-06T04:20:12Z)
+- GREEN: U1-wait (code, 2026-12-06T04:20:43Z)
+- Tests run: REQ-001: ravintio-north-star/tests/ci-wait.test.mjs (2026-12-06T04:20:43Z)
+- Live read: ci-wait.mjs checks and close against the PR 16 head both exit 0. (2026-12-06T04:20:43Z)
+- Done: U1-wait (code, inline, none, 2026-12-06T04:20:43Z)
