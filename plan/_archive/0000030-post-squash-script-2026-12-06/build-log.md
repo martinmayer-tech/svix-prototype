@@ -118,8 +118,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:24:21Z` |
-| End | `2026-12-06T04:24:27Z` |
-| Wall clock | `0` |
+| End | `2026-12-06T04:25:32Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -128,13 +128,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 1 docs ship check finding: an in-place edit of the accepted ADR-0024. The agent moved the note to a Revision section and ran the check again. (2026-12-06T04:24:27Z)
 - Complete: P4 (2026-12-06T04:24:27Z)
+- P4 closed: 2026-12-06T04:25:32Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `6` |
+| Total wall clock | `7` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -142,3 +143,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 15s (run 47608110774, 2026-12-06T04:25:51Z)
+- Merged: PR #17 (2026-12-06T04:25:32Z)

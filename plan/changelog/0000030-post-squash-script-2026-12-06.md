@@ -2,7 +2,7 @@
 
 **Feature:** Post-squash script
 **Version:** 0.11.0
-**PR:** pending
+**PR:** [#17](https://github.com/martinmayer-tech/svix-prototype/pull/17)
 
 ## What changed
 
