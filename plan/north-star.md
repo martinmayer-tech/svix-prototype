@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -9,7 +9,7 @@ speed: "standard"
 
 ## Goal
 
-Clear the open backlog: 0000033 and 0000034.
+Clear the backlog from the 0000029 to 0000036 workflow review: 0000037, 0000038, and 0000039.
 
 Earlier goals, now achieved:
 
@@ -17,6 +17,7 @@ Earlier goals, now achieved:
 - the 0000003 review backlog (PR 6 to PR 10)
 - the open backlog 0000015 to 0000019 (PR 12 to PR 15)
 - the 0000020 to 0000022 review backlog, 0000023 to 0000028 (PR 16 to PR 20)
+- the open backlog 0000033 and 0000034 (PR 21 to PR 23)
 
 ## Limits
 
