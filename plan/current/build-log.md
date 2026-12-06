@@ -100,11 +100,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:23:32Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:23:59Z` |
+| Wall clock | `0` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: tests 128 of 128, baseline check, local copy diff, consistency, docs, prose, backlog, archetype gates, check-pr-into-main, node --check. All exit 0. (2026-12-06T04:23:59Z)
+- Security: one low finding, accepted. (2026-12-06T04:23:59Z)
+- Accepted: agent (2026-12-06T04:23:59Z)
+- Complete: P3 (2026-12-06T04:23:59Z)
