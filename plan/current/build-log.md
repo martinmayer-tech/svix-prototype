@@ -68,8 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:34:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:37:55Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2-marks (code, inline, none, 2026-12-06T04:36:29Z)
 - RED: U3-docs (docs, 2026-12-06T04:36:49Z)
 - U3-docs RED check: docs-check ship exits 1 with 2 breaches, the overview and the decisions index. (2026-12-06T04:36:49Z)
+- GREEN: U3-docs (docs, 2026-12-06T04:36:55Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T04:36:55Z)
+- Docs ship check: ok (2026-12-06T04:36:55Z)
+- Full suite: 137 of 137 pass (2026-12-06T04:37:55Z)
+- Complete: P2 (2026-12-06T04:37:55Z)
