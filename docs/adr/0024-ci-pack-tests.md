@@ -50,6 +50,7 @@ Add a `pack-tests` job to `hooks/ravintio.yml` and its repo copy:
 
 **Risks:**
 - The runner's Node changes. The `node --version` step logs it.
+- On PR 16 the runner reported Node v24.22.3, so the quoted glob would also run there. The shell glob keeps the step working on Node 20.
 - A repo that edits its workflow copy fails the identity test. A repo with no copy skips it.
 
 ## Related ADRs
