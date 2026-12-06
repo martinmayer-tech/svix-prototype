@@ -81,3 +81,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-tap (code, 2026-12-05T23:59:57Z)
 - Done: U1-tap (code, inline, none, 2026-12-05T23:59:57Z)
 - Tests run: REQ-001: ravintio-north-star/tests/baseline-failures.test.mjs (2026-12-05T23:59:57Z)
+- RED: U2-docs-check (content, 2026-12-06T00:00:02Z)
+- GREEN: U2-docs-check (content, 2026-12-06T00:00:17Z)
+- Done: U2-docs-check (content, inline, none, 2026-12-06T00:00:17Z)
+- Tests run: REQ-002: ravintio-north-star/tests/gates.test.mjs (2026-12-06T00:00:17Z)
