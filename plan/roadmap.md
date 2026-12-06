@@ -18,8 +18,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 4 | 0000013-check-automation | Check automation | The baseline recorder reads node:test output, and P2 runs the docs ship check (backlog 0000005, 0000007) | shipped | [#8](https://github.com/martinmayer-tech/svix-prototype/pull/8) |
 | 5 | 0000014-pack-housekeeping | Pack housekeeping | Correct pack paths, a local skill refresh step, a PR guard note, and ignore rules (backlog 0000008, 0000009, 0000010) | shipped | [#9](https://github.com/martinmayer-tech/svix-prototype/pull/9) |
 | 6 | 0000020-run-metrics | Run metrics | The P4 block covers the archive and PR, and rework maps to its unit (backlog 0000015, 0000016) | shipped | [#12](https://github.com/martinmayer-tech/svix-prototype/pull/12) |
-| 7 | 0000021-lease-push-test | Lease push test | A test drives the branch reset against a local bare remote (backlog 0000017) | active | - |
-| 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | planned | - |
+| 7 | 0000021-lease-push-test | Lease push test | A test drives the branch reset against a local bare remote (backlog 0000017) | shipped | [#13](https://github.com/martinmayer-tech/svix-prototype/pull/13) |
+| 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | active | - |
 
 ## Change log
 
@@ -41,3 +41,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T02:18:29Z: 0000020-run-metrics set to active (first planned row).
 - 2026-12-06T02:25:42Z: 0000020-run-metrics set to shipped (PR 12 squashed into main).
 - 2026-12-06T02:26:01Z: 0000021-lease-push-test set to active (first planned row).
+- 2026-12-06T02:31:10Z: 0000021-lease-push-test set to shipped (PR 13 squashed into main).
+- 2026-12-06T02:31:38Z: 0000022-review-skills set to active (first planned row).

@@ -27,6 +27,7 @@
 | [ADR-0019](adr/0019-roadmap-open-backlog.md) | Three-feature roadmap for the open backlog | accepted |
 | [ADR-0020](adr/0020-run-metrics.md) | Close P4 at the merge time and name the unit in rework markers | accepted |
 | [ADR-0021](adr/0021-branch-reset-script.md) | Run the branch reset from one tested script | accepted |
+| [ADR-0022](adr/0022-review-skills.md) | Add a workflow review skill and a downloadable north star report | accepted |
 
 ## Status key
 
