@@ -50,10 +50,27 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:26:40Z` |
+| End | `2026-12-06T02:27:26Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Artifacts: story map, REQ-001, REQ-002, scope, risk register, glossary, execution plan, ADR-0021. (2026-12-06T02:27:26Z)
+- Consistency check: clean after one split. REQ-001 held 4 criteria, so AC-4 moved to REQ-002. (2026-12-06T02:27:26Z)
+- Complete: P1 (2026-12-06T02:27:26Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:27:26Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
