@@ -7,6 +7,8 @@
 // squash, the north-star skill runs this script with the merge time. It sets:
 //   - the P4 "End" row to the given time
 //   - the P4 "Wall clock" row to whole minutes from the P4 Start
+//   - the P4 "Wall clock (s)" and Summary "Total wall clock (s)" rows to whole seconds,
+//     where they exist (0000032)
 //   - the Summary "Total wall clock" row to whole minutes from the Pipeline start
 // It appends "- P4 closed: {time}" above the "---" divider before "## Summary".
 // It refuses with exit 2, one stderr line, and no change when the log has no P4
@@ -36,6 +38,7 @@ try {
 }
 
 const minutes = (from, to) => Math.floor((Date.parse(to) - Date.parse(from)) / 60000);
+const seconds = (from, to) => Math.floor((Date.parse(to) - Date.parse(from)) / 1000);
 
 const p4At = text.indexOf('### P4:');
 const summaryAt = text.indexOf('## Summary');
@@ -55,6 +58,7 @@ if (!/\| End \| `[^`]*` \|/.test(p4) || !/\| Wall clock \| `[^`]*` \|/.test(p4))
 
 p4 = p4.replace(/\| End \| `[^`]*` \|/, `| End | \`${end}\` |`);
 p4 = p4.replace(/\| Wall clock \| `[^`]*` \|/, `| Wall clock | \`${minutes(start[1], end)}\` |`);
+p4 = p4.replace(/\| Wall clock \(s\) \| `[^`]*` \|/, `| Wall clock (s) | \`${seconds(start[1], end)}\` |`);
 
 // Put the closed line above the divider that precedes the Summary, inside the P4 block.
 const divider = p4.search(/\n---\s*\n\s*$/);
@@ -65,6 +69,7 @@ else p4 = p4.replace(/\n*$/, '\n') + line + '\n';
 let summary = text.slice(summaryAt);
 if (!/\| Total wall clock \| `[^`]*` \|/.test(summary)) refuse('the Summary has no Total wall clock row');
 summary = summary.replace(/\| Total wall clock \| `[^`]*` \|/, `| Total wall clock | \`${minutes(pipeline[1], end)}\` |`);
+summary = summary.replace(/\| Total wall clock \(s\) \| `[^`]*` \|/, `| Total wall clock (s) | \`${seconds(pipeline[1], end)}\` |`);
 
 writeFileSync(log, text.slice(0, p4At) + p4 + summary);
 process.stdout.write(`build-log-close: P4 closed at ${end} in ${log}\n`);

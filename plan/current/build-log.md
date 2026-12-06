@@ -78,3 +78,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-seconds (code, 2026-12-06T04:35:22Z)
 - Deviation: the plan had a test that runs the check on every archived log. Check 6 reads git history, which old archives and a shallow CI clone fail for other reasons. The test now runs the check on a log with no seconds row. (2026-12-06T04:35:22Z)
+- GREEN: U1-seconds (code, 2026-12-06T04:35:48Z)
+- Tests run: REQ-001: ravintio-north-star/tests/log-fidelity.test.mjs, ravintio-north-star/tests/build-log-check.test.mjs, ravintio-north-star/tests/run-metrics.test.mjs (2026-12-06T04:35:48Z)
+- Done: U1-seconds (code, inline, none, 2026-12-06T04:35:48Z)

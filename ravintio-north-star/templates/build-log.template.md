@@ -28,6 +28,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Start | `{{timestamp}}` |
 | End | `{{timestamp, filled when the phase completes}}` |
 | Wall clock | `{{whole minutes from Start to End}}` |
+| Wall clock (s) | `{{whole seconds from Start to End}}` |
 | Model tier | primary / cheaper |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `{{count}}` |
@@ -48,6 +49,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Start | `{{timestamp}}` |
 | End | `{{timestamp, filled when the phase completes}}` |
 | Wall clock | `{{whole minutes from Start to End}}` |
+| Wall clock (s) | `{{whole seconds from Start to End}}` |
 | Model tier | primary / cheaper |
 | Skills loaded | `{{skill names}}` |
 | Agents spawned | `{{count}}` |
@@ -88,6 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 |--------|-------|
 | Total phases completed | `{{count}}` |
 | Total wall clock | `{{minutes from pipeline start to the P4 End}}` |
+| Total wall clock (s) | `{{seconds from pipeline start to the P4 End}}` |
 | Total agents spawned | `{{count}}` |
 | Total MCP calls | `{{count}}` |
 | Phases using parallelism | `{{count}}` |
