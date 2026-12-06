@@ -120,9 +120,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T09:48:46Z` |
-| End | `2026-12-06T09:48:50Z` |
+| End | `2026-12-06T09:49:42Z` |
 | Wall clock | `0` |
-| Wall clock (s) | `4` |
+| Wall clock (s) | `56` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -132,6 +132,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Self-corrections: 1. The first park dry-run test fixture held stray setup lines, removed before RED (2026-12-06T09:48:50Z)
 - Complete: P4 (2026-12-06T09:48:50Z)
 
+- P4 closed: 2026-12-06T09:49:42Z
 ---
 
 ## Summary
@@ -139,8 +140,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `4` |
-| Total wall clock (s) | `267` |
+| Total wall clock | `5` |
+| Total wall clock (s) | `319` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -148,3 +149,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 21s (run 47635125479, 2026-12-06T09:49:58Z)
+- Merged: PR #26 (2026-12-06T09:49:42Z)
