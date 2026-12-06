@@ -139,3 +139,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `2` |
 | Phases skipped | `none` |
+- CI duration: 9s (run 47585630612, 2026-12-06T00:03:29Z)
+- Merged: PR #8 (2026-12-06T00:03:29Z)
