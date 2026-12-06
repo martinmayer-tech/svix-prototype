@@ -108,3 +108,20 @@ test("req-001-park-rest: the script holds no gh pr call", () => {
   const code = readFileSync(SCRIPT, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
   assert.doesNotMatch(code, /['"]pr['"]/);
 });
+
+test("req-002-park-rules: rule resume-park and the Park Command name the REST form and --repo", () => {
+  const ref = join(PACK, "skills/ravintio-orchestrator/references");
+  const resume = readFileSync(join(ref, "orchestrator-resume-detection.md"), "utf8");
+  const start = resume.indexOf("<!-- rule: resume-park -->");
+  assert.ok(start >= 0, "the rule exists");
+  const r = resume.slice(start, resume.indexOf("\n", start));
+  assert.match(r, /gh api repos\/\{owner\}\/\{repo\}\/pulls\?head=/);
+  assert.match(r, /--repo \{owner\}\/\{repo\}/);
+  assert.doesNotMatch(r, /gh pr /);
+  const cmds = readFileSync(join(ref, "orchestrator-session-commands.md"), "utf8");
+  const at = cmds.indexOf("## Park Command");
+  const park = cmds.slice(at, cmds.indexOf("\n## ", at + 1));
+  assert.match(park, /--repo \{owner\}\/\{repo\}/);
+  assert.match(park, /repos\/\{owner\}\/\{repo\}\/pulls/);
+  assert.doesNotMatch(park, /gh pr /);
+});

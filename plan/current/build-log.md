@@ -83,3 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-park (code, 2026-12-06T05:39:21Z)
 - Tests run: REQ-001: ravintio-north-star/tests/park.test.mjs, ravintio-north-star/tests/post-squash.test.mjs, ravintio-north-star/tests/ci-wait.test.mjs (2026-12-06T05:39:21Z)
 - Done: U1-park (code, inline, none, 2026-12-06T05:39:21Z)
+- RED: U2-rules (docs, 2026-12-06T05:39:31Z)
+- GREEN: U2-rules (docs, 2026-12-06T05:39:55Z)
+- Tests run: REQ-002: ravintio-north-star/tests/park.test.mjs (2026-12-06T05:39:55Z)
+- Done: U2-rules (docs, inline, none, 2026-12-06T05:39:55Z)
