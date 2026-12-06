@@ -117,12 +117,32 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T09:32:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T09:32:31Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `11` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 1: the backlog entry named check 6, and discovery found check 13 (2026-12-06T09:32:31Z)
+- Complete: P4 (2026-12-06T09:32:31Z)
+- Deviation: the baseline and the archive sweep ran before the P0 block opened, so P0 reads 1 second. Backlog 0000038 now names it. (2026-12-06T09:32:43Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `2` |
+| Total wall clock (s) | `136` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
