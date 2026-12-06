@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T05:36:23Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-06T05:37:01Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `38` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -43,3 +43,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Backlog 0000033: pulled in. It is this row. (2026-12-06T05:36:23Z)
 - Finding: build-log-phase.mjs init failed with ENOENT, because plan/current/ did not exist. The agent made the folder by hand. The row adds the fix as F-003. (2026-12-06T05:36:23Z)
 - Finding: rule resume-park also runs gh pr list. The row moves it to the REST form. (2026-12-06T05:36:23Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.15.0. [source: agent] (2026-12-06T05:37:01Z)
+- Design confirmed: agent (2026-12-06T05:37:01Z)
+- Run speed: standard (2026-12-06T05:37:01Z)
+- Complete: P0 (2026-12-06T05:37:01Z)
