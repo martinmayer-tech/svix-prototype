@@ -75,3 +75,11 @@ test("req-001-branch-reset-script: a dirty tree exits 2 and pushes nothing", (t)
   assert.equal(r.status, 2);
   assert.equal(git(remote, "rev-parse", "refs/heads/sess"), before);
 });
+
+test("req-002-step5-call: Step 5 runs the script after the close-run wait", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
+  const step5 = t.slice(t.indexOf("### Step 5"), t.indexOf("### Step 6"));
+  const wait = step5.indexOf("close run");
+  const call = step5.indexOf("scripts/branch-reset.mjs");
+  assert.ok(wait > 0 && call > wait, "the script runs after the close-run wait");
+});

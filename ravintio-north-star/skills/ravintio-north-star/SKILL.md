@@ -100,7 +100,7 @@ Ship raises the PR and waits for CI. Then:
    - First wait for the PR's close run to end, for up to 5 minutes. List the runs with `gh api repos/{owner}/{repo}/actions/runs?head_sha={sha}`. The close run is the latest run on that head, and it holds the `cleanup-branch` job. Never push before it ends, because the job can delete the new push.
    - Run `git fetch --prune origin`.
    - Where the host allows new branches, check out `feat/{next-feature-id}` from `origin/main`.
-   - Where the host allows one push branch only, reset it with `git checkout -B {branch} origin/main`. Then check the remote with `git ls-remote --heads origin {branch}`:
+   - Where the host allows one push branch only, run `node ravintio-north-star/scripts/branch-reset.mjs {branch}` (ADR-0021). It refuses a dirty tree, fetches with `--prune`, and pushes by the remote state. A bare-remote test covers both paths. The script runs these steps. Reset with `git checkout -B {branch} origin/main`. Then check the remote with `git ls-remote --heads origin {branch}`:
      - If the branch exists, push with `git push --force-with-lease origin {branch}`. Use this command for this case only.
      - If CI deleted the branch, push with `git push -u origin {branch}` and no force.
    - Before the next PR, run `git ls-remote --heads origin {branch}` again. If the branch is gone, push with `-u` again.
