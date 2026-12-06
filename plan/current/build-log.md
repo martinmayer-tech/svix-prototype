@@ -68,8 +68,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:11:46Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:13:37Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -84,3 +84,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-copy (code, 2026-12-06T04:12:41Z)
 - Tests run: REQ-002: ravintio-north-star/tests/ci-pack-tests.test.mjs (2026-12-06T04:12:41Z)
 - Done: U2-copy (code, inline, none, 2026-12-06T04:12:41Z)
+- RED: U3-docs (docs, 2026-12-06T04:12:47Z)
+- GREEN: U3-docs (docs, 2026-12-06T04:13:27Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T04:13:27Z)
+- Docs ship check: ok after one fix. The decisions index lacked ADR-0023 and ADR-0024. (2026-12-06T04:13:27Z)
+- Tests run: full suite: 119 passed, 0 failed (2026-12-06T04:13:37Z)
+- Complete: P2 (2026-12-06T04:13:37Z)

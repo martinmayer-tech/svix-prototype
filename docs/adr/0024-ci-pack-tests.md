@@ -50,6 +50,7 @@ Add a `pack-tests` job to `hooks/ravintio.yml` and its repo copy:
 
 **Risks:**
 - The runner's Node changes. The `node --version` step logs it.
+- A repo that edits its workflow copy fails the identity test. A repo with no copy skips it.
 
 ## Related ADRs
 
