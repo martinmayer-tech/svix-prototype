@@ -44,6 +44,39 @@ test("req-001-wall-clock-seconds: the check passes exact seconds and fails any o
   assert.equal(check(log({ seconds: false })).status, 0, "a log with no seconds row passes");
 });
 
+function mark(text, args, clock) {
+  const dir = temp();
+  const file = join(dir, "build-log.md");
+  writeFileSync(file, text);
+  const r = runScript("scripts/build-log-mark.mjs", [...args, "--log", file], { env: { RAVINTIO_MARK_CLOCK: clock } });
+  return { r, after: readFileSync(file, "utf8") };
+}
+
+const MARKED = "# Build Log\n\n### P2: Implement\n\n- RED: U1-docs (docs, 2026-12-06T04:40:00Z)\n";
+
+test("req-002-marker-timing: a GREEN in the same second as its RED exits 2 and changes nothing", () => {
+  const same = mark(MARKED, ["GREEN", "U1-docs", "--class", "docs"], "2026-12-06T04:40:00Z");
+  assert.equal(same.r.status, 2);
+  assert.match(same.r.stderr, /same second as "RED: U1-docs"/);
+  assert.equal(same.after, MARKED);
+  const later = mark(MARKED, ["GREEN", "U1-docs", "--class", "docs"], "2026-12-06T04:40:01Z");
+  assert.equal(later.r.status, 0, later.r.stderr);
+  assert.match(later.after, /- GREEN: U1-docs \(docs, 2026-12-06T04:40:01Z\)/);
+  const other = mark(MARKED, ["GREEN", "U2-code", "--class", "code"], "2026-12-06T04:40:00Z");
+  assert.equal(other.r.status, 0, "another unit may share the second");
+  assert.equal(mark(MARKED, ["GREEN", "U1-docs"], "04:40").r.status, 2, "a malformed test clock exits 2");
+});
+
+test("req-002-marker-timing: the implement skill states the timing rule and the docs unit check", () => {
+  const t = readFileSync(join(PACK, "skills/ravintio-implement/SKILL.md"), "utf8");
+  const start = t.indexOf("<!-- rule: imp-marker-timing -->");
+  assert.ok(start >= 0, "the skill has rule imp-marker-timing");
+  const r = t.slice(start, t.indexOf("\n\n", start));
+  assert.match(r, /between RED and GREEN/);
+  assert.match(r, /docs ship check/);
+  assert.match(r, /same second/);
+});
+
 test("req-001-wall-clock-seconds: the close script sets the P4 and total seconds", () => {
   const dir = temp();
   const file = join(dir, "build-log.md");
