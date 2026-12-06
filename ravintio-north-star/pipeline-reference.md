@@ -54,6 +54,7 @@ Nine skills drive the pipeline.
 | `ravintio-implementer` | TDD green: writes the minimum code to make that test pass |
 | `ravintio-refactor` | TDD refactor: improves quality while all tests stay passing |
 | `ravintio-loop-runner` | Canonical loop mechanics: state files, stop rules, escalation format |
+| `ravintio-workflow-review` | Out-of-phase review: checks runs against the pack rules, files backlog entries, writes a review report |
 
 `ravintio-implement` dispatches the TDD trio (`ravintio-test-writer`, `ravintio-implementer`, `ravintio-refactor`) once per requirement. After GREEN and refactor, the improvement loop runs up to 2 cycles per requirement and records an `Improve:` marker for each.
 

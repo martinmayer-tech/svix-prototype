@@ -34,6 +34,8 @@ Ship sets the version while `plan/current/design.md` exists, then archives the r
 
 The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then runs `branch-reset.mjs`. The script pushes with the lease if the branch exists, or with `-u` if CI deleted it.
 
+On request, the `ravintio-workflow-review` skill checks archived runs against the pack rules and files one backlog entry per gap. At loop end, the north-star skill also writes a downloadable report from a template.
+
 `baseline-failures.mjs` records and checks the baseline from node:test TAP output or the pack runner format. P2 runs the docs ship check before its full suite, and P4 runs it again.
 
 ## Data Ownership

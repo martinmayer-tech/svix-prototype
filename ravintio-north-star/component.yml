@@ -78,7 +78,7 @@ data:
 
 scope:
   inScope:
-    - "Skills: ravintio-north-star, ravintio-orchestrator, ravintio-plan, ravintio-implement, ravintio-validate-and-accept, ravintio-ship, ravintio-test-writer, ravintio-implementer, ravintio-refactor, ravintio-loop-runner"
+    - "Skills: ravintio-north-star, ravintio-orchestrator, ravintio-plan, ravintio-implement, ravintio-validate-and-accept, ravintio-ship, ravintio-test-writer, ravintio-implementer, ravintio-refactor, ravintio-loop-runner, ravintio-workflow-review"
     - "Enforcement hooks: gate-write, check-design, ratchet-check, em-dash-guard, merge-guard, block-forced-add, auto-trigger-orchestrator, check-orchestrator-presence, check-reply-prefix, check-reply-writing, clock-context, plus the shared design-confirmation and read-stdin modules"
     - "Git hooks: pre-commit, pre-push, commit-msg. CI workflow: hooks/ravintio.yml"
     - "Standards, templates, and schemas, read by full path from ravintio-north-star/"
