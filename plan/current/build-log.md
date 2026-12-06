@@ -82,3 +82,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1-copy (content, inline, none, 2026-12-06T00:08:03Z)
 - GREEN: U2-create (content, 2026-12-06T00:08:28Z)
 - Done: U2-create (content, inline, none, 2026-12-06T00:08:28Z)
+- GREEN: U3-ignores (content, 2026-12-06T00:08:43Z)
+- Done: U3-ignores (content, inline, none, 2026-12-06T00:08:44Z)
+- Tests run: REQ-001, REQ-002, REQ-003: ravintio-north-star/tests/housekeeping.test.mjs, ravintio-north-star/tests/merge-guard.test.mjs, ravintio-north-star/tests/backlog-setup.test.mjs (2026-12-06T00:08:44Z)
