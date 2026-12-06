@@ -37,7 +37,7 @@
 | [ADR-0029](adr/0029-phase-block-script.md) | Write build-log blocks and the Summary from one pack script | accepted |
 | [ADR-0030](adr/0030-park-rest-api.md) | Raise the park chore PR through the REST API | accepted |
 | [ADR-0031](adr/0031-roadmap-review-0000037.md) | Three-feature roadmap for backlog 0000037 to 0000039 | accepted |
-| [ADR-0032](adr/0032-archive-log-check.md) | Skip the history checks on a merged build log | proposed |
+| [ADR-0032](adr/0032-archive-log-check.md) | Skip the history checks on a merged build log | accepted |
 
 ## Status key
 

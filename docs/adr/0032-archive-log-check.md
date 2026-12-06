@@ -1,7 +1,7 @@
 ---
 title: "ADR 0032: Skip the history checks on a merged build log"
 summary: "build-log-check.mjs skips checks 10 and 13 on a log with a Merged: line, so archived logs pass on main."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.16.0"
 ---
