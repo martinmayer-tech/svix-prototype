@@ -3,7 +3,8 @@
 //   { "<api path>": [response, ...] }
 // Each call takes the next response for its path and keeps the last one.
 // A response is { "json": ... } to print, or { "exit": n } to fail.
-// The fake appends each api path to calls.log beside the file.
+// The fake appends each api path to calls.log beside the file, and each full
+// argument list as one JSON line to args.log (feature 0000036).
 import { writeFileSync, mkdtempSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -16,6 +17,7 @@ const args = process.argv.slice(2);
 if (args[0] !== "api") { process.stderr.write("fake gh: only api\\n"); process.exit(4); }
 const p = args[args.length - 1];
 fs.appendFileSync(path.join(path.dirname(file), "calls.log"), p + "\\n");
+fs.appendFileSync(path.join(path.dirname(file), "args.log"), JSON.stringify(args) + "\\n");
 const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const list = data[p];
 if (!list || list.length === 0) { process.stderr.write("fake gh: no response for " + p + "\\n"); process.exit(4); }
@@ -34,5 +36,6 @@ export function fakeGh(responses) {
   const file = join(dir, "responses.json");
   writeFileSync(file, JSON.stringify(responses));
   writeFileSync(join(dir, "calls.log"), "");
+  writeFileSync(join(dir, "args.log"), "");
   return { dir, env: { ...process.env, RAVINTIO_GH: program, FAKE_GH_FILE: file } };
 }
