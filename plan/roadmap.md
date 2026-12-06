@@ -26,7 +26,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 12 | 0000032-log-fidelity | Log fidelity | Phase times keep seconds, and docs units log a real RED (backlog 0000027, 0000028) | shipped | [#19](https://github.com/martinmayer-tech/svix-prototype/pull/19) |
 | 13 | 0000035-phase-block-script | Phase block script | A tested pack script opens and closes each build-log phase block (backlog 0000034) | shipped | [#21](https://github.com/martinmayer-tech/svix-prototype/pull/21) |
 | 14 | 0000036-park-rest-api | Park REST API | The park script uses the REST API, with tests (backlog 0000033) | shipped | [#22](https://github.com/martinmayer-tech/svix-prototype/pull/22) |
-| 15 | 0000040-archive-log-check | Archive log check | The log check passes archived logs on main (backlog 0000037) | active | - |
+| 15 | 0000040-archive-log-check | Archive log check | The log check passes archived logs on main (backlog 0000037) | shipped | [#24](https://github.com/martinmayer-tech/svix-prototype/pull/24) |
 | 16 | 0000041-run-scripts | Run scripts | Pack scripts run the P0 start and the P4 archive (backlog 0000038) | planned | - |
 | 17 | 0000042-park-dry-run | Park dry run | Park runs live with no PR raised (backlog 0000039) | planned | - |
 
@@ -69,3 +69,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T05:42:52Z: 0000036-park-rest-api set to shipped (PR 22 squashed into main).
 - 2026-12-06T09:29:16Z: rows 15 to 17 added from the new north star (ADR-0031).
 - 2026-12-06T09:29:38Z: 0000040-archive-log-check set to active (first planned row).
+- 2026-12-06T09:34:06Z: 0000040-archive-log-check set to shipped (PR 24 squashed into main).
