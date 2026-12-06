@@ -108,3 +108,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security: one low finding, accepted. (2026-12-06T04:14:11Z)
 - Accepted: agent (2026-12-06T04:14:11Z)
 - Complete: P3 (2026-12-06T04:14:11Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:14:33Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Departure: the agent wrote ADR-0023 and ADR-0024 before it reserved their numbers. reserve-id.mjs then returned 0023 and 0024, so no number clashed. (2026-12-06T04:14:33Z)
