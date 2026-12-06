@@ -85,3 +85,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-ignores (content, 2026-12-06T00:08:43Z)
 - Done: U3-ignores (content, inline, none, 2026-12-06T00:08:44Z)
 - Tests run: REQ-001, REQ-002, REQ-003: ravintio-north-star/tests/housekeeping.test.mjs, ravintio-north-star/tests/merge-guard.test.mjs, ravintio-north-star/tests/backlog-setup.test.mjs (2026-12-06T00:08:44Z)
+- RED: U4-docs (docs, 2026-12-06T00:09:15Z)
+- GREEN: U4-docs (docs, 2026-12-06T00:09:15Z)
+- Done: U4-docs (docs, inline, none, 2026-12-06T00:09:15Z)
+- Docs ship check: one change-word breach in docs/architecture-overview.md. The agent reworded it, and the rerun passed. (2026-12-06T00:09:15Z)
