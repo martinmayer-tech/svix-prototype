@@ -67,8 +67,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T04:19:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
+| End | `2026-12-06T04:23:23Z` |
+| Wall clock | `3` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -88,3 +88,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-step5 (docs, 2026-12-06T04:22:42Z)
 - Tests run: REQ-003: ravintio-north-star/tests/post-squash.test.mjs, ravintio-north-star/tests/north-star.test.mjs, ravintio-north-star/tests/branch-reset.test.mjs, ravintio-north-star/tests/run-metrics.test.mjs, ravintio-north-star/tests/ship-order.test.mjs (2026-12-06T04:22:42Z)
 - Done: U3-step5 (docs, inline, none, 2026-12-06T04:22:42Z)
+- RED: U4-docs (docs, 2026-12-06T04:22:47Z)
+- GREEN: U4-docs (docs, 2026-12-06T04:23:20Z)
+- Done: U4-docs (docs, inline, none, 2026-12-06T04:23:20Z)
+- Docs ship check: ok after one fix. The post-squash commit of 0000029 edited the accepted ADR-0024 in place, so the note moved to a Revision section. (2026-12-06T04:23:20Z)
+- Tests run: full suite: 128 passed, 0 failed (2026-12-06T04:23:23Z)
+- Complete: P2 (2026-12-06T04:23:23Z)
