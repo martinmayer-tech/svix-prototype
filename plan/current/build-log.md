@@ -1,0 +1,45 @@
+---
+title: "Build Log - 0000036-park-rest-api"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000036-park-rest-api
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000036-park-rest-api` |
+| Pipeline start | `2026-12-06T05:36:23Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T05:36:23Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main b1e203c plus the PR 21 records.` |
+- Track: light. The row moves two park.mjs calls to the REST API and adds the first park tests. (2026-12-06T05:36:23Z)
+- Context hygiene: every artifact of 0000035 is in git. The run continues. (2026-12-06T05:36:23Z)
+- Baseline: 142 tests, 142 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T05:36:23Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds fourteen runs. (2026-12-06T05:36:23Z)
+- Version: 0.14.0 to 0.15.0, a minor bump. (2026-12-06T05:36:23Z)
+- Backlog 0000033: pulled in. It is this row. (2026-12-06T05:36:23Z)
+- Finding: build-log-phase.mjs init failed with ENOENT, because plan/current/ did not exist. The agent made the folder by hand. The row adds the fix as F-003. (2026-12-06T05:36:23Z)
+- Finding: rule resume-park also runs gh pr list. The row moves it to the REST form. (2026-12-06T05:36:23Z)
