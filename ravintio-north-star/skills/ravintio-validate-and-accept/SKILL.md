@@ -41,9 +41,9 @@ Run the stack's declared checks in this order:
 1. **Semantic correctness**: every requirement needs a mapped, executing test identifiable by req-ID. Every acceptance criterion needs a covering test. Produce a coverage table. A missing criterion is a failure, not a warning.
 2. **Lint**
 3. **Typecheck**
-4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-north-star/scripts/baseline-command.mjs` prints. If a suite fails, read the `Failed suites:` list under the totals for each file name.
+4. <!-- rule: piv-p3-test-step --> **Test**: in a developer repo run the repo's own test command, which `node ravintio-north-star/scripts/baseline-command.mjs` prints. If a suite fails, read the failed names. Pack runner output lists them under `Failed suites:`. TAP output prints each as a top-level `not ok` line.
    - <!-- rule: p3-clean-clone --> **Clean clone.** Commit your work, then run the suite in a clean clone of `HEAD` with `node ravintio-north-star/scripts/clean-clone-test.mjs -- {suite command}`. Start a long suite as a background run with a `timeout` of 7200000, because the host stops a background command at 10 minutes. It removes the clone when the run ends. If it prints an `OS gap:` line, copy that line to the build log.
-   - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`.  Stop only on a `new:` suite. List each `inherited:` suite in the build report. If the output is not in the pack runner format, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
+   - <!-- rule: p3-baseline-check --> **Baseline.** Save the output and run `node ravintio-north-star/scripts/baseline-failures.mjs check {output}`. Stop only on a `new:` suite. List each `inherited:` suite in the build report. The script reads the pack runner format and node:test TAP output. For another runner, compare the failing suites with `plan/current/baseline-failures.md` by name yourself, with the same rule.
    - <!-- rule: p3-rerun-failed --> **Rerun.** After a fix, rerun only the failed suites first.
    - <!-- rule: p3-full-suite --> **Full suite.** Run the full suite once, green apart from inherited suites, before acceptance.
 5. **Build**

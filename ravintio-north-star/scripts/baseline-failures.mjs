@@ -5,12 +5,16 @@
 //   node baseline-failures.mjs record <runner-output|-> [--file path]
 //   node baseline-failures.mjs check  <runner-output|-> [--file path]
 //
-// The input is the output of run-tests.sh, read from a file or from stdin when
-// the argument is "-". The script reads the suite names listed under
-// "Failed suites:" (ADR-001: match by suite name).
+// The input is runner output, read from a file or from stdin when the argument
+// is "-". The totals line picks the format (0000013 ADR-0017).
+//   Pack runner: run-tests.sh output. The names come from the "Failed suites:"
+//   list, and the "Feature suites:" line marks a finished run.
+//   TAP: node --test output. Each "not ok" line with no indent names one failed
+//   top-level test. A "# TODO" line does not count, and other directives drop
+//   from the name. The "# tests {n}" line marks a finished run.
 //   record  writes the names to plan/current/baseline-failures.md and exits 0.
-//           If the input has no "Feature suites:" totals line, the run did not
-//           finish. record then exits 2 and writes no file (0000549 REQ-001).
+//           If the input has no totals line, the run did not finish. record
+//           then exits 2 and writes no file (0000549 REQ-001).
 //   check   prints "inherited: {name}" for a suite the baseline lists and
 //           "new: {name}" for any other, and exits 1 when any suite is new.
 //           A missing baseline file is an error: check prints "no baseline
@@ -40,8 +44,28 @@ export function parseFailedSuites(text) {
   return [...new Set(names)];
 }
 
+export function isTap(text) {
+  return !/^Feature suites:/m.test(text) && /^# tests \d+\s*$/m.test(text);
+}
+
+export function parseTapFailures(text) {
+  const names = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^not ok \d+ - (.*?)\s*$/.exec(line);
+    if (!m) continue;
+    const [name, directive = ''] = m[1].split(/ # /, 2);
+    if (/^TODO\b/i.test(directive)) continue;
+    names.push(name.trim());
+  }
+  return [...new Set(names)];
+}
+
+export function parseFailures(text) {
+  return isTap(text) ? parseTapFailures(text) : parseFailedSuites(text);
+}
+
 export function hasTotalsLine(text) {
-  return /^Feature suites:/m.test(text);
+  return /^Feature suites:/m.test(text) || /^# tests \d+\s*$/m.test(text);
 }
 
 export function parseBaseline(text) {
@@ -73,10 +97,10 @@ function main(argv) {
   }
   if (mode !== 'record' && mode !== 'check') fail('first argument must be record or check');
   const text = readInput(input);
-  const current = parseFailedSuites(text);
+  const current = parseFailures(text);
 
   if (mode === 'record') {
-    if (!hasTotalsLine(text)) fail('the runner output has no "Feature suites:" totals line, so the run did not finish');
+    if (!hasTotalsLine(text)) fail('the runner output has no "Feature suites:" or "# tests" totals line, so the run did not finish');
     const body = [
       '# Baseline failures',
       '',

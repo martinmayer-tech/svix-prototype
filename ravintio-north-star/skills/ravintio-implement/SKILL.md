@@ -100,6 +100,9 @@ Every requirement must have a mapped test whose name includes the requirement ID
 <!-- rule: implement-affected-tests -->
 - **Each cycle runs the affected tests.** A cycle runs the new test and the tests that cover the changed files of the unit. It does not run the full suite.
 
+<!-- rule: implement-docs-check -->
+- **Check the living docs before the suite.** If `docs/manifest/` exists, run `node ravintio-north-star/scripts/docs-check.mjs ship --base origin/{base}` after the docs of the last requirement land. Fix each finding before the full suite starts. P4 Step 3 runs the same check again as the last gate.
+
 <!-- rule: implement-full-suite-once -->
 - **One full suite run before P2 completes.** After the last requirement is GREEN, write docs before the suite starts. Then start one full suite run in the background with the command that `node ravintio-north-star/scripts/baseline-command.mjs` prints, and change no file until it ends. The runner fails on a changed tree. Fix any failure before you close P2.
 

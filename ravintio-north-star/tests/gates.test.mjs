@@ -65,3 +65,12 @@ test("req-001-context-hygiene-wording: context rules name agent actions and neve
   assert.match(hygiene, /never asks the human to clear context/);
   assert.match(hygiene, /commits every artifact/);
 });
+
+test("req-002-p2-docs-check: P2 runs the docs ship check before the full suite", () => {
+  const t = read("skills/ravintio-implement/SKILL.md");
+  const docs = t.indexOf("docs-check.mjs ship --base origin/{base}");
+  const suite = t.indexOf("**One full suite run before P2 completes.**");
+  assert.ok(docs > 0, "implement names the docs ship check");
+  assert.ok(docs < suite, "the docs ship check comes before the full suite rule");
+  assert.match(t, /<!-- rule: implement-docs-check -->/);
+});

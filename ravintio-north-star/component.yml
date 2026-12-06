@@ -2,7 +2,7 @@
 id: "ravintio-north-star"
 name: "RAVINTIO North Star"
 feature: "0000012-deleted-branch-reset"
-version: "0.4.0"
+version: "0.5.0"
 status: "active"
 type: "component-pack"
 domain: "developer-tooling"
@@ -111,7 +111,7 @@ quality:
     - "gate-write component path matching is prefix-based, so very short prefixes may over-permit"
     - "ratchet-check treats a reworded criterion as remove plus add and blocks it. The .ratchet-approve marker is the intended path for legitimate rewording."
     - "product-version.mjs parses only the constrained product.template.yml shape, not arbitrary YAML"
-    - "baseline-failures.mjs reads the upstream pack runner's output format. For other runners, P0 and P3 compare failing suites by name by hand."
+    - "baseline-failures.mjs reads the pack runner format and node:test TAP output. For other runners, P0 and P3 compare failing suites by name by hand."
     - "merge-guard reads the whole Bash command text, heredocs included. A Bash call that writes text naming a merge command is blocked. Write such files with the Write tool."
     - "Node 22 does not run a bare test folder with --test, so the suite command uses a quoted glob."
 

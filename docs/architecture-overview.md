@@ -34,6 +34,8 @@ Ship sets the version while `plan/current/design.md` exists, then archives the r
 
 The CI cleanup job deletes the session branch when a PR closes. The north-star skill waits for that run to end, then pushes the reset branch again.
 
+`baseline-failures.mjs` records and checks the baseline from node:test TAP output or the pack runner format. P2 runs the docs ship check before its full suite, and P4 runs it again.
+
 ## Data Ownership
 
 | Data Store | Owner | Consumers |
