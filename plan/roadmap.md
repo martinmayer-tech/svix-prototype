@@ -19,7 +19,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 5 | 0000014-pack-housekeeping | Pack housekeeping | Correct pack paths, a local skill refresh step, a PR guard note, and ignore rules (backlog 0000008, 0000009, 0000010) | shipped | [#9](https://github.com/martinmayer-tech/svix-prototype/pull/9) |
 | 6 | 0000020-run-metrics | Run metrics | The P4 block covers the archive and PR, and rework maps to its unit (backlog 0000015, 0000016) | shipped | [#12](https://github.com/martinmayer-tech/svix-prototype/pull/12) |
 | 7 | 0000021-lease-push-test | Lease push test | A test drives the branch reset against a local bare remote (backlog 0000017) | shipped | [#13](https://github.com/martinmayer-tech/svix-prototype/pull/13) |
-| 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | active | - |
+| 8 | 0000022-review-skills | Review skills | A workflow review skill and a downloadable north star report (backlog 0000018, 0000019) | shipped | [#14](https://github.com/martinmayer-tech/svix-prototype/pull/14) |
 
 ## Change log
 
@@ -43,3 +43,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-06T02:26:01Z: 0000021-lease-push-test set to active (first planned row).
 - 2026-12-06T02:31:10Z: 0000021-lease-push-test set to shipped (PR 13 squashed into main).
 - 2026-12-06T02:31:38Z: 0000022-review-skills set to active (first planned row).
+- 2026-12-06T02:37:17Z: 0000022-review-skills set to shipped (PR 14 squashed into main).
