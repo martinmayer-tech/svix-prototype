@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// park.mjs - the git and gh steps of the orchestrator's park command (ADR-005).
+// park.mjs - the git and gh api steps of the orchestrator's park command (ADR-005, ADR-0030).
 //
 // Usage, run from the repository root:
 //
-//   node park.mjs park      --entry <file> --backlog-id <id> [--slug <slug>] [--feature-id <id>] [--branch <name>]
-//   node park.mjs finish-pr --entry <file> --backlog-id <id> [--slug <slug>] [--feature-id <id>] [--branch <name>]
+//   node park.mjs park      --entry <file> --backlog-id <id> --repo <owner/repo> [--slug <slug>] [--feature-id <id>] [--branch <name>]
+//   node park.mjs finish-pr --entry <file> --backlog-id <id> --repo <owner/repo> [--slug <slug>] [--feature-id <id>] [--branch <name>]
 //   node park.mjs resume    <branch>
 //   node park.mjs discard   <branch> --confirmed
 //
@@ -14,6 +14,7 @@
 //                 the working tree, or it travels across branch switches.
 //   --backlog-id  The next backlog id. The entry lands at
 //                 plan/backlog/{backlog-id}-park-{slug}/entry.md.
+//   --repo        The GitHub repository, as owner/repo. The PR calls use it.
 //   --slug        Defaults to the feature id without its leading number.
 //   --feature-id  Defaults to the branch name without its "feat/" prefix.
 //   --branch      The feature branch. Defaults to the current branch.
@@ -22,9 +23,11 @@
 // Subcommands:
 //   park       Checks that plan/current/park.md is committed, pushes the
 //              feature branch, then runs the finish-pr steps.
-//   finish-pr  If gh finds no PR for chore/park-{feature-id}, cuts that branch
-//              from origin/main, commits the entry, pushes, and runs
-//              gh pr create. It then checks out main.
+//   finish-pr  Lists PRs with gh api repos/{repo}/pulls?head={owner}:{chore}&state=all.
+//              If it finds none for chore/park-{feature-id}, it cuts that branch
+//              from origin/main, commits the entry, pushes, and creates the PR
+//              with a POST to repos/{repo}/pulls. It then checks out main.
+//              The host refuses gh pr commands, so the script never runs them.
 //   resume     Checks out the branch and merges origin/main into it. It leaves
 //              plan/current/park.md for the skill to restore.
 //   discard    Deletes the branch locally and on origin.
@@ -35,6 +38,8 @@
 //     argument. The check rejects a leading "-" or "+", a "refs/" or "heads/"
 //     prefix, main, HEAD, and any name that git check-ref-format --branch
 //     rejects. A refused branch prints one fixed error line and exits 1.
+//   - --repo must be owner/repo in letters, digits, dots, hyphens, and
+//     underscores, with no leading dot or hyphen and no "..".
 //   - --backlog-id must be seven digits. --slug must be lower-case words of
 //     letters and digits joined by single hyphens. The entry path must stay
 //     under plan/backlog/.
@@ -42,6 +47,7 @@
 //     never reads a branch name as an option, a forced push, or another ref.
 //
 // If a git or gh call fails, the script prints the exact error and exits 1.
+// RAVINTIO_GH names another gh program, for tests.
 // Park refuses a symlink in plan, plan/backlog, the entry folder, or entry.md,
 // and any real path outside plan/backlog/, before it writes or deletes (ADR-008).
 // A failed park or finish-pr returns the working tree to the feature branch.
@@ -55,6 +61,8 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, rmSync, w
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 
 const REMOTE = 'origin';
+const GH = process.env.RAVINTIO_GH || 'gh';
+const REPO = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
 const MAIN = 'main';
 const PARK_RECORD = 'plan/current/park.md';
 const BACKLOG_DIR = 'plan/backlog';
@@ -66,10 +74,11 @@ class ParkError extends Error {}
 
 function run(cmd, args, { allowFail = false } = {}) {
   const r = spawnSync(cmd, args, { encoding: 'utf8' });
-  if (r.error) throw new ParkError(`${cmd} ${args.join(' ')} could not start: ${r.error.message}`);
+  const name = basename(cmd);
+  if (r.error) throw new ParkError(`${name} ${args.join(' ')} could not start: ${r.error.message}`);
   if (r.status !== 0 && !allowFail) {
     const detail = `${r.stderr || ''}${r.stdout || ''}`.trim();
-    throw new ParkError(`${cmd} ${args.join(' ')} failed (exit ${r.status}):\n${detail}`);
+    throw new ParkError(`${name} ${args.join(' ')} failed (exit ${r.status}):\n${detail}`);
   }
   return { ok: r.status === 0, out: (r.stdout || '').trim() };
 }
@@ -107,6 +116,8 @@ function parseArgs(argv) {
 }
 
 function parkContext(opts) {
+  if (!opts.repo) throw new ParkError('--repo <owner/repo> is required.');
+  if (!REPO.test(opts.repo) || opts.repo.includes('..')) throw new ParkError('--repo must be owner/repo.');
   const branch = opts.branch || currentBranch();
   if (!branch || branch === MAIN) throw new ParkError(`Park runs from a feature branch, not "${branch || 'detached HEAD'}".`);
   checkBranch(branch);
@@ -132,6 +143,7 @@ function parkContext(opts) {
     throw new ParkError(`The entry must name the branch: "**Parked branch:** ${branch}".`);
   }
   return {
+    repo: opts.repo,
     branch,
     featureId,
     chore,
@@ -202,8 +214,17 @@ function removeEntry(ctx) {
 }
 
 function finishPr(ctx) {
-  const existing = run('gh', ['pr', 'list', '--head', ctx.chore, '--state', 'all']).out;
-  if (existing) {
+  const owner = ctx.repo.split('/')[0];
+  const head = encodeURIComponent(`${owner}:${ctx.chore}`);
+  const listed = run(GH, ['api', `repos/${ctx.repo}/pulls?head=${head}&state=all`]).out;
+  let existing;
+  try {
+    existing = JSON.parse(listed || '[]');
+  } catch {
+    throw new ParkError(`gh api returned output that is not JSON for the ${ctx.chore} PR list.`);
+  }
+  if (!Array.isArray(existing)) throw new ParkError(`gh api returned no PR list for ${ctx.chore}.`);
+  if (existing.length) {
     console.log(`A PR for ${ctx.chore} already exists. Skipping the chore branch.`);
   } else {
     git('fetch', REMOTE, MAIN);
@@ -225,11 +246,20 @@ function finishPr(ctx) {
       throw err;
     }
     git('push', '-u', REMOTE, pushSpec(ctx.chore));
-    const url = run('gh', [
-      'pr', 'create', '--base', MAIN, '--head', ctx.chore,
-      '--title', `chore(backlog): park ${ctx.featureId}`,
-      '--body', `Files the parked backlog entry for ${ctx.branch}. The work stays on that branch.`,
+    const created = run(GH, [
+      'api', '-X', 'POST',
+      '-f', `title=chore(backlog): park ${ctx.featureId}`,
+      '-f', `head=${ctx.chore}`,
+      '-f', `base=${MAIN}`,
+      '-f', `body=Files the parked backlog entry for ${ctx.branch}. The work stays on that branch.`,
+      `repos/${ctx.repo}/pulls`,
     ]).out;
+    let url = '';
+    try {
+      url = JSON.parse(created || '{}').html_url || '';
+    } catch {
+      // The PR exists. A response that is not JSON only loses the printed link.
+    }
     if (url) console.log(url);
   }
   git('checkout', MAIN);
