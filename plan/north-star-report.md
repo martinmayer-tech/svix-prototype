@@ -28,7 +28,7 @@ All eight entries from the 0000003 workflow review shipped in four features, PR 
 | ADR-0012 | One-feature roadmap for the context-clear wording | agent |
 | ADR-0013 | Context hygiene names agent actions only | agent |
 | ADR-0014 | Four-feature roadmap for the review backlog | agent |
-| ADR-0015 | Ship sets the version first and writes post-PR records after the squash | agent |
+| ADR-0015 | Ship sets the version first and writes post-PR records after the merge | agent |
 | ADR-0016 | Reset the session branch after the cleanup run | agent |
 | ADR-0017 | Read TAP in the baseline script and check docs at the P2 close | agent |
 | ADR-0018 | Keep the local copy in step, name the PR create form, and ignore run files | agent |
