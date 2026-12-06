@@ -110,8 +110,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-06T02:29:20Z` |
-| End | `2026-12-06T02:29:31Z` |
-| Wall clock | `0` |
+| End | `2026-12-06T02:30:36Z` |
+| Wall clock | `1` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -120,13 +120,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 1 consistency-check finding: REQ-001 held 4 criteria. The agent split it into two requirements and ran the check again. (2026-12-06T02:29:31Z)
 - Complete: P4 (2026-12-06T02:29:31Z)
+- P4 closed: 2026-12-06T02:30:36Z
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `3` |
+| Total wall clock | `4` |
 | Total agents spawned | `0` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `0` |
@@ -134,3 +135,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- CI duration: 12s (run 47598535633, 2026-12-06T02:31:10Z)
+- Merged: PR #13 (2026-12-06T02:31:10Z)
+- Branch reset: branch-reset.mjs took the upstream path after PR 13 (2026-12-06T02:31:11Z)
