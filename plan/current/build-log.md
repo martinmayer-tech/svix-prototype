@@ -1,0 +1,47 @@
+---
+title: "Build Log - 0000032-log-fidelity"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000032-log-fidelity
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000032-log-fidelity` |
+| Pipeline start | `2026-12-06T04:33:02Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T04:33:02Z` |
+| End | `2026-12-06T04:33:39Z` |
+| Wall clock | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main ccd6bca plus the PR 18 records.` |
+- Track: light. The row adds a seconds row to phase blocks and a timing check to build-log-mark.mjs. (2026-12-06T04:33:02Z)
+- Context hygiene: every artifact of 0000031 is in git. The run continues. (2026-12-06T04:33:02Z)
+- Baseline: 132 tests, 132 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T04:33:02Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds twelve runs. (2026-12-06T04:33:02Z)
+- Version: 0.12.0 to 0.13.0, a minor bump. (2026-12-06T04:33:02Z)
+- Backlog 0000027 and 0000028: pulled in. They are this row. (2026-12-06T04:33:02Z)
+- Finding: no pack script opens or closes a phase block. The agent writes each block from a scratchpad helper. The agent files it as a new backlog entry. (2026-12-06T04:33:02Z)
+- Light self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.13.0. [source: agent] (2026-12-06T04:33:39Z)
+- Design confirmed: agent (2026-12-06T04:33:39Z)
+- Run speed: standard (2026-12-06T04:33:39Z)
+- Complete: P0 (2026-12-06T04:33:39Z)
