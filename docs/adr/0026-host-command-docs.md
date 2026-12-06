@@ -1,7 +1,7 @@
 ---
 title: "ADR 0026: Lead with the REST PR form and name the read route in merge-guard"
 summary: "Ship shows the REST create form first. The merge-guard message names the Grep tool and a read on its own."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.12.0"
 ---
