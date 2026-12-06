@@ -97,7 +97,7 @@ Ship is the terminal phase. It runs four steps in order.
 3. **Build assessment.** An assessment sub-agent reads the archived `build-log.md` and produces a structured efficiency report at `plan/_archive/{feature-id}-{date}/build-report.md`.
 4. **PR.** The agent checks the PR body for attribution lines, then raises the PR. It creates no tag. It waits for green CI and squash-merges the PR. If `local-git-only` is active in `ravintio-overrides/instructions/`, the agent outputs a PR description and takes the north-star conflict stop.
 
-After the merge, the `ravintio-north-star` skill makes one post-merge commit. It holds the shipped roadmap row, the `Merged:` line, the CI duration marker, and the changelog PR link. Ship makes no record commit after the PR exists, so CI runs once per PR head.
+After the merge, the `ravintio-north-star` skill makes one post-merge commit. `scripts/post-squash.mjs` writes its records: the shipped roadmap row, the `Merged:` line, the CI duration marker, the changelog PR link, and the P4 close. Ship makes no record commit after the PR exists, so CI runs once per PR head.
 
 ### Build Log
 
