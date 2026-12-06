@@ -79,3 +79,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-skip (code, 2026-12-06T09:31:15Z)
+- GREEN: U1-skip (code, 2026-12-06T09:31:32Z)
+- Tests run: REQ-001: ravintio-north-star/tests/archive-log-check.test.mjs, ravintio-north-star/tests/build-log-check.test.mjs, ravintio-north-star/tests/run-metrics.test.mjs, ravintio-north-star/tests/log-fidelity.test.mjs (2026-12-06T09:31:32Z)
+- Done: U1-skip (code, inline, none, 2026-12-06T09:31:32Z)
