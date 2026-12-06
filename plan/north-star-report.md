@@ -4,12 +4,12 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-06T04:41:55Z
+**Achieved:** 2026-12-06T05:43:04Z
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-All six backlog entries from the 0000020 to 0000022 workflow review, 0000023 to 0000028, shipped in four features, PR 16 to PR 19. CI now runs the pack suite on every PR. Pack scripts wait for CI and write the post-squash records. Ship leads with the PR form the host allows, and phase blocks record seconds.
+Both open backlog entries, 0000033 and 0000034, shipped in two features, PR 21 and PR 22. A tested pack script now writes the build-log header, phase blocks, and the Summary. The park script raises its chore PR through the REST API, with the first park tests.
 
 ## Shipped features
 
@@ -27,6 +27,8 @@ All six backlog entries from the 0000020 to 0000022 workflow review, 0000023 to 
 | 10 | 0000030-post-squash-script | Post-squash script | [#17](https://github.com/martinmayer-tech/svix-prototype/pull/17) | 0.11.0 |
 | 11 | 0000031-host-command-docs | Host command docs | [#18](https://github.com/martinmayer-tech/svix-prototype/pull/18) | 0.12.0 |
 | 12 | 0000032-log-fidelity | Log fidelity | [#19](https://github.com/martinmayer-tech/svix-prototype/pull/19) | 0.13.0 |
+| 13 | 0000035-phase-block-script | Phase block script | [#21](https://github.com/martinmayer-tech/svix-prototype/pull/21) | 0.14.0 |
+| 14 | 0000036-park-rest-api | Park REST API | [#22](https://github.com/martinmayer-tech/svix-prototype/pull/22) | 0.15.0 |
 
 ## Decisions
 
@@ -48,6 +50,9 @@ All six backlog entries from the 0000020 to 0000022 workflow review, 0000023 to 
 | ADR-0025 | Run the CI waits and post-squash records from pack scripts | agent |
 | ADR-0026 | Lead with the REST PR form and name the read route in merge-guard | agent |
 | ADR-0027 | Record wall clocks in seconds and refuse a same-second GREEN | agent |
+| ADR-0028 | Two-feature roadmap for backlog 0000033 and 0000034 | agent |
+| ADR-0029 | Write build-log blocks and the Summary from one pack script | agent |
+| ADR-0030 | Raise the park chore PR through the REST API | agent |
 
 ## Stops
 
@@ -55,7 +60,4 @@ None.
 
 ## Open items
 
-The backlog holds 2 entries, both filed during this north star:
-
-- 0000033: `park.mjs` calls `gh pr`, which the host refuses.
-- 0000034: no pack script opens or closes a phase block.
+None. The backlog holds 0 entries.
