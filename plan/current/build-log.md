@@ -80,3 +80,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: ravintio-north-star/tests/ci-wait.test.mjs (2026-12-06T04:20:43Z)
 - Live read: ci-wait.mjs checks and close against the PR 16 head both exit 0. (2026-12-06T04:20:43Z)
 - Done: U1-wait (code, inline, none, 2026-12-06T04:20:43Z)
+- RED: U2-records (code, 2026-12-06T04:21:21Z)
