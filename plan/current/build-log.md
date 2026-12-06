@@ -83,3 +83,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-report (content, 2026-12-06T02:34:01Z)
 - Done: U2-report (content, inline, none, 2026-12-06T02:34:01Z)
 - Tests run: REQ-002: ravintio-north-star/tests/review-skills.test.mjs, ravintio-north-star/tests/north-star.test.mjs (2026-12-06T02:34:01Z)
+- RED: U3-docs (docs, 2026-12-06T02:34:10Z)
+- GREEN: U3-docs (docs, 2026-12-06T02:34:11Z)
+- Done: U3-docs (docs, inline, none, 2026-12-06T02:34:11Z)
+- Docs ship check: ok (2026-12-06T02:34:11Z)
