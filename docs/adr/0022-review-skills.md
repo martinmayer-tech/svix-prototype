@@ -1,7 +1,7 @@
 ---
 title: "ADR 0022: Add a workflow review skill and a downloadable north star report"
 summary: "A new skill reviews runs against the pack rules. North-star Step 6 writes a downloadable report from a new template."
-status: "proposed"
+status: "accepted"
 component: "ravintio-north-star"
 version: "0.9.0"
 ---
