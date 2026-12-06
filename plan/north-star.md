@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -9,9 +9,13 @@ speed: "standard"
 
 ## Goal
 
-Clear the open backlog: 0000015, 0000016, 0000017, 0000018, and 0000019.
+Clear the backlog from the 0000020 to 0000022 workflow review: 0000023, 0000024, 0000025, 0000026, 0000027, and 0000028.
 
-Earlier goals, now achieved: the context hygiene wording (PR 3), and the 0000003 review backlog (PR 6 to PR 10).
+Earlier goals, now achieved:
+
+- the context hygiene wording (PR 3)
+- the 0000003 review backlog (PR 6 to PR 10)
+- the open backlog 0000015 to 0000019 (PR 12 to PR 15)
 
 ## Limits
 
