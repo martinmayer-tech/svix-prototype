@@ -1,0 +1,42 @@
+---
+title: "Build Log - 0000021-lease-push-test"
+summary: "Working record of the pipeline run, maintained by the orchestrator."
+---
+# Build Log - 0000021-lease-push-test
+
+> Created at discovery (P0). Appended by the orchestrator at each phase boundary. Survives session changes.
+
+## Header
+
+| Field | Value |
+|-------|-------|
+| Feature ID | `0000021-lease-push-test` |
+| Pipeline start | `2026-12-06T02:26:25Z` |
+| Tool | `claude-code` |
+| Primary model | `primary tier (model id withheld from the repo by host policy)` |
+| Cheaper model | `cheaper tier (model id withheld from the repo by host policy)` |
+| Run speed | `standard` |
+
+---
+
+## Phase Log
+
+### P0: Discovery
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-06T02:26:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `Branch ccr-fecc8ded-5vh61h on origin/main 9351e2d.` |
+- Track: light. The row moves the branch reset into one script with a test. (2026-12-06T02:26:25Z)
+- Context hygiene: every artifact of 0000020 is in git. The run continues. (2026-12-06T02:26:25Z)
+- Baseline: 108 tests, 108 pass, 0 fail, in a clean clone. baseline-failures.mjs record wrote the file. (2026-12-06T02:26:25Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds seven runs. (2026-12-06T02:26:25Z)
+- Version: 0.7.0 to 0.8.0, a minor bump. (2026-12-06T02:26:25Z)
+- Backlog 0000017: pulled in. It is this row. (2026-12-06T02:26:25Z)
