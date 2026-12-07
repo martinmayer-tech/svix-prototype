@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T21:38:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T21:39:15Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `72` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -36,3 +36,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 54 tests, 0 failures in a clean clone (2026-12-07T21:38:35Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds six runs (2026-12-07T21:39:15Z)
+- Version: 0.7.0 to 0.8.0, a minor bump (2026-12-07T21:39:15Z)
+- Probe: the relay, receiver, and portal read event types from the core-api package. The BFF counts product types only (2026-12-07T21:39:15Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.8.0. [source: agent] (2026-12-07T21:39:15Z)
+- Design confirmed: agent (2026-12-07T21:39:15Z)
+- Run speed: standard (2026-12-07T21:39:15Z)
+- Complete: P0 (2026-12-07T21:39:15Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T21:39:15Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
