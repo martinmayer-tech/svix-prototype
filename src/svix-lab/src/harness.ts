@@ -104,22 +104,31 @@ export interface Delivery {
   at: number;
 }
 
+export interface Answer {
+  status: number;
+  delayMs?: number;
+  location?: string;
+}
+
+// A fixed status, or a plan that answers request i (counted from 0).
+export type Plan = number | ((i: number, d: Delivery) => number | Answer);
+
 export interface Capture {
   // The URL that the Svix container reaches.
   url: string;
   deliveries: Delivery[];
-  // The status the next requests get.
-  status: number;
+  // The plan for the next requests.
+  status: Plan;
   waitFor(n: number, timeoutMs?: number): Promise<Delivery[]>;
 }
 
-// Starts a server that records each request and answers with `status`. It closes when the test ends.
-export async function capture(t: { after(fn: () => unknown): void }, status = 204): Promise<Capture> {
+// Starts a server that records each request and answers by plan. It closes, with any open sockets, when the test ends.
+export async function capture(t: { after(fn: () => unknown): void }, plan: Plan = 204): Promise<Capture> {
   const deliveries: Delivery[] = [];
   const state: Capture = {
     url: "",
     deliveries,
-    status,
+    status: plan,
     async waitFor(n, timeoutMs = 15_000) {
       const end = Date.now() + timeoutMs;
       while (deliveries.length < n) {
@@ -129,17 +138,34 @@ export async function capture(t: { after(fn: () => unknown): void }, status = 20
       return deliveries;
     },
   };
+  const timers = new Set<NodeJS.Timeout>();
   const server = createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      deliveries.push({ headers: req.headers as Record<string, string>, body, at: Date.now() });
-      res.statusCode = state.status;
-      res.end();
+      const d: Delivery = { headers: req.headers as Record<string, string>, body, at: Date.now() };
+      const i = deliveries.push(d) - 1;
+      const raw = typeof state.status === "function" ? state.status(i, d) : state.status;
+      const answer: Answer = typeof raw === "number" ? { status: raw } : raw;
+      const reply = () => {
+        res.statusCode = answer.status;
+        if (answer.location) res.setHeader("location", answer.location);
+        res.end(answer.status >= 400 ? `lab answer ${answer.status}` : "");
+      };
+      if (!answer.delayMs) return reply();
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        reply();
+      }, answer.delayMs);
+      timers.add(timer);
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "0.0.0.0", resolve));
-  t.after(() => new Promise((resolve) => server.close(resolve)));
+  t.after(() => {
+    for (const timer of timers) clearTimeout(timer);
+    server.closeAllConnections();
+    return new Promise((resolve) => server.close(resolve));
+  });
   state.url = `http://host.docker.internal:${(server.address() as AddressInfo).port}/hook`;
   return state;
 }
