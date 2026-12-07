@@ -92,3 +92,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4-harness (code, 2026-12-07T19:14:09Z)
 - Tests run: clean clone, npm ci, typecheck, and npm test: 5 pass, 0 fail. CI job app-tests added (2026-12-07T19:14:09Z)
 - Done: U4-harness (code, inline, none, 2026-12-07T19:14:09Z)
+- RED: U4-docs (docs, 2026-12-07T19:14:09Z)
+- RED: U5-docs (docs, 2026-12-07T19:14:09Z)
+- Self-correction: a mistyped RED U4-docs mark. The docs unit is U5-docs, and U4-docs has no work (2026-12-07T19:14:26Z)

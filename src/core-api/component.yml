@@ -1,0 +1,38 @@
+# RAVINTIO Component Manifest
+id: "core-api"
+name: "Core API"
+feature: "0000001-core-api-skeleton"
+version: "0.2.0"
+status: "active"
+type: "microservice"
+domain: "commerce"
+summary: "The partner-facing CRUD API whose changes become webhook events."
+systemContext: "Partners call this API. Later features publish each change to Kafka, and Svix delivers it to partner endpoints."
+
+responsibilities:
+  - "Serve CRUD for products under /v1/products"
+  - "Publish an OpenAPI 3.1 spec at /openapi.json built from the route schemas"
+  - "Return RFC 9457 problem details for every error"
+
+exceptions:
+  - "Stores nothing outside process memory"
+  - "Sends no webhooks itself"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "fastify"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  http:
+    spec: "/openapi.json"
+    port: 3000
