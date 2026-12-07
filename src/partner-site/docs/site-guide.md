@@ -12,9 +12,9 @@ The partner site shows one partner's webhooks and the product catalogue they bui
 
 ## What the page shows
 
-- **Summary**: the webhook count by event type and the last received time.
+- **Summary**: the webhook count, the product events by type, other events, and the last received time.
 - **Products**: the mirror with sku, name, price, status, last event, and sync state.
-- **Received webhooks**: each webhook, newest first, with its changed fields and Svix message id.
+- **Received webhooks**: each webhook of any type, newest first, with its subject, changed fields, and Svix message id.
 
 A live region announces new webhooks. An alert shows the BFF's error text when a call fails.
 

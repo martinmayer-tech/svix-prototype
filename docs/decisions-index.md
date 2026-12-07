@@ -14,6 +14,7 @@
 | [ADR-0006](adr/0006-partner-receiver-checks.md) | Partner receiver checks and auth options | accepted |
 | [ADR-0007](adr/0007-partner-portal-design.md) | Server-rendered partner portal over the Svix API | accepted |
 | [ADR-0008](adr/0008-partner-bff-and-site.md) | Partner BFF with a product mirror and a static site | accepted |
+| [ADR-0009](adr/0009-core-api-resources.md) | Related resources, order steps, and one event per change | proposed |
 
 ## Status key
 
