@@ -79,3 +79,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1-receiver (2026-12-07T20:55:15Z)
 - U1: Webhook.verify in svix SDK 2.11.2 returns no payload, so the route parses the verified body (2026-12-07T20:55:15Z)
 - Done: U1-receiver (code, inline, none, 2026-12-07T20:55:16Z)
+- RED: U2-spec (2026-12-07T20:55:33Z)
+- GREEN: U2-spec (2026-12-07T20:55:55Z)
+- Done: U2-spec (code, inline, none, 2026-12-07T20:55:56Z)
