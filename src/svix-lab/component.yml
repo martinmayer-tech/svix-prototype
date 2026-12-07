@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "svix-lab"
 name: "Svix lab"
-feature: "0000010-svix-signatures"
-version: "0.2.0"
+feature: "0000011-svix-delivery"
+version: "0.3.0"
 status: "active"
 type: "library"
 domain: "learning"

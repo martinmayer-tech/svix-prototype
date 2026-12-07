@@ -412,5 +412,136 @@
     "cites": [
       "E-028"
     ]
+  },
+  {
+    "id": "Q-042",
+    "topic": "delivery",
+    "level": "core",
+    "question": "Which receiver answers does Svix count as a successful delivery?",
+    "answer": "Any 2xx answer, such as 200, 202, or 204. The attempt gets `status` 0.",
+    "cites": [
+      "E-029"
+    ]
+  },
+  {
+    "id": "Q-043",
+    "topic": "delivery",
+    "level": "core",
+    "question": "Does a 400 answer from a receiver stop Svix from retrying?",
+    "answer": "No. Svix counts 4xx and 5xx alike as failures, with `status` 2, and retries both.",
+    "cites": [
+      "E-030"
+    ]
+  },
+  {
+    "id": "Q-044",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "What does Svix do when an endpoint answers 301 with a `location` header?",
+    "answer": "It does not follow the redirect. It records a failed attempt with `responseStatusCode` 301 and schedules a retry.",
+    "cites": [
+      "E-031"
+    ]
+  },
+  {
+    "id": "Q-045",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "With the default schedule, when do the first two retries come after a failed delivery?",
+    "answer": "The first retry comes about 5 s after the first failure. The next `nextAttempt` sits about 5 min after the second failure.",
+    "cites": [
+      "E-032"
+    ]
+  },
+  {
+    "id": "Q-046",
+    "topic": "delivery",
+    "level": "core",
+    "question": "An endpoint fails once and answers 200 on the retry. How many requests does it get?",
+    "answer": "Two. A success on a retry ends the retries.",
+    "cites": [
+      "E-033"
+    ]
+  },
+  {
+    "id": "Q-047",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "How long does Svix wait for an answer, and how does it record a timeout?",
+    "answer": "30 s. The attempt fails with `responseStatusCode` 0, `response` `request timed out`, and a duration near 30000 ms.",
+    "cites": [
+      "E-034"
+    ]
+  },
+  {
+    "id": "Q-048",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "What does `triggerType` mean on a message attempt?",
+    "answer": "0 marks a scheduled attempt. 1 marks a manual one, from `resend` or `recover`.",
+    "cites": [
+      "E-035",
+      "E-036"
+    ]
+  },
+  {
+    "id": "Q-049",
+    "topic": "delivery",
+    "level": "core",
+    "question": "Which fields does a message attempt record?",
+    "answer": "`id`, `msgId`, `endpointId`, `url`, `status`, `statusText`, `response`, `responseStatusCode`, `responseDurationMs`, `timestamp`, and `triggerType`.",
+    "cites": [
+      "E-035"
+    ]
+  },
+  {
+    "id": "Q-050",
+    "topic": "delivery",
+    "level": "core",
+    "question": "How do you send one message to one endpoint again, and what does the receiver see?",
+    "answer": "`POST .../msg/{msg_id}/endpoint/{endpoint_id}/resend` answers 202. The receiver gets the same `svix-id` again.",
+    "cites": [
+      "E-036"
+    ]
+  },
+  {
+    "id": "Q-051",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "How do you replay every failed message to an endpoint after an outage?",
+    "answer": "`POST .../endpoint/{endpoint_id}/recover` with `since`. It answers 202 with a `qtask_` background task that resends each failed message as a manual attempt.",
+    "cites": [
+      "E-037"
+    ]
+  },
+  {
+    "id": "Q-052",
+    "topic": "delivery",
+    "level": "core",
+    "question": "Where do you see a message's delivery state per endpoint, and its next retry?",
+    "answer": "`GET .../msg/{msg_id}/endpoint` lists each endpoint with `status` and, after a failure, `nextAttempt`.",
+    "cites": [
+      "E-038"
+    ]
+  },
+  {
+    "id": "Q-053",
+    "topic": "delivery",
+    "level": "expert",
+    "question": "Which counters does the endpoint stats route return?",
+    "answer": "`success`, `pending`, `sending`, `fail`, and `canceled`.",
+    "cites": [
+      "E-038"
+    ]
+  },
+  {
+    "id": "Q-054",
+    "topic": "delivery",
+    "level": "core",
+    "question": "Which fields does a created message hold?",
+    "answer": "`id`, `eventId`, `eventType`, `payload`, `channels`, and `timestamp`. The id starts `msg_`.",
+    "cites": [
+      "E-039"
+    ]
   }
 ]
