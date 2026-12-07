@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: Core API on Fastify with schema-first OpenAPI"
 summary: "core-api runs Fastify 5 on Node.js 22 type stripping, builds its OpenAPI spec from route schemas, and tests over HTTP with node:test."
-status: "proposed"
+status: "accepted"
 component: "core-api"
 version: "0.2.0"
 ---

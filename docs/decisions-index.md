@@ -8,7 +8,7 @@
 |-----|-------|--------|
 | [ADR-0001](adr/0001-roadmap-svix-partner-webhooks.md) | Eight-feature roadmap for the Svix partner webhooks prototype | accepted |
 | [ADR-0002](adr/0002-platform-choices.md) | Platform choices for the Svix prototype | accepted |
-| [ADR-0003](adr/0003-core-api-stack.md) | Core API on Fastify with schema-first OpenAPI | proposed |
+| [ADR-0003](adr/0003-core-api-stack.md) | Core API on Fastify with schema-first OpenAPI | accepted |
 
 ## Status key
 
