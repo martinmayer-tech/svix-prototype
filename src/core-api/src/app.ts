@@ -6,6 +6,18 @@ import { ProductStore } from "./products/store.ts";
 import { product, problem } from "./products/schemas.ts";
 import { sendProblem } from "./problem.ts";
 import { MemoryPublisher, type EventPublisher } from "./events/publisher.ts";
+import { eventTypes } from "./events/schemas.ts";
+
+// OpenAPI 3.1 webhooks: one entry per event type, so partners read each payload shape here (ADR-0006).
+const webhooks = Object.fromEntries(Object.entries(eventTypes).map(([name, def]) => [name, {
+  post: {
+    operationId: `on${name.split(".").map((p) => p[0].toUpperCase() + p.slice(1)).join("")}`,
+    summary: `${name} webhook`,
+    description: def.description,
+    requestBody: { required: true, content: { "application/json": { schema: def.schema } } },
+    responses: { "2XX": { description: "The partner accepted the webhook" } },
+  },
+}]));
 
 export interface AppDeps {
   // Where product events go. The default keeps them in memory.
@@ -32,7 +44,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
     },
     refResolver: { buildLocalReference: (json, _base, _fragment, i) => String(json.$id ?? `def-${i}`) },
   });
-  app.get("/openapi.json", { schema: { hide: true } }, async () => app.swagger());
+  app.get("/openapi.json", { schema: { hide: true } }, async () => ({ ...app.swagger(), webhooks }));
   app.get("/health", { schema: { hide: true } }, async () => ({ status: "ok" }));
   const publisher = deps.publisher ?? new MemoryPublisher();
   app.addHook("onClose", async () => publisher.close());
