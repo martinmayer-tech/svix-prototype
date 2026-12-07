@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:21:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:26:21Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `271` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.10.0 to 0.11.0, a minor bump (2026-12-07T23:26:20Z)
 - Probe: HMAC by hand, two and three signatures after rotation, secret sizes 24 to 75 bytes, Ed25519 v1a, SDK 300 s tolerance (2026-12-07T23:26:21Z)
 - Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.11.0. [source: agent] (2026-12-07T23:26:21Z)
+- Design confirmed: agent (2026-12-07T23:26:21Z)
+- Run speed: standard (2026-12-07T23:26:21Z)
+- Complete: P0 (2026-12-07T23:26:21Z)
