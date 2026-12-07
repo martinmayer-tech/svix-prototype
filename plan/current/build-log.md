@@ -87,3 +87,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U4-downstream (2026-12-07T21:49:13Z)
 - GREEN: U4-downstream (2026-12-07T21:50:15Z)
 - Done: U4-downstream (code, inline, none, 2026-12-07T21:50:16Z)
+- RED: U5-live (2026-12-07T21:50:32Z)
+- Note: the order stack test passed on its first run, since U1 to U4 had built the code it covers (2026-12-07T21:51:27Z)
+- GREEN: U5-live (2026-12-07T21:51:27Z)

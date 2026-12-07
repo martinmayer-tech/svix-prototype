@@ -18,7 +18,7 @@ const site: Record<"a" | "b" | "down", string> = { a: "", b: "", down: "" };
 const secret = () => `whsec_${randomBytes(24).toString("base64")}`;
 
 // Starts a receiver and a BFF for one partner, and registers its Svix endpoint.
-async function partner(key: "a" | "b", name: string, eventTypes: string[], auth: { mode: string; value: string; header: Record<string, string> }) {
+async function partner(key: "a" | "b", name: string, eventTypes: string[] | undefined, auth: { mode: string; value: string; header: Record<string, string> }) {
   const id = `site-${key}-${run}`;
   const s = secret();
   const receiver = startService("partner-receiver", "src/server.ts", listening, {
@@ -53,7 +53,8 @@ test.beforeAll(async () => {
   await r.match;
   const token = randomBytes(16).toString("hex");
   const key = randomBytes(16).toString("hex");
-  await partner("a", "Partner A", ["product.created", "product.updated", "product.deleted"], { mode: "bearer", value: token, header: { Authorization: `Bearer ${token}` } });
+  // Partner A sets no filter, so it gets every event type. Partner B takes product.created only.
+  await partner("a", "Partner A", undefined, { mode: "bearer", value: token, header: { Authorization: `Bearer ${token}` } });
   await partner("b", "Partner B", ["product.created"], { mode: "api-key", value: key, header: { "X-Api-Key": key } });
   const down = startService("partner-bff", "src/server.ts", listening, { ...env, PORT: "0", PARTNER_ID: "down", RECEIVER_URL: "http://127.0.0.1:9" });
   services.push(down);
@@ -65,7 +66,7 @@ test.afterAll(async () => {
   for (const id of apps) await svix.application.delete(id).catch(() => undefined);
 });
 
-test("REQ-004: two partner sites follow a product through their own filters", async ({ browser }, info) => {
+test("REQ-004, REQ-006 (0000007): two partner sites follow a product and an order through their own filters", async ({ browser }, info) => {
   const pageA = await (await browser.newContext()).newPage();
   const pageB = await (await browser.newContext()).newPage();
   const xss: string[] = [];
@@ -113,6 +114,19 @@ test("REQ-004: two partner sites follow a product through their own filters", as
   await expect(pageA.locator("#feed tbody tr").filter({ hasText: "product.deleted" }).first()).toBeVisible();
   await expect(productRow(pageB, sku)).toContainText("Missing", { timeout: 10_000 });
   await expect(pageB.locator("#feed tbody tr").filter({ hasText: "product.updated" })).toHaveCount(0);
+
+  // An order reaches partner A, which has no filter, and never partner B.
+  const post = async (path: string, body: object) => (await fetch(api + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+  const buyer = await post("/v1/customers", { email: `buyer-${run}@example.com`, name: "Site buyer", country: "GB" });
+  const bulb = await post("/v1/products", { sku: `BULB-${run}`, name: "Bulb", priceMinor: 450, currency: "GBP", status: "active" });
+  const order = await post("/v1/orders", { customerId: buyer.id, lines: [{ productId: bulb.id, quantity: 3 }] });
+  await post(`/v1/orders/${order.id}/status`, { status: "paid" });
+  await expect(pageA.locator("#feed tbody tr").filter({ hasText: "order.status_changed" }).filter({ hasText: "pending to paid, GBP 13.50" })).toHaveCount(1, { timeout: 30_000 });
+  await expect(pageA.locator("#feed tbody tr").filter({ hasText: "order.created" }).filter({ hasText: "1 line, GBP 13.50" })).toHaveCount(1);
+  await expect(pageA.locator("#summary")).toContainText("Other events");
+  await expect(productRow(pageB, `BULB-${run}`)).toBeVisible({ timeout: 10_000 });
+  await expect(pageB.locator("#feed tbody tr").filter({ hasText: "order." })).toHaveCount(0);
+  await accessible(pageA);
 
   expect(xss, "markup in a product name never runs").toEqual([]);
   await expect(pageA.locator("#products img, #feed img")).toHaveCount(0);
