@@ -2,7 +2,7 @@
 id: "telemetry"
 name: "Telemetry"
 feature: "0000002-observability"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "library"
 domain: "platform"
@@ -12,7 +12,7 @@ systemContext: "Every service loads it with node --import. It exports over OTLP 
 responsibilities:
   - "Register the ESM hook and start the Node SDK before the service code loads"
   - "Export traces, metrics, and logs over OTLP HTTP, set by the standard OTEL_* variables"
-  - "Instrument HTTP, Fastify routes, and Pino logs"
+  - "Instrument HTTP, Fastify routes, Pino logs, and kafkajs, so Kafka headers carry the trace context"
   - "Offer a fake OTLP receiver for system tests"
 
 exceptions:

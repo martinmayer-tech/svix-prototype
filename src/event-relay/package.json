@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@opentelemetry/api": "^1.10.0",
-    "@svix-prototype/core-api": "^0.3.0",
-    "@svix-prototype/telemetry": "^0.3.0",
+    "@svix-prototype/core-api": "^0.4.0",
+    "@svix-prototype/telemetry": "^0.4.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "kafkajs": "^2.2.4",

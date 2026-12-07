@@ -1,0 +1,44 @@
+# RAVINTIO Component Manifest
+id: "event-relay"
+name: "Event Relay"
+feature: "0000003-kafka-to-svix"
+version: "0.4.0"
+status: "active"
+type: "microservice"
+domain: "integration"
+summary: "Consumes product events from Kafka and sends each one to Svix for every partner application."
+systemContext: "Sits between Kafka and the self-hosted Svix server (ADR-0005). It owns no data."
+
+responsibilities:
+  - "Create or update each event type in Svix with its schema at start"
+  - "Check each event against its schema with Ajv"
+  - "Send each valid event to each Svix application, with eventId set to the event id"
+  - "Leave a record uncommitted when Svix fails, so Kafka delivers it again"
+
+exceptions:
+  - "Skips an invalid event after a log line and the relay.events.rejected counter"
+  - "Has no dead-letter topic"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "kafkajs"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "docker-compose"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  kafka:
+    consumes: "core-api.product-events"
+    group: "event-relay"
+  svix:
+    client: "svix SDK"
+    calls: ["PUT /api/v1/event-type/{name}", "GET /api/v1/app", "POST /api/v1/app/{app_id}/msg"]
+  otlp:
+    via: "telemetry"

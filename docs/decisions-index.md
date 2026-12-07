@@ -10,6 +10,7 @@
 | [ADR-0002](adr/0002-platform-choices.md) | Platform choices for the Svix prototype | accepted |
 | [ADR-0003](adr/0003-core-api-stack.md) | Core API on Fastify with schema-first OpenAPI | accepted |
 | [ADR-0004](adr/0004-openobserve-otlp.md) | OpenObserve as the local OpenTelemetry backend | accepted |
+| [ADR-0005](adr/0005-kafka-svix-event-path.md) | Kafka to Svix event path | proposed |
 
 ## Status key
 
