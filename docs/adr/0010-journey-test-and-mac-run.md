@@ -1,7 +1,7 @@
 ---
 title: "ADR 0010: One journey test, and a guide for the Mac run"
 summary: "One Playwright test drives the whole partner journey and checks traces through the OpenObserve search API. A guide lists the checks that need the Mac."
-status: "proposed"
+status: "accepted"
 component: "tests"
 version: "0.9.0"
 ---
