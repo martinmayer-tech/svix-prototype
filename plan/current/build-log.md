@@ -112,14 +112,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:17:35Z` |
-| End | `2026-12-07T20:17:40Z` |
+| End | `2026-12-07T20:17:58Z` |
 | Wall clock | `0` |
-| Wall clock (s) | `5` |
+| Wall clock (s) | `23` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Self-corrections: 1. The log processor took an options object in SDK 0.302.0 (2026-12-07T20:17:40Z)
-- Complete: P4 (2026-12-07T20:17:40Z)
+- Self-corrections: 1. The log processor took an options object in SDK 0.302.0 (2026-12-07T20:17:58Z)
+- Complete: P4 (2026-12-07T20:17:58Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `12` |
+| Total wall clock (s) | `733` |
+| Total agents spawned | `0` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `0` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
