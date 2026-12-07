@@ -36,3 +36,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 78 tests, 0 failures in a clean clone (2026-12-07T23:26:19Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds nine runs (2026-12-07T23:26:20Z)
+- Version: 0.10.0 to 0.11.0, a minor bump (2026-12-07T23:26:20Z)
+- Probe: HMAC by hand, two and three signatures after rotation, secret sizes 24 to 75 bytes, Ed25519 v1a, SDK 300 s tolerance (2026-12-07T23:26:21Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.11.0. [source: agent] (2026-12-07T23:26:21Z)
