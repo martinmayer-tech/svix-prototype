@@ -108,3 +108,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Checks: clean-clone typecheck and npm test 42 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and workflow YAML all pass (2026-12-07T21:18:05Z)
 - Live: both stack tests pass. Chromium registered a bearer endpoint through the portal, and Svix delivered with 204. Axe found no serious issue (2026-12-07T21:18:05Z)
 - Complete: P3 (2026-12-07T21:18:05Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T21:18:21Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
