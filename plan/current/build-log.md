@@ -83,3 +83,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2-mirror (code, inline, none, 2026-12-07T21:25:58Z)
 - RED: U3-site (2026-12-07T21:26:20Z)
 - GREEN: U3-site (2026-12-07T21:27:02Z)
+- Done: U3-site (code, inline, none, 2026-12-07T21:27:03Z)
