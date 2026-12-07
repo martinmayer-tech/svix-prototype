@@ -1,0 +1,27 @@
+doc: docs/mac-run-guide.md
+type: how-to
+scope: The checks that the cloud run could not make, with steps and the expected result for a local run on a Mac.
+out_of_scope:
+  - "How to run each service belongs in its component guide."
+  - "The reasons for the split belong in docs/adr/."
+sections:
+  - "What the cloud run proved"
+  - "Before you start"
+  - "Checks to run"
+  - "M-1: the stack on Apple silicon"
+  - "M-2: the automated suites on the Mac"
+  - "M-3: a headed browser run"
+  - "M-4: Safari's engine"
+  - "M-5: a Playwright MCP walk-through"
+  - "M-6: the OpenObserve trace view"
+  - "M-7: keyboard and screen reader"
+  - "M-8: a restart with data kept"
+  - "Record the results"
+limits:
+  words: 900
+  list_items: 45
+owner: ravintio-implement
+update_when:
+  - "tests/e2e/**"
+  - "deploy/**"
+  - "package.json"
