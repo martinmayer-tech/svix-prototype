@@ -80,3 +80,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1-bff (code, inline, none, 2026-12-07T21:25:21Z)
 - RED: U2-mirror (2026-12-07T21:25:39Z)
 - GREEN: U2-mirror (2026-12-07T21:25:56Z)
+- Done: U2-mirror (code, inline, none, 2026-12-07T21:25:58Z)
