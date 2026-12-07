@@ -43,3 +43,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Design confirmed: agent (2026-12-07T22:01:03Z)
 - Run speed: standard (2026-12-07T22:01:03Z)
 - Complete: P0 (2026-12-07T22:01:03Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T22:01:36Z` |
+| End | `2026-12-07T22:01:52Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `16` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Consistency: clean. ADR-0010 proposed, with five requirements and three units (2026-12-07T22:01:52Z)
+- Complete: P1 (2026-12-07T22:01:52Z)
