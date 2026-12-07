@@ -1,7 +1,7 @@
 ---
 title: "ADR 0008: Partner BFF with a product mirror and a static site"
 summary: "Each partner runs a Fastify BFF that reads its receiver, builds a product mirror, checks it against the core API, and serves a static site."
-status: "proposed"
+status: "accepted"
 component: "partner-bff"
 version: "0.7.0"
 ---
