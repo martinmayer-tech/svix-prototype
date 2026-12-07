@@ -11,6 +11,6 @@ This repo holds a Svix prototype that the RAVINTIO North Star pack builds. The h
 1. Run `npm ci`.
 2. Run `npm run stack:up`. It writes a git-ignored `.env.local` with random secrets, then starts OpenObserve, Kafka, Svix, and a Collector.
 3. Run `npm test` for the system API tests.
-4. Run `npm run test:stack` for the whole event path on the stack.
+4. Run `npm run test:stack` for the whole event path, from the API to partner receivers.
 
-See the [telemetry usage guide](src/telemetry/docs/usage.md), the [event catalogue](src/core-api/docs/events.md), and the [relay operations guide](src/event-relay/docs/operations.md).
+See the [telemetry usage guide](src/telemetry/docs/usage.md), the [event catalogue](src/core-api/docs/events.md), the [relay operations guide](src/event-relay/docs/operations.md), and the [partner receiver guide](src/partner-receiver/docs/receiver-guide.md).

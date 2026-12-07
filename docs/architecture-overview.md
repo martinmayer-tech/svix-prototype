@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API with an OpenAPI 3.1 spec. `core-api` publishes each product change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
+The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API with an OpenAPI 3.1 spec. `core-api` publishes each product change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. Svix delivers signed webhooks to each partner's `partner-receiver`, which checks auth, signature, and payload shape. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
 
 ## Components
 
@@ -12,6 +12,7 @@ The Svix prototype proves Svix for partner webhooks. `core-api` serves the partn
 |-----------|------|---------|--------|
 | core-api | microservice | Products CRUD, OpenAPI spec at `/openapi.json`, problem details | active |
 | event-relay | microservice | Kafka consumer that sends each event to Svix | active |
+| partner-receiver | microservice | One partner's webhook API with auth, signature, and schema checks | active |
 | telemetry | library | Starts OpenTelemetry in each service and exports over OTLP HTTP | active |
 | OpenObserve | backend, Docker | Stores traces, logs, and metrics on `127.0.0.1:5080` | active |
 | Kafka | broker, Docker | Topic `core-api.product-events` on `127.0.0.1:9092` | active |
@@ -28,6 +29,7 @@ flowchart LR
     K --> R[event-relay]
     R -->|Svix SDK| S[Svix server]
     S --> SD[(Postgres for Svix)]
+    S -->|signed webhooks| PR[partner-receiver per partner]
     S -->|OTLP gRPC| C[Collector]
     C --> O
     A -->|OTLP HTTP via telemetry| O[OpenObserve]
@@ -40,6 +42,7 @@ flowchart LR
 |------------|-------|-----------|
 | products, in memory | core-api | none yet |
 | product events, topic `core-api.product-events` | core-api | event-relay |
+| received webhooks, in memory | partner-receiver | the partner |
 | applications, event types, messages, attempts | Svix server, in its own Postgres | event-relay, partners |
 | telemetry, `openobserve-data` volume | OpenObserve | the operator |
 
@@ -61,3 +64,4 @@ flowchart LR
 - ADR-0003: Fastify with schema-first OpenAPI, and system tests over HTTP.
 - ADR-0004: OpenObserve as the local OpenTelemetry backend.
 - ADR-0005: the Kafka to Svix event path, with a Collector for Svix traces.
+- ADR-0006: partner receiver checks and auth options.

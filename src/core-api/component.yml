@@ -2,7 +2,7 @@
 id: "core-api"
 name: "Core API"
 feature: "0000001-core-api-skeleton"
-version: "0.4.0"
+version: "0.5.0"
 status: "active"
 type: "microservice"
 domain: "commerce"
@@ -11,7 +11,7 @@ systemContext: "Partners call this API. It publishes each product change to Kafk
 
 responsibilities:
   - "Serve CRUD for products under /v1/products"
-  - "Publish an OpenAPI 3.1 spec at /openapi.json built from the route schemas"
+  - "Publish an OpenAPI 3.1 spec at /openapi.json built from the route schemas, with each event type under webhooks"
   - "Return RFC 9457 problem details for every error"
   - "Send traces, logs, and metrics through the telemetry package, with a products.created counter"
   - "Publish product.created, product.updated, and product.deleted events to Kafka, and own their schemas"
