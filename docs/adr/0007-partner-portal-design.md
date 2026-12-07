@@ -1,7 +1,7 @@
 ---
 title: "ADR 0007: Server-rendered partner portal over the Svix API"
 summary: "A Fastify portal renders HTML forms with no client script, signs partners in from local settings, and manages each partner's Svix endpoints."
-status: "proposed"
+status: "accepted"
 component: "partner-portal"
 version: "0.6.0"
 ---
