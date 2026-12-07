@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: Partner receiver checks and auth options"
 summary: "Each partner receiver checks the endpoint auth option, then the Svix signature, then the event schema, and keeps each svix-id once."
-status: "proposed"
+status: "accepted"
 component: "partner-receiver"
 version: "0.5.0"
 ---

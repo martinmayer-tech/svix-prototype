@@ -1,8 +1,8 @@
 # product.yml: product-level manifest.
 id: "svix-prototype"
 name: "Svix Prototype"
-version: "0.4.0"
-feature: "0000003-kafka-to-svix"
+version: "0.5.0"
+feature: "0000004-partner-receiver"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
