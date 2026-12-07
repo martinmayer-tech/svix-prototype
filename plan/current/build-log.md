@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - U3: the SDK has eventType.upsert and no update, so the relay upserts each type. The first npm install into a new workspace saved nothing and needed a second run (2026-12-07T20:40:47Z)
 - Done: U3-relay (code, inline, none, 2026-12-07T20:40:48Z)
 - U4: design.md lacked tests/, which the execution plan names for U4. gate-write blocked the test, so the agent added the path (2026-12-07T20:41:23Z)
+- RED: U4-path (2026-12-07T20:41:43Z)
+- GREEN: U4-path (2026-12-07T20:46:06Z)
+- U4: the SDK lists messages and event types without content unless withContent is true. Warm path 117 ms. Topics now get created only when missing, to drop a false kafkajs error (2026-12-07T20:46:06Z)
+- Done: U4-path (code, inline, none, 2026-12-07T20:46:07Z)
