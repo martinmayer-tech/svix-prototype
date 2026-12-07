@@ -9,15 +9,23 @@ speed: "standard"
 
 ## Goal
 
-{{What the product should do at the end, in a few sentences.}}
+Prove Svix as a solution for working with partners to register their webhook callbacks from our API events.
+
+- Build a complex CRUD OpenAPI that partners would use.
+- Develop a portal website that partners use to register their API endpoints, with auth options against each endpoint.
+- Each webhook has its own payload shape that the partner endpoints must receive.
+- Build a BFF service and website for each partner, along with an API to receive their webhooks.
+- Register everything with the same observability system: OpenTelemetry compatible, with a lightweight local install.
 
 ## Limits
 
-{{What the agent must not do: a stack to avoid, a cost cap, data that stays out, an area it must not touch. Write "None" if there are none.}}
+- No databases outside of that. Data can be faked or held in memory.
 
 ## Quality bar
 
-{{What "done" means for each feature: tests, docs, accessibility, performance. Write "Pack defaults" to keep the pack standards.}}
+- System API tests throughout.
+- Test and run what can run end to end with Playwright.
+- What can't run in the cloud gets tested afterwards on the Mac, on a later run installed locally.
 
 ## Status
 
