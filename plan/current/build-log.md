@@ -82,3 +82,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2-events (2026-12-07T20:38:49Z)
 - U2: the event id has 12 characters, as newId makes, so design.md now says 12. Kafka instrumentation joined the telemetry package for trace headers (2026-12-07T20:38:50Z)
 - Done: U2-events (code, inline, none, 2026-12-07T20:38:51Z)
+- RED: U3-relay (2026-12-07T20:39:34Z)
+- GREEN: U3-relay (2026-12-07T20:40:46Z)
+- U3: the SDK has eventType.upsert and no update, so the relay upserts each type. The first npm install into a new workspace saved nothing and needed a second run (2026-12-07T20:40:47Z)
+- Done: U3-relay (code, inline, none, 2026-12-07T20:40:48Z)
