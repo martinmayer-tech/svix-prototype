@@ -26,12 +26,36 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:10:12Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:11:03Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `51` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `Branch ccr-fecc8ded-5vh61h on origin/main a9e83d1 plus the north star, roadmap, and ADR-0001 and ADR-0002.` |
+- Baseline: no suite yet. baselineCommand is true, and baseline-failures.md records None (2026-12-07T19:11:03Z)
+- Adoption mode: greenfield. Signal: src/ holds only its README (2026-12-07T19:11:03Z)
+- Version: 0.1.0 to 0.2.0, a minor bump (2026-12-07T19:11:03Z)
+- Backlog: empty (2026-12-07T19:11:03Z)
+- Playwright MCP: not attached to this session. Scripted Playwright tests stand in, and run in CI and on the Mac (2026-12-07T19:11:03Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.2.0. [source: agent] (2026-12-07T19:11:03Z)
+- Design confirmed: agent (2026-12-07T19:11:03Z)
+- Run speed: standard (2026-12-07T19:11:03Z)
+- Complete: P0 (2026-12-07T19:11:03Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T19:11:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
