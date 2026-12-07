@@ -1,0 +1,264 @@
+[
+  {
+    "id": "Q-001",
+    "topic": "api",
+    "level": "core",
+    "question": "Which route checks Svix liveness without a token, and what does it answer?",
+    "answer": "`GET /api/v1/health/ping` answers 204 with no body. `GET /api/v1/health` answers 200 with the database, queue, and cache status.",
+    "cites": [
+      "E-001"
+    ]
+  },
+  {
+    "id": "Q-002",
+    "topic": "api",
+    "level": "core",
+    "question": "Which three parts of the server does `/api/v1/health` report on?",
+    "answer": "The database, the queue, and the cache, each with a `status` such as `ok`.",
+    "cites": [
+      "E-001"
+    ]
+  },
+  {
+    "id": "Q-003",
+    "topic": "api",
+    "level": "expert",
+    "question": "Which Svix server version runs in this stack, and which API version does its spec report?",
+    "answer": "`svix-server 1.105.0`. The OpenAPI spec reports 1.1.1 and lists 27 routes.",
+    "cites": [
+      "E-002"
+    ]
+  },
+  {
+    "id": "Q-004",
+    "topic": "api",
+    "level": "expert",
+    "question": "Can the self-hosted Svix server run payload transformations?",
+    "answer": "No. The open-source server has no transformation routes. Transformations belong to Svix Cloud.",
+    "cites": [
+      "E-002"
+    ]
+  },
+  {
+    "id": "Q-005",
+    "topic": "auth",
+    "level": "core",
+    "question": "How does a client authenticate to the Svix API?",
+    "answer": "With `Authorization: Bearer {token}`. The token is an HS256 JWT signed with `SVIX_JWT_SECRET`.",
+    "cites": [
+      "E-003",
+      "E-006"
+    ]
+  },
+  {
+    "id": "Q-006",
+    "topic": "auth",
+    "level": "core",
+    "question": "What does the server answer to a call with no token?",
+    "answer": "401 with `{\"code\":\"authentication_failed\",\"detail\":\"Invalid token\"}`.",
+    "cites": [
+      "E-003"
+    ]
+  },
+  {
+    "id": "Q-007",
+    "topic": "auth",
+    "level": "core",
+    "question": "Which JWT claim chooses the org, and what is the default org id?",
+    "answer": "`sub`. The default org is `org_23rb8YdGqMT0qIzpgGwdXfHirMu`.",
+    "cites": [
+      "E-004",
+      "E-009"
+    ]
+  },
+  {
+    "id": "Q-008",
+    "topic": "auth",
+    "level": "expert",
+    "question": "Can two orgs on one Svix server each hold an app with the same uid?",
+    "answer": "Yes. Each org is a separate tenant. A token for one org gets 404 for the other org's apps, and uids only need to be unique within an org.",
+    "cites": [
+      "E-004"
+    ]
+  },
+  {
+    "id": "Q-009",
+    "topic": "auth",
+    "level": "expert",
+    "question": "What is the difference between a token with `sub: not-an-org` and a token with no `sub`?",
+    "answer": "The first gets 400 `bad_token`. The second gets 401 with the detail \"Invalid token (missing `sub`)\".",
+    "cites": [
+      "E-005"
+    ]
+  },
+  {
+    "id": "Q-010",
+    "topic": "auth",
+    "level": "expert",
+    "question": "Does the server accept a JWT with `alg: none`?",
+    "answer": "No. It gets 401, as does a token signed with the wrong secret.",
+    "cites": [
+      "E-006"
+    ]
+  },
+  {
+    "id": "Q-011",
+    "topic": "auth",
+    "level": "expert",
+    "question": "How much clock skew does the Svix server allow on token time claims?",
+    "answer": "900 s, on `exp`, `nbf`, and `iat`. A token 840 s past `exp` still works. One 960 s past fails.",
+    "cites": [
+      "E-007"
+    ]
+  },
+  {
+    "id": "Q-012",
+    "topic": "auth",
+    "level": "expert",
+    "question": "Does the server check the `iss` claim, and must a token have `exp`?",
+    "answer": "It ignores `iss`. A token with no `exp` works and never expires.",
+    "cites": [
+      "E-008"
+    ]
+  },
+  {
+    "id": "Q-013",
+    "topic": "auth",
+    "level": "core",
+    "question": "How do you mint an API token on a self-hosted server, and how long does it last?",
+    "answer": "Run `svix-server jwt generate [ORG_ID]`. It lasts 3650 days, with `iss: svix-server`.",
+    "cites": [
+      "E-009"
+    ]
+  },
+  {
+    "id": "Q-014",
+    "topic": "apps",
+    "level": "core",
+    "question": "What does a Svix application id look like?",
+    "answer": "`app_` plus a 27-character KSUID, such as `app_3NALCAtrhMSQwYY2SJTGCDYmpaE`.",
+    "cites": [
+      "E-010"
+    ]
+  },
+  {
+    "id": "Q-015",
+    "topic": "apps",
+    "level": "core",
+    "question": "What happens when you create a second app with an existing uid?",
+    "answer": "409 with code `conflict`.",
+    "cites": [
+      "E-011"
+    ]
+  },
+  {
+    "id": "Q-016",
+    "topic": "apps",
+    "level": "expert",
+    "question": "What does `?get_if_exists=true` do on app create when the uid exists?",
+    "answer": "It returns the existing app with 200 and changes nothing, even if the body differs.",
+    "cites": [
+      "E-011"
+    ]
+  },
+  {
+    "id": "Q-017",
+    "topic": "apps",
+    "level": "expert",
+    "question": "Which uids does Svix refuse?",
+    "answer": "Any with a character outside `[a-zA-Z0-9-_.]`, any over 256 characters, and any that starts `app_`. Each gets 422.",
+    "cites": [
+      "E-012"
+    ]
+  },
+  {
+    "id": "Q-018",
+    "topic": "apps",
+    "level": "core",
+    "question": "Can you fetch or delete an app by its uid?",
+    "answer": "Yes. Every app route takes the id or the uid.",
+    "cites": [
+      "E-013"
+    ]
+  },
+  {
+    "id": "Q-019",
+    "topic": "apps",
+    "level": "expert",
+    "question": "What does `PUT /api/v1/app/{id}` with only a name do to an app that has metadata, a throttle rate, and a uid?",
+    "answer": "It replaces the whole app. Metadata becomes `{}`, `throttleRate` becomes null, and the uid goes away.",
+    "cites": [
+      "E-014"
+    ]
+  },
+  {
+    "id": "Q-020",
+    "topic": "apps",
+    "level": "expert",
+    "question": "Why can repeated `PUT /api/v1/app/{uid}` calls create duplicate apps?",
+    "answer": "On a missing app, the path value does not become the uid. Each `PUT` without a `uid` in the body creates another app. Put the uid in the body to make it an upsert.",
+    "cites": [
+      "E-014"
+    ]
+  },
+  {
+    "id": "Q-021",
+    "topic": "apps",
+    "level": "core",
+    "question": "What types may app metadata hold?",
+    "answer": "String keys with string values only. A number gets 422.",
+    "cites": [
+      "E-015"
+    ]
+  },
+  {
+    "id": "Q-022",
+    "topic": "apps",
+    "level": "expert",
+    "question": "How do `throttleRate` and `rateLimit` relate on an app?",
+    "answer": "`throttleRate` caps messages per second. `rateLimit` mirrors it in replies and shows only when set.",
+    "cites": [
+      "E-015"
+    ]
+  },
+  {
+    "id": "Q-023",
+    "topic": "apps",
+    "level": "core",
+    "question": "What does an `idempotency-key` header do on a Svix `POST`?",
+    "answer": "A repeat with the same key returns the first response, with the same status and id, even if the body differs.",
+    "cites": [
+      "E-016"
+    ]
+  },
+  {
+    "id": "Q-024",
+    "topic": "apps",
+    "level": "core",
+    "question": "How do Svix lists page, and what is the largest page?",
+    "answer": "Pass `iterator` from the reply to get the next page. `limit` goes up to 250. Replies hold `data`, `iterator`, `prevIterator`, and `done`.",
+    "cites": [
+      "E-017"
+    ]
+  },
+  {
+    "id": "Q-025",
+    "topic": "apps",
+    "level": "expert",
+    "question": "What is the default list order, and how do you reverse it?",
+    "answer": "Oldest first. Pass `order=descending`.",
+    "cites": [
+      "E-017"
+    ]
+  },
+  {
+    "id": "Q-026",
+    "topic": "errors",
+    "level": "core",
+    "question": "What do Svix 404 and 422 errors look like?",
+    "answer": "404 answers `{\"code\":\"not_found\",\"detail\":\"Entity not found\"}`. 422 answers `{\"detail\":[{\"loc\",\"msg\",\"type\"}]}`.",
+    "cites": [
+      "E-018"
+    ]
+  }
+]
