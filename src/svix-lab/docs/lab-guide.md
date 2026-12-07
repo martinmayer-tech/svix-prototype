@@ -27,7 +27,7 @@ The Svix lab proves how the self-hosted Svix server behaves. Each fact in the [k
 | `orgToken(org?)` | A token for the default org, or the given one |
 | `tempApp(t, body?, token?)` | Creates an app with a `lab-` uid and deletes it when the test ends |
 | `svixCli(args)` | Runs `svix-server` in the stack's Svix container, with a 30 s limit |
-| `capture(t, status?)` | Starts a server that records each delivery's headers and raw body. Its `url` reaches the host through `host.docker.internal`. `waitFor(n)` waits for n deliveries. |
+| `capture(t, plan?)` | Starts a server that records each delivery's headers, raw body, and arrival time. Its `url` reaches the host through `host.docker.internal`. The plan is a status code, or a function of the request count that returns a status or `{status, delayMs, location}`. `waitFor(n)` waits for n deliveries. |
 | `eventType(name)` | Creates an event type if it is missing |
 
 ## Add an experiment

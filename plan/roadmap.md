@@ -21,8 +21,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 7 | 0000007-full-crud-api | Full CRUD API | The partner API grows to several related resources with paging, filters, validation, and one event per change | shipped | [#35](https://github.com/martinmayer-tech/svix-prototype/pull/35) |
 | 8 | 0000008-e2e-and-mac-run | End to end and Mac run | Playwright drives the whole flow, and a guide lists what the Mac run must still prove | shipped | [#36](https://github.com/martinmayer-tech/svix-prototype/pull/36) |
 | 9 | 0000009-svix-lab | Svix lab | A lab workspace runs live Svix experiments as tests, with a knowledge base and a quiz bank that cites them. First topics: the API surface, auth tokens, and applications | shipped | [#38](https://github.com/martinmayer-tech/svix-prototype/pull/38) |
-| 10 | 0000010-svix-signatures | Svix signatures | Experiments prove the signing scheme by hand, secret rotation, custom secrets, and timestamp checks | active | - |
-| 11 | 0000011-svix-delivery | Svix delivery and retries | Experiments prove the retry schedule, attempt states, resend, recover, timeouts, and endpoint failure rules | planned | - |
+| 10 | 0000010-svix-signatures | Svix signatures | Experiments prove the signing scheme by hand, secret rotation, custom secrets, and timestamp checks | shipped | [#39](https://github.com/martinmayer-tech/svix-prototype/pull/39) |
+| 11 | 0000011-svix-delivery | Svix delivery and retries | Experiments prove the retry schedule, attempt states, resend, recover, timeouts, and endpoint failure rules | active | - |
 | 12 | 0000012-svix-routing | Svix routing | Experiments prove event types and schemas, filters, channels, tags, idempotency, and payload expunge | planned | - |
 | 13 | 0000013-svix-endpoints | Svix endpoint options | Experiments prove headers, rate limits, metadata, disable, stats, send-example, and app portal access | planned | - |
 | 14 | 0000014-svix-server-config | Svix server config | A lab Svix instance proves the server settings: queue and cache types, the SSRF allowlist, operational webhooks, and telemetry | planned | - |
@@ -54,3 +54,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T23:06:25Z: 0000009-svix-lab set to active (first planned row).
 - 2026-12-07T23:21:50Z: 0000009-svix-lab set to shipped (PR 38 squashed into main).
 - 2026-12-07T23:21:50Z: 0000010-svix-signatures set to active (first planned row).
+- 2026-12-07T23:37:20Z: 0000010-svix-signatures set to shipped (PR 39 squashed into main).
+- 2026-12-07T23:37:21Z: 0000011-svix-delivery set to active (first planned row).

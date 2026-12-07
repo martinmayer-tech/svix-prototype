@@ -87,3 +87,4 @@ flowchart LR
 - ADR-0011: eight features to learn Svix through live experiments.
 - ADR-0012: a lab of live experiments as the source of Svix knowledge.
 - ADR-0013: signatures proved by hand, with Ed25519, and with the SDK.
+- ADR-0014: delivery proved with a capture server that answers by plan.

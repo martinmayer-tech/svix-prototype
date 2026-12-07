@@ -65,3 +65,16 @@ test("REQ-001 (0000010): capture records raw deliveries and answers with the cho
   assert.equal((await c.waitFor(2)).length, 2);
   await assert.rejects(c.waitFor(3, 200), /1 more|timed out/);
 });
+
+test("REQ-001 (0000011): capture answers by a plan of statuses, delays, and redirects", async (t) => {
+  const { capture } = await import("../src/harness.ts");
+  const c = await capture(t, (i) => [500, { status: 301, location: "/elsewhere" }, { status: 200, delayMs: 300 }][i] ?? 204);
+  const local = c.url.replace("host.docker.internal", "127.0.0.1");
+  assert.equal((await fetch(local, { method: "POST" })).status, 500);
+  const moved = await fetch(local, { method: "POST", redirect: "manual" });
+  assert.deepEqual([moved.status, moved.headers.get("location")], [301, "/elsewhere"]);
+  const start = Date.now();
+  assert.equal((await fetch(local, { method: "POST" })).status, 200);
+  assert.ok(Date.now() - start >= 280, "the delay holds the answer");
+  assert.equal((await fetch(local, { method: "POST" })).status, 204);
+});
