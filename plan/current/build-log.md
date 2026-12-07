@@ -81,3 +81,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2-package (2026-12-07T20:09:39Z)
 - GREEN: U2-package (2026-12-07T20:13:42Z)
 - Done: U2-package (code, inline, none, 2026-12-07T20:13:46Z)
+- RED: U3-core (2026-12-07T20:14:20Z)
+- GREEN: U3-core (2026-12-07T20:15:13Z)
+- Done: U3-core (code, inline, none, 2026-12-07T20:15:23Z)
