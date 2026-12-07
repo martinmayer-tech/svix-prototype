@@ -1,7 +1,7 @@
 ---
 title: "ADR 0012: A lab of live experiments as the source of Svix knowledge"
 summary: "Each Svix fact needs a live experiment with an id. The knowledge base and the quiz bank cite those ids, and a unit test checks every citation."
-status: "proposed"
+status: "accepted"
 component: "svix-lab"
 version: "0.10.0"
 ---
