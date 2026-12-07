@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:51:31Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:53:13Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `102` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -36,3 +36,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 22 tests, 0 failures in a clean clone (2026-12-07T20:51:59Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds three runs (2026-12-07T20:53:13Z)
+- Version: 0.4.0 to 0.5.0, a minor bump (2026-12-07T20:53:13Z)
+- Probe: Svix delivered a signed webhook to a host process. Endpoint headers need setHeaders, not the create field (2026-12-07T20:53:13Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-5, and a minor bump to 0.5.0. [source: agent] (2026-12-07T20:53:13Z)
+- Design confirmed: agent (2026-12-07T20:53:13Z)
+- Run speed: standard (2026-12-07T20:53:13Z)
+- Complete: P0 (2026-12-07T20:53:13Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:53:13Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
