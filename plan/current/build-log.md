@@ -85,3 +85,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3-live (2026-12-07T20:57:00Z)
 - GREEN: U3-live (2026-12-07T20:58:00Z)
 - Done: U3-live (code, inline, none, 2026-12-07T20:58:01Z)
+- RED: U4-docs (docs, 2026-12-07T20:58:01Z)
+- U4: the core-api bump to 0.5.0 needs the relay's dependency range, so design.md gained src/event-relay/package.json (2026-12-07T20:58:29Z)
