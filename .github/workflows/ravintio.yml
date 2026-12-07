@@ -156,3 +156,29 @@ jobs:
 
       - name: Run the system API tests
         run: npm test
+
+  # Runs the whole event path against the Docker Compose stack (0000003 REQ-004, ADR-0005).
+  # The tests run in node:22 on the host network, so they reach the stack on 127.0.0.1.
+  stack-tests:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Start the stack
+        run: npm run stack:up
+
+      - name: Run the stack tests
+        run: docker run --rm --network host -v "$PWD:/w" -w /w node:22 sh -c "npm ci && npm run test:stack"
+
+      - name: Show the stack logs
+        if: failure()
+        run: docker compose -f deploy/compose.yaml --env-file .env.local logs --tail 200
+
+      - name: Stop the stack
+        if: always()
+        run: npm run stack:down

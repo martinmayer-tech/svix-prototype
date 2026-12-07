@@ -8,7 +8,10 @@ export async function startConsumer(opts: { brokers: string[]; relay: Relay; gro
   const admin = kafka.admin();
   await admin.connect();
   try {
-    await admin.createTopics({ topics: [{ topic: PRODUCT_EVENTS_TOPIC, numPartitions: 3 }], waitForLeaders: true });
+    // kafkajs logs an error for a topic that exists, so check the list first.
+    if (!(await admin.listTopics()).includes(PRODUCT_EVENTS_TOPIC)) {
+      await admin.createTopics({ topics: [{ topic: PRODUCT_EVENTS_TOPIC, numPartitions: 3 }], waitForLeaders: true });
+    }
   } finally {
     await admin.disconnect();
   }
