@@ -86,3 +86,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: @axe-core/playwright pulls playwright-core 1.65. A root npm override pins it to 1.63.0 to match the browsers. (2026-12-07T21:14:32Z)
 - GREEN: U3-e2e (2026-12-07T21:14:32Z)
 - Done: U3-e2e (code, inline, none, 2026-12-07T21:14:33Z)
+- RED: U4-docs (docs, 2026-12-07T21:15:28Z)

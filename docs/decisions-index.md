@@ -12,10 +12,12 @@
 | [ADR-0004](adr/0004-openobserve-otlp.md) | OpenObserve as the local OpenTelemetry backend | accepted |
 | [ADR-0005](adr/0005-kafka-svix-event-path.md) | Kafka to Svix event path | accepted |
 | [ADR-0006](adr/0006-partner-receiver-checks.md) | Partner receiver checks and auth options | accepted |
+| [ADR-0007](adr/0007-partner-portal-design.md) | Server-rendered partner portal over the Svix API | proposed |
 
 ## Status key
 
 | Status | Meaning |
 |--------|---------|
+| proposed | The decision waits for the feature to ship |
 | accepted | The decision stands |
 | superseded | A later ADR replaces it |
