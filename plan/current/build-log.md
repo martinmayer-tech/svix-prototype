@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T21:21:35Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T21:23:29Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `114` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -36,3 +36,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 42 tests, 0 failures in a clean clone (2026-12-07T21:22:51Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds five runs (2026-12-07T21:23:28Z)
+- Version: 0.6.0 to 0.7.0, a minor bump (2026-12-07T21:23:28Z)
+- Probe: the receiver list holds the full envelope with occurredAt, and core-api answers 404 for an unknown product (2026-12-07T21:23:28Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-5, and a minor bump to 0.7.0. [source: agent] (2026-12-07T21:23:28Z)
+- Design confirmed: agent (2026-12-07T21:23:29Z)
+- Run speed: standard (2026-12-07T21:23:29Z)
+- Complete: P0 (2026-12-07T21:23:29Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T21:23:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
