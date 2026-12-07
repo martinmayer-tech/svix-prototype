@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -9,13 +9,11 @@ speed: "standard"
 
 ## Goal
 
-Prove Svix as a solution for working with partners to register their webhook callbacks from our API events.
+Experiment with this repo to get more experience with it, and learn how to configure Svix. Learn Svix inside out, so the agent can answer a quiz on it as an expert.
 
-- Build a complex CRUD OpenAPI that partners would use.
-- Develop a portal website that partners use to register their API endpoints, with auth options against each endpoint.
-- Each webhook has its own payload shape that the partner endpoints must receive.
-- Build a BFF service and website for each partner, along with an API to receive their webhooks.
-- Register everything with the same observability system: OpenTelemetry compatible, with a lightweight local install.
+### Earlier goal, achieved on 2026-12-07
+
+Prove Svix as a solution for working with partners to register their webhook callbacks from our API events. `plan/north-star-report.md` records the result.
 
 ## Limits
 
