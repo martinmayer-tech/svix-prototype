@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-bff (2026-12-07T21:24:49Z)
 - GREEN: U1-bff (2026-12-07T21:25:20Z)
+- Done: U1-bff (code, inline, none, 2026-12-07T21:25:21Z)
