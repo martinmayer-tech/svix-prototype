@@ -175,7 +175,7 @@ jobs:
       - name: Run the stack tests
         run: docker run --rm --network host -v "$PWD:/w" -w /w node:22 sh -c "npm ci && npm run test:stack"
 
-      # The browser tests drive the partner portal in Chromium (0000005 REQ-004, ADR-0007).
+      # The browser tests drive the partner portal and the partner sites in Chromium (ADR-0007, ADR-0008).
       # The image matches the pinned @playwright/test version, so its browsers match too.
       - name: Run the browser tests
         run: docker run --rm --network host -e CI=true -v "$PWD:/w" -w /w mcr.microsoft.com/playwright:v1.63.0-noble npm run test:e2e

@@ -84,3 +84,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3-site (2026-12-07T21:26:20Z)
 - GREEN: U3-site (2026-12-07T21:27:02Z)
 - Done: U3-site (code, inline, none, 2026-12-07T21:27:03Z)
+- RED: U4-e2e (2026-12-07T21:27:32Z)
+- Self-correction: axe refuses pages from browser.newPage(), so the test opens one context per partner (2026-12-07T21:30:22Z)
+- GREEN: U4-e2e (2026-12-07T21:30:22Z)
