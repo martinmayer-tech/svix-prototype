@@ -91,9 +91,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T22:03:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T22:07:51Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `247` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -101,3 +101,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Checks: 71 of 71 tests pass in a clean clone. Baseline, consistency, docs, prose, and backlog checks clean (2026-12-07T22:04:25Z)
+- Live: 3 stack tests and 4 browser tests pass. The journey reached the site, the portal, and OpenObserve. The Docker daemon hit its time limit and the agent restarted it (2026-12-07T22:07:51Z)
+- Complete: P3 (2026-12-07T22:07:51Z)
