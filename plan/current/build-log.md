@@ -80,3 +80,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U1-categories (code, inline, none, 2026-12-07T21:44:35Z)
 - RED: U2-customers (2026-12-07T21:45:03Z)
 - GREEN: U2-customers (2026-12-07T21:46:17Z)
+- Done: U2-customers (code, inline, none, 2026-12-07T21:46:19Z)
