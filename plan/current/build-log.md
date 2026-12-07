@@ -82,3 +82,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Learned: rotate answers 200, not 204, and SDK 2.11.2 verify returns undefined. E-023, E-024, and E-026 prove it (2026-12-07T23:28:25Z)
 - GREEN: U2-signatures (2026-12-07T23:28:25Z)
 - Done: U2-signatures (code, inline, none, 2026-12-07T23:28:26Z)
+- RED: U3-knowledge (2026-12-07T23:28:50Z)
+- GREEN: U3-knowledge (2026-12-07T23:29:03Z)
