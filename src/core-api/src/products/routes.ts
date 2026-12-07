@@ -2,7 +2,8 @@
 import type {} from "@fastify/swagger";
 import type { FastifyInstance } from "fastify";
 import { ProductStore, ConflictError, type ProductInput } from "./store.ts";
-import { productInput, productPatch, idParams } from "./schemas.ts";
+import { productInput, productPatch, idParams, listQuery, productPage } from "./schemas.ts";
+import { encodeCursor, decodeCursor } from "../cursor.ts";
 import { sendProblem } from "../problem.ts";
 
 const ref = (id: string) => ({ $ref: `${id}#` });
@@ -21,6 +22,15 @@ export async function productRoutes(app: FastifyInstance, opts: { store: Product
       if (err instanceof ConflictError) return sendProblem(reply, 409, err.message);
       throw err;
     }
+  });
+
+  app.get<{ Querystring: { limit: number; cursor?: string } }>("/v1/products", {
+    schema: { tags: ["products"], operationId: "listProducts", querystring: listQuery, response: { 200: productPage, 400: errors[400] } },
+  }, async (req, reply) => {
+    const after = req.query.cursor === undefined ? 0 : decodeCursor(req.query.cursor);
+    if (after === null) return sendProblem(reply, 400, "The cursor is not valid.");
+    const page = store.page(req.query.limit, after);
+    return { items: page.items, nextCursor: page.last === null ? null : encodeCursor(page.last) };
   });
 
   app.get<{ Params: { id: string } }>("/v1/products/:id", {

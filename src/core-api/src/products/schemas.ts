@@ -50,3 +50,21 @@ export const idParams = {
   required: ["id"],
   properties: { id: { type: "string" } },
 } as const;
+
+export const listQuery = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    limit: { type: "integer", minimum: 1, maximum: 100, default: 20 },
+    cursor: { type: "string", description: "Opaque token from nextCursor" },
+  },
+} as const;
+
+export const productPage = {
+  type: "object",
+  required: ["items", "nextCursor"],
+  properties: {
+    items: { type: "array", items: { $ref: "Product#" } },
+    nextCursor: { type: ["string", "null"] },
+  },
+} as const;

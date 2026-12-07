@@ -1,5 +1,5 @@
 // Builds the core-api Fastify app.
-import type {} from "@fastify/swagger";
+import swagger from "@fastify/swagger";
 import Fastify, { type FastifyServerOptions } from "fastify";
 import { productRoutes } from "./products/routes.ts";
 import { ProductStore } from "./products/store.ts";
@@ -18,6 +18,15 @@ export async function buildApp(opts: FastifyServerOptions = {}) {
   });
   app.setNotFoundHandler((req, reply) => sendProblem(reply, 404, `No route ${req.method} ${req.url}.`));
 
+  await app.register(swagger, {
+    openapi: {
+      openapi: "3.1.0",
+      info: { title: "Core API", version: "0.2.0", description: "The partner-facing API whose changes become webhooks." },
+      tags: [{ name: "products", description: "Products that partners sell" }],
+    },
+    refResolver: { buildLocalReference: (json, _base, _fragment, i) => String(json.$id ?? `def-${i}`) },
+  });
+  app.get("/openapi.json", { schema: { hide: true } }, async () => app.swagger());
   app.get("/health", { schema: { hide: true } }, async () => ({ status: "ok" }));
   await app.register(productRoutes, { store: new ProductStore() });
   return app;

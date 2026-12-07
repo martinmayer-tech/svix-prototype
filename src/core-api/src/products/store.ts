@@ -28,12 +28,15 @@ export function newId(prefix: string): string {
 
 export class ProductStore {
   #items = new Map<string, Product>();
+  #seq = new Map<string, number>();
+  #next = 1;
 
   create(input: ProductInput): Product {
     this.#assertSkuFree(input.sku);
     const now = new Date().toISOString();
     const product: Product = { id: newId("prd"), ...input, createdAt: now, updatedAt: now };
     this.#items.set(product.id, product);
+    this.#seq.set(product.id, this.#next++);
     return product;
   }
 
@@ -51,11 +54,23 @@ export class ProductStore {
   }
 
   delete(id: string): boolean {
+    this.#seq.delete(id);
     return this.#items.delete(id);
   }
 
-  list(): Product[] {
-    return [...this.#items.values()];
+  // Returns up to `limit` products created after position `after`, in creation order.
+  page(limit: number, after = 0): { items: Product[]; last: number | null } {
+    const items: Product[] = [];
+    let last = 0;
+    let more = false;
+    for (const [id, product] of this.#items) {
+      const seq = this.#seq.get(id)!;
+      if (seq <= after) continue;
+      if (items.length === limit) { more = true; break; }
+      items.push(product);
+      last = seq;
+    }
+    return { items, last: more ? last : null };
   }
 
   #assertSkuFree(sku: string): void {
