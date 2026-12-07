@@ -78,3 +78,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1-stack (2026-12-07T20:35:35Z)
 - GREEN: U1-stack (2026-12-07T20:36:37Z)
 - Done: U1-stack (code, inline, none, 2026-12-07T20:36:38Z)
+- RED: U2-events (2026-12-07T20:37:18Z)
+- GREEN: U2-events (2026-12-07T20:38:49Z)
+- U2: the event id has 12 characters, as newId makes, so design.md now says 12. Kafka instrumentation joined the telemetry package for trace headers (2026-12-07T20:38:50Z)
+- Done: U2-events (code, inline, none, 2026-12-07T20:38:51Z)
