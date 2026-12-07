@@ -81,3 +81,4 @@ flowchart LR
 - ADR-0007: a server-rendered partner portal over the Svix API.
 - ADR-0008: a partner BFF with a product mirror and a static site.
 - ADR-0009: related resources, order status steps, and one event per change.
+- ADR-0010: one journey test, and a guide for the Mac run.

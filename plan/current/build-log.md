@@ -81,3 +81,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2-traces (2026-12-07T22:02:35Z)
 - GREEN: U2-traces (2026-12-07T22:03:01Z)
 - Done: U2-traces (code, inline, none, 2026-12-07T22:03:02Z)
+- RED: U3-guide (2026-12-07T22:03:17Z)
+- GREEN: U3-guide (2026-12-07T22:03:37Z)
