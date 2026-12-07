@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -9,23 +9,15 @@ speed: "standard"
 
 ## Goal
 
-Clear the backlog from the 0000029 to 0000036 workflow review: 0000037, 0000038, and 0000039.
-
-Earlier goals, now achieved:
-
-- the context hygiene wording (PR 3)
-- the 0000003 review backlog (PR 6 to PR 10)
-- the open backlog 0000015 to 0000019 (PR 12 to PR 15)
-- the 0000020 to 0000022 review backlog, 0000023 to 0000028 (PR 16 to PR 20)
-- the open backlog 0000033 and 0000034 (PR 21 to PR 23)
+{{What the product should do at the end, in a few sentences.}}
 
 ## Limits
 
-None.
+{{What the agent must not do: a stack to avoid, a cost cap, data that stays out, an area it must not touch. Write "None" if there are none.}}
 
 ## Quality bar
 
-Pack defaults.
+{{What "done" means for each feature: tests, docs, accessibility, performance. Write "Pack defaults" to keep the pack standards.}}
 
 ## Status
 
