@@ -106,12 +106,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:14:32Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:15:13Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `41` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: clean-clone typecheck and npm test 5 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and workflow YAML all pass (2026-12-07T19:15:13Z)
+- Live: core-api ran on port 3999 and answered health, create, list, a 404 problem, and the spec (2026-12-07T19:15:13Z)
+- Complete: P3 (2026-12-07T19:15:13Z)
