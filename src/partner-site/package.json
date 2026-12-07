@@ -1,0 +1,12 @@
+{
+  "name": "@svix-prototype/partner-site",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./public/*": "./public/*"
+  },
+  "files": [
+    "public"
+  ]
+}

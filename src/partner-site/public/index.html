@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partner site</title>
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <p class="brand"><span id="partner-name">Partner</span> catalogue</p>
+    <p class="hint" id="updated">Loading</p>
+  </header>
+  <main id="main">
+    <h1>Webhooks and products</h1>
+    <div id="alert" role="alert" class="error" hidden></div>
+    <div id="announce" class="visually-hidden" aria-live="polite"></div>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <dl id="summary" class="cards"></dl>
+    </section>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <p class="hint">The webhooks build this copy. The sync column compares each product with the core API.</p>
+      <table id="products">
+        <caption class="visually-hidden">Products built from webhooks</caption>
+        <thead><tr><th scope="col">SKU</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Status</th><th scope="col">Last event</th><th scope="col">Sync</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="products-empty" class="hint">No products yet.</p>
+    </section>
+
+    <section aria-labelledby="feed-heading">
+      <h2 id="feed-heading">Received webhooks</h2>
+      <table id="feed">
+        <caption class="visually-hidden">Received webhooks, newest first</caption>
+        <thead><tr><th scope="col">Received</th><th scope="col">Event type</th><th scope="col">Product</th><th scope="col">Changed</th><th scope="col">Message</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="feed-empty" class="hint">No webhooks yet.</p>
+    </section>
+  </main>
+</body>
+</html>
