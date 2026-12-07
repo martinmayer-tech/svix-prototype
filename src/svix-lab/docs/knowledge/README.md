@@ -22,3 +22,4 @@ The facts hold for `svix/svix-server:v1.105.0`, the open-source server. Svix Clo
 |-------|------|
 | API surface and auth tokens | [api-and-auth.md](api-and-auth.md) |
 | Applications | [applications.md](applications.md) |
+| Signatures, secrets, and rotation | [signatures.md](signatures.md) |

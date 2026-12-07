@@ -260,5 +260,157 @@
     "cites": [
       "E-018"
     ]
+  },
+  {
+    "id": "Q-027",
+    "topic": "signatures",
+    "level": "core",
+    "question": "Which three headers carry a Svix webhook's identity and signature?",
+    "answer": "`svix-id`, `svix-timestamp`, and `svix-signature`.",
+    "cites": [
+      "E-019"
+    ]
+  },
+  {
+    "id": "Q-028",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "What value does `svix-id` hold on a delivery?",
+    "answer": "The message id, such as `msg_...`. Receivers can use it to drop duplicates.",
+    "cites": [
+      "E-019"
+    ]
+  },
+  {
+    "id": "Q-029",
+    "topic": "signatures",
+    "level": "core",
+    "question": "What string does Svix sign for a v1 signature?",
+    "answer": "`{svix-id}.{svix-timestamp}.{raw body}`.",
+    "cites": [
+      "E-020"
+    ]
+  },
+  {
+    "id": "Q-030",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "How do you build the HMAC key from a `whsec_` secret?",
+    "answer": "Strip `whsec_`, decode the rest from base64, and use the bytes as the HMAC-SHA256 key. Encode the MAC in base64 and prefix `v1,`.",
+    "cites": [
+      "E-020"
+    ]
+  },
+  {
+    "id": "Q-031",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "Why must a receiver verify the raw body instead of a parsed object?",
+    "answer": "Svix signs the exact bytes it sends. A parser can change key order or spacing, so a re-serialised body may not match.",
+    "cites": [
+      "E-019",
+      "E-020"
+    ]
+  },
+  {
+    "id": "Q-032",
+    "topic": "signatures",
+    "level": "core",
+    "question": "How long is a default Svix endpoint secret?",
+    "answer": "`whsec_` plus 24 random bytes in base64.",
+    "cites": [
+      "E-021"
+    ]
+  },
+  {
+    "id": "Q-033",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "What sizes may a custom endpoint secret have?",
+    "answer": "24 to 75 bytes after the `whsec_` prefix. 23 or 76 bytes, or no prefix, get 422.",
+    "cites": [
+      "E-022"
+    ]
+  },
+  {
+    "id": "Q-034",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "What does a delivery look like right after you rotate an endpoint secret twice?",
+    "answer": "`svix-signature` carries three space-separated `v1,` signatures, one per live secret. Any one of them verifies.",
+    "cites": [
+      "E-023"
+    ]
+  },
+  {
+    "id": "Q-035",
+    "topic": "signatures",
+    "level": "core",
+    "question": "What does the rotate route answer, and can you pick the new key?",
+    "answer": "200. Pass `key` to choose it, or leave it out for a random one. A short key gets 422.",
+    "cites": [
+      "E-023",
+      "E-024"
+    ]
+  },
+  {
+    "id": "Q-036",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "How do you make a self-hosted Svix endpoint sign with a public key scheme?",
+    "answer": "Run `svix-server asymmetric-key generate` and create the endpoint with the `whsk_` key. It signs `v1a` with Ed25519, and its secret route returns the `whpk_` key.",
+    "cites": [
+      "E-025"
+    ]
+  },
+  {
+    "id": "Q-037",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "What is the benefit of asymmetric signatures for the receiver?",
+    "answer": "The receiver holds only the public key, so a leak at the receiver cannot forge webhooks.",
+    "cites": [
+      "E-025"
+    ]
+  },
+  {
+    "id": "Q-038",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "Does the JS SDK `Webhook` class verify `v1a` signatures?",
+    "answer": "No. In SDK 2.11.2 it throws on a `v1a`-only header. Verify Ed25519 with `node:crypto` instead.",
+    "cites": [
+      "E-026"
+    ]
+  },
+  {
+    "id": "Q-039",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "What does `Webhook.verify` return in svix JS SDK 2.11.2?",
+    "answer": "`undefined`. It throws on failure, so parse the body yourself after it passes.",
+    "cites": [
+      "E-026"
+    ]
+  },
+  {
+    "id": "Q-040",
+    "topic": "signatures",
+    "level": "core",
+    "question": "How much clock skew does the Svix SDK allow?",
+    "answer": "300 s each way. Past that it throws \"Message timestamp too old\" or \"too new\".",
+    "cites": [
+      "E-027"
+    ]
+  },
+  {
+    "id": "Q-041",
+    "topic": "signatures",
+    "level": "expert",
+    "question": "Does the Svix SDK accept Standard Webhooks header names?",
+    "answer": "Yes. It accepts `webhook-id`, `webhook-timestamp`, and `webhook-signature` as well as the `svix-*` names.",
+    "cites": [
+      "E-028"
+    ]
   }
 ]

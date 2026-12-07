@@ -49,3 +49,19 @@ test("REQ-001: labId makes unique ids with a lab prefix", () => {
   assert.match(a, /^lab-[0-9a-f]{12}$/);
   assert.notEqual(a, labId());
 });
+
+test("REQ-001 (0000010): capture records raw deliveries and answers with the chosen status", async (t) => {
+  const { capture } = await import("../src/harness.ts");
+  const c = await capture(t, 202);
+  assert.match(c.url, /^http:\/\/host\.docker\.internal:\d+\/hook$/);
+  const local = c.url.replace("host.docker.internal", "127.0.0.1");
+  const res = await fetch(local, { method: "POST", headers: { "content-type": "application/json", "x-lab": "1" }, body: '{ "a" : 1 }' });
+  assert.equal(res.status, 202);
+  const [got] = await c.waitFor(1);
+  assert.equal(got.body, '{ "a" : 1 }');
+  assert.equal(got.headers["x-lab"], "1");
+  c.status = 500;
+  assert.equal((await fetch(local, { method: "POST", body: "x" })).status, 500);
+  assert.equal((await c.waitFor(2)).length, 2);
+  await assert.rejects(c.waitFor(3, 200), /1 more|timed out/);
+});

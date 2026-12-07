@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "svix-lab"
 name: "Svix lab"
-feature: "0000009-svix-lab"
-version: "0.1.0"
+feature: "0000010-svix-signatures"
+version: "0.2.0"
 status: "active"
 type: "library"
 domain: "learning"
@@ -14,6 +14,7 @@ responsibilities:
   - "Hold the knowledge base, where each fact cites its experiments"
   - "Hold the quiz bank, where each answer cites its experiments"
   - "Check every citation in npm test, with no stack"
+  - "Capture raw deliveries to verify signatures by hand"
 
 exceptions:
   - "Creates Svix apps under a lab- uid and deletes each one when its test ends"
@@ -28,7 +29,7 @@ stack:
   componentLibrary: "none"
   database: "none"
   orm: "none"
-  testing: "node:test"
+  testing: "node:test, svix SDK"
   iac: "none"
   cloud: "none"
   compute: "none"

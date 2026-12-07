@@ -1,10 +1,13 @@
 {
   "name": "@svix-prototype/svix-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test 'tests/**/*.test.ts'",
     "lab": "node --test --test-concurrency=1 'experiments/*.test.ts'"
+  },
+  "dependencies": {
+    "svix": "^2.11.2"
   }
 }

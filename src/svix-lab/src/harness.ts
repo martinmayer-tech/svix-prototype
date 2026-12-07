@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHmac, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 
 export const root = fileURLToPath(new URL("../../..", import.meta.url));
 
@@ -93,5 +95,57 @@ export async function tempApp(t: { after(fn: () => unknown): void }, body: Recor
 
 // Runs the svix-server CLI inside the stack's Svix container.
 export function svixCli(args: string[]): string {
-  return execFileSync("docker", ["compose", "-f", "deploy/compose.yaml", "--env-file", ".env.local", "exec", "-T", "svix", "svix-server", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  return execFileSync("docker", ["compose", "-f", "deploy/compose.yaml", "--env-file", ".env.local", "exec", "-T", "svix", "svix-server", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 30_000 });
+}
+
+export interface Delivery {
+  headers: Record<string, string>;
+  body: string;
+  at: number;
+}
+
+export interface Capture {
+  // The URL that the Svix container reaches.
+  url: string;
+  deliveries: Delivery[];
+  // The status the next requests get.
+  status: number;
+  waitFor(n: number, timeoutMs?: number): Promise<Delivery[]>;
+}
+
+// Starts a server that records each request and answers with `status`. It closes when the test ends.
+export async function capture(t: { after(fn: () => unknown): void }, status = 204): Promise<Capture> {
+  const deliveries: Delivery[] = [];
+  const state: Capture = {
+    url: "",
+    deliveries,
+    status,
+    async waitFor(n, timeoutMs = 15_000) {
+      const end = Date.now() + timeoutMs;
+      while (deliveries.length < n) {
+        if (Date.now() > end) throw new Error(`capture timed out with ${n - deliveries.length} more expected`);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      return deliveries;
+    },
+  };
+  const server = createServer((req, res) => {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      deliveries.push({ headers: req.headers as Record<string, string>, body, at: Date.now() });
+      res.statusCode = state.status;
+      res.end();
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "0.0.0.0", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  state.url = `http://host.docker.internal:${(server.address() as AddressInfo).port}/hook`;
+  return state;
+}
+
+// Creates an event type if it is missing.
+export async function eventType(name: string, body: Record<string, unknown> = {}): Promise<void> {
+  const r = await svix("/event-type", { method: "POST", body: { name, description: `Lab type ${name}`, ...body } });
+  if (r.status !== 201 && r.status !== 409) throw new Error(`event type ${name} answered ${r.status}`);
 }
