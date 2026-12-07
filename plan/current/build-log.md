@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: 80 tests, 0 failures in a clean clone (2026-12-07T23:59:38Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds eleven runs (2026-12-07T23:59:38Z)
+- Version: 0.12.0 to 0.13.0, a minor bump (2026-12-07T23:59:38Z)
+- Probe: schemas do not gate payloads, filters and channels route, eventId is unique, delete archives a type, and the OSS server has no tags (2026-12-07T23:59:38Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-5, and a minor bump to 0.13.0. [source: agent] (2026-12-07T23:59:38Z)
