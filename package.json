@@ -12,11 +12,13 @@
     "test": "node --test \"scripts/*.test.mjs\" && npm test --workspaces --if-present",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "stack:env": "node scripts/stack-env.mjs",
-    "stack:up": "node scripts/stack-env.mjs && docker compose -f deploy/compose.yaml --env-file .env.local up -d",
-    "stack:down": "docker compose -f deploy/compose.yaml --env-file .env.local down"
+    "stack:up": "node scripts/stack-env.mjs && docker compose -f deploy/compose.yaml --env-file .env.local up -d --wait",
+    "stack:down": "docker compose -f deploy/compose.yaml --env-file .env.local down",
+    "test:stack": "node --test \"tests/stack/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "svix": "^2.11.2",
     "typescript": "^7.0.2"
   }
 }

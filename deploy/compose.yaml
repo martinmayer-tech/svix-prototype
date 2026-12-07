@@ -1,5 +1,6 @@
-# Local observability backend (ADR-0004).
+# Local stack (ADR-0004, ADR-0005).
 # Run `npm run stack:up` from the repo root. It writes .env.local first.
+# Every port binds to 127.0.0.1.
 name: svix-prototype
 services:
   openobserve:
@@ -12,5 +13,64 @@ services:
       - "127.0.0.1:5080:5080"
     volumes:
       - openobserve-data:/data
+
+  # Svix sends OTLP gRPC with no auth header. The Collector adds it and forwards to OpenObserve.
+  otel-collector:
+    image: otel/opentelemetry-collector:0.140.0
+    environment:
+      O2_AUTH_HEADER: ${O2_AUTH_HEADER:?run scripts/stack-env.mjs}
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    depends_on:
+      - openobserve
+
+  kafka:
+    image: apache/kafka:3.9.1
+    ports:
+      - "127.0.0.1:9092:9092"
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  svix-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: svix
+      POSTGRES_PASSWORD: ${SVIX_DB_PASSWORD:?run scripts/stack-env.mjs}
+    volumes:
+      - svix-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "svix"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  svix:
+    image: svix/svix-server:v1.105.0
+    environment:
+      SVIX_DB_DSN: postgresql://postgres:${SVIX_DB_PASSWORD}@svix-db/svix
+      SVIX_QUEUE_TYPE: memory
+      SVIX_CACHE_TYPE: memory
+      SVIX_JWT_SECRET: ${SVIX_JWT_SECRET:?run scripts/stack-env.mjs}
+      # Partner receivers run on this machine, so Svix may call private addresses.
+      SVIX_WHITELIST_SUBNETS: "[0.0.0.0/0]"
+      SVIX_OPENTELEMETRY_ADDRESS: http://otel-collector:4317
+      SVIX_OPENTELEMETRY_SERVICE_NAME: svix-server
+    ports:
+      - "127.0.0.1:8071:8071"
+    depends_on:
+      svix-db:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "svix-server", "healthcheck", "http://localhost:8071"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
 volumes:
   openobserve-data:
+  svix-db-data:

@@ -2,14 +2,14 @@
 title: "Data Contract: Core API"
 summary: "Defines the precise schema and relationships of data owned by core-api."
 status: "active"
-version: "0.2.0"
+version: "0.4.0"
 ---
 # Data Contract - Core API
 
 **Component:** core-api
 **Feature:** 0000001-core-api-skeleton
 **Owner:** core-api
-**Schema Version:** 0.2.0
+**Schema Version:** 0.4.0
 
 > The service holds its data in process memory. A restart empties it.
 
@@ -33,3 +33,7 @@ version: "0.2.0"
 
 - No two products share a `sku`.
 - Lists return products in creation order.
+
+## Events
+
+`core-api` owns the product events on Kafka topic `core-api.product-events`. The [event catalogue](events.md) lists each payload shape.
