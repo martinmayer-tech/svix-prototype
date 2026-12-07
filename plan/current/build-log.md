@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-categories (2026-12-07T21:41:04Z)
 - GREEN: U1-categories (2026-12-07T21:44:34Z)
+- Done: U1-categories (code, inline, none, 2026-12-07T21:44:35Z)
