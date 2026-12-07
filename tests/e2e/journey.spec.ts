@@ -1,4 +1,4 @@
-// REQ-001 to REQ-003 the whole partner journey (feature 0000008). Needs `npm run stack:up` first.
+// REQ-001 to REQ-004 the whole partner journey (feature 0000008). Needs `npm run stack:up` first.
 // A partner registers a Basic endpoint in the portal, the API changes records, and the partner site shows each webhook.
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -6,6 +6,7 @@ import { randomBytes } from "node:crypto";
 import { createServer } from "node:net";
 import { Svix } from "svix";
 import { stackEnv, startService } from "../stack/stack.ts";
+import { servicesWithSpans } from "./traces.ts";
 
 const run = randomBytes(3).toString("hex");
 const partnerId = `journey-${run}`;
@@ -14,6 +15,7 @@ const basic = `journey:${randomBytes(12).toString("hex")}`;
 const listening = /Server listening at http:\/\/[^\s"]+:(\d+)/;
 const env = stackEnv();
 const services: ReturnType<typeof startService>[] = [];
+const started = Date.now();
 let portal = "";
 let api = "";
 
@@ -57,7 +59,7 @@ test.afterAll(async () => {
   await svix.application.delete(partnerId).catch(() => undefined);
 });
 
-test("REQ-001 to REQ-003: a partner registers in the portal and follows an order on their own site", async ({ browser }, info) => {
+test("REQ-001 to REQ-004: a partner registers in the portal and follows an order on their own site", async ({ browser }, info) => {
   test.setTimeout(120_000);
   const portalPage = await (await browser.newContext()).newPage();
   const sitePage = await (await browser.newContext()).newPage();
@@ -128,4 +130,11 @@ test("REQ-001 to REQ-003: a partner registers in the portal and follows an order
     await expect(portalPage.getByRole("cell", { name: "Succeeded" })).toHaveCount(5, { timeout: 1000 });
   }).toPass({ timeout: 20_000 });
   await info.attach("journey-portal", { body: await portalPage.screenshot({ fullPage: true }), contentType: "image/png" });
+
+  // REQ-004: OpenObserve holds spans from each service in the journey.
+  const want = ["core-api", "event-relay", "partner-receiver", "partner-bff", "partner-portal", "svix-server"];
+  await expect(async () => {
+    const seen = await servicesWithSpans(env, started);
+    expect(want.filter((s) => !seen.includes(s))).toEqual([]);
+  }).toPass({ timeout: 60_000, intervals: [2000] });
 });
