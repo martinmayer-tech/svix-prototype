@@ -18,7 +18,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 4 | 0000004-partner-receiver | Partner receiver | A partner webhook API checks the Svix signature and the payload shape of each event type | shipped | [#32](https://github.com/martinmayer-tech/svix-prototype/pull/32) |
 | 5 | 0000005-partner-portal | Partner portal | A portal website where partners register endpoints, choose event types, and set auth options | shipped | [#33](https://github.com/martinmayer-tech/svix-prototype/pull/33) |
 | 6 | 0000006-partner-bff-site | Partner BFF and site | A BFF and website for each of two partners that show their received webhooks | shipped | [#34](https://github.com/martinmayer-tech/svix-prototype/pull/34) |
-| 7 | 0000007-full-crud-api | Full CRUD API | The partner API grows to several related resources with paging, filters, validation, and one event per change | active | - |
+| 7 | 0000007-full-crud-api | Full CRUD API | The partner API grows to several related resources with paging, filters, validation, and one event per change | shipped | [#35](https://github.com/martinmayer-tech/svix-prototype/pull/35) |
 | 8 | 0000008-e2e-and-mac-run | End to end and Mac run | Playwright drives the whole flow, and a guide lists what the Mac run must still prove | planned | - |
 
 ## Change log
@@ -39,3 +39,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T21:21:35Z: 0000006-partner-bff-site set to active (first planned row).
 - 2026-12-07T21:37:25Z: 0000006-partner-bff-site set to shipped (PR 34 squashed into main).
 - 2026-12-07T21:38:03Z: 0000007-full-crud-api set to active (first planned row).
+- 2026-12-07T21:59:49Z: 0000007-full-crud-api set to shipped (PR 35 squashed into main).
