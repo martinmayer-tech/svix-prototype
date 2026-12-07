@@ -48,6 +48,7 @@
 - src/telemetry/
 - deploy/
 - scripts/
+- tests/
 - .github/workflows/ravintio.yml
 - package.json
 - package-lock.json
