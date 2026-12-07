@@ -78,3 +78,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1-capture (2026-12-07T23:27:04Z)
 - GREEN: U1-capture (2026-12-07T23:27:20Z)
 - Done: U1-capture (code, inline, none, 2026-12-07T23:27:21Z)
+- RED: U2-signatures (2026-12-07T23:27:55Z)
+- Learned: rotate answers 200, not 204, and SDK 2.11.2 verify returns undefined. E-023, E-024, and E-026 prove it (2026-12-07T23:28:25Z)
+- GREEN: U2-signatures (2026-12-07T23:28:25Z)
