@@ -85,3 +85,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-guide (2026-12-07T22:03:37Z)
 - Done: U3-guide (docs, inline, none, 2026-12-07T22:03:38Z)
 - Complete: P2 (2026-12-07T22:03:38Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T22:03:44Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
