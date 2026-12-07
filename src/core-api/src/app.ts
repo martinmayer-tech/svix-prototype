@@ -3,8 +3,10 @@ import swagger from "@fastify/swagger";
 import Fastify, { type FastifyServerOptions } from "fastify";
 import { productRoutes } from "./products/routes.ts";
 import { categoryRoutes } from "./categories/routes.ts";
+import { customerRoutes } from "./customers/routes.ts";
 import { product, problem } from "./products/schemas.ts";
 import { category } from "./categories/schemas.ts";
+import { customer } from "./customers/schemas.ts";
 import { sendProblem } from "./problem.ts";
 import { ConflictError, RuleError } from "./collection.ts";
 import { newDb } from "./db.ts";
@@ -32,6 +34,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
   const app = Fastify({ ...opts, ajv: { customOptions: { removeAdditional: false, coerceTypes: "array" } } });
   app.addSchema(product);
   app.addSchema(category);
+  app.addSchema(customer);
   app.addSchema(problem);
 
   app.setErrorHandler((err: { validation?: unknown; statusCode?: number; message: string }, _req, reply) => {
@@ -50,6 +53,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
       tags: [
         { name: "products", description: "Products that partners sell" },
         { name: "categories", description: "Groups of products" },
+        { name: "customers", description: "People who place orders" },
       ],
     },
     refResolver: { buildLocalReference: (json, _base, _fragment, i) => String(json.$id ?? `def-${i}`) },
@@ -62,5 +66,6 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
   const emit = emitter(publisher);
   await app.register(productRoutes, { db, emit });
   await app.register(categoryRoutes, { db, emit });
+  await app.register(customerRoutes, { db, emit });
   return app;
 }

@@ -55,6 +55,7 @@ test("REQ-002: every event type has a distinct schema and the topic name", () =>
   assert.equal(PRODUCT_EVENTS_TOPIC, "core-api.product-events");
   assert.deepEqual(Object.keys(eventTypes).sort(), [
     "category.created", "category.deleted", "category.updated",
+    "customer.created", "customer.deleted", "customer.updated",
     "product.created", "product.deleted", "product.updated",
   ]);
   for (const [name, t] of Object.entries(eventTypes)) {

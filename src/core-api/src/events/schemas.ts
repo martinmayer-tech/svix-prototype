@@ -2,6 +2,7 @@
 // core-api owns these schemas. The relay registers them in Svix and checks each payload.
 import { product } from "../products/schemas.ts";
 import { category } from "../categories/schemas.ts";
+import { customer } from "../customers/schemas.ts";
 
 // Every resource's events share this topic. The name predates the other resources (ADR-0009).
 export const PRODUCT_EVENTS_TOPIC = "core-api.product-events";
@@ -52,6 +53,7 @@ function deleted(type: string, ids: Record<string, object>, description: string)
 
 const productData = closed(product);
 const categoryData = closed(category);
+const customerData = closed(customer);
 
 export const eventTypes = {
   "product.created": created("product.created", "product", productData, "A partner-visible product was created. The payload holds the new product."),
@@ -60,6 +62,9 @@ export const eventTypes = {
   "category.created": created("category.created", "category", categoryData, "A category was created. The payload holds the new category."),
   "category.updated": updated("category.updated", "category", categoryData, "A category changed. The payload holds the category after the change and the names of the changed fields."),
   "category.deleted": deleted("category.deleted", { id: category.properties.id, slug: category.properties.slug }, "A category was deleted. The payload holds its id and slug only."),
+  "customer.created": created("customer.created", "customer", customerData, "A customer was created. The payload holds the new customer."),
+  "customer.updated": updated("customer.updated", "customer", customerData, "A customer changed. The payload holds the customer after the change and the names of the changed fields."),
+  "customer.deleted": deleted("customer.deleted", { id: customer.properties.id }, "A customer was deleted. The payload holds its id only."),
 } as const;
 
 export type EventType = keyof typeof eventTypes;
