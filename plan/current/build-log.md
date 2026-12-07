@@ -67,9 +67,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T19:12:05Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T19:14:32Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `147` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -95,3 +95,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U4-docs (docs, 2026-12-07T19:14:09Z)
 - RED: U5-docs (docs, 2026-12-07T19:14:09Z)
 - Self-correction: a mistyped RED U4-docs mark. The docs unit is U5-docs, and U4-docs has no work (2026-12-07T19:14:26Z)
+- GREEN: U5-docs (docs, 2026-12-07T19:14:31Z)
+- Tests run: docs-check ship ok, prose check ok on 3 files (2026-12-07T19:14:31Z)
+- Done: U5-docs (docs, inline, none, 2026-12-07T19:14:31Z)
+- Full suite: npm test 5 pass, 0 fail (2026-12-07T19:14:32Z)
+- Complete: P2 (2026-12-07T19:14:32Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T19:14:32Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
