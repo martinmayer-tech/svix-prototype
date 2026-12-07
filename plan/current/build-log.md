@@ -26,12 +26,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:05:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:06:25Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `40` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `Branch ccr-fecc8ded-5vh61h on origin/main f41b853 plus the PR 29 records.` |
+- Baseline: 5 tests, 5 pass, 0 fail, in a clean clone with npm ci. run-start printed npm test alone, which needs an install first (2026-12-07T20:06:25Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds one run (2026-12-07T20:06:25Z)
+- Version: 0.2.0 to 0.3.0, a minor bump (2026-12-07T20:06:25Z)
+- Backend choice: OpenObserve took all three OTLP signals at 207 MiB. Jaeger stores traces only (2026-12-07T20:06:25Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.3.0. [source: agent] (2026-12-07T20:06:25Z)
+- Design confirmed: agent (2026-12-07T20:06:25Z)
+- Run speed: standard (2026-12-07T20:06:25Z)
+- Complete: P0 (2026-12-07T20:06:25Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:06:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
