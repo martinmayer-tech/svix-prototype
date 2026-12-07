@@ -12,7 +12,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
-| 1 | 0000001-core-api-skeleton | Core API skeleton | A TypeScript CRUD API for one resource, with an OpenAPI spec, an in-memory store, and system API tests | planned | - |
+| 1 | 0000001-core-api-skeleton | Core API skeleton | A TypeScript CRUD API for one resource, with an OpenAPI spec, an in-memory store, and system API tests | active | - |
 | 2 | 0000002-observability | Observability | A lightweight local OpenTelemetry backend, and the core API sends it traces, metrics, and logs | planned | - |
 | 3 | 0000003-kafka-to-svix | Kafka to Svix | The API publishes events to Kafka, and a relay turns each event into a Svix message with its own payload schema | planned | - |
 | 4 | 0000004-partner-receiver | Partner receiver | A partner webhook API checks the Svix signature and the payload shape of each event type | planned | - |
@@ -26,3 +26,4 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
 
 - 2026-12-07T19:09:27Z: roadmap written from the north star. Kafka carries the API events, as the human asked in chat (ADR-0001, ADR-0002).
+- 2026-12-07T19:10:12Z: 0000001-core-api-skeleton set to active (first planned row).
