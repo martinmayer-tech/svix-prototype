@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: Kafka to Svix event path"
 summary: "core-api publishes typed product events to Kafka with kafkajs. A relay checks each one and sends it to each Svix application, keyed for idempotency."
-status: "proposed"
+status: "accepted"
 component: "event-relay"
 version: "0.4.0"
 ---
