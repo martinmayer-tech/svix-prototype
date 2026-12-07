@@ -15,7 +15,8 @@
     "stack:up": "node scripts/stack-env.mjs && docker compose -f deploy/compose.yaml --env-file .env.local up -d --wait",
     "stack:down": "docker compose -f deploy/compose.yaml --env-file .env.local down",
     "test:stack": "node --test \"tests/stack/*.test.ts\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:lab": "npm run lab -w @svix-prototype/svix-lab"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

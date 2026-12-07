@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createHmac, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 export const root = fileURLToPath(new URL("../../..", import.meta.url));
 
@@ -88,4 +89,9 @@ export async function tempApp(t: { after(fn: () => unknown): void }, body: Recor
   if (r.status !== 201) throw new Error(`app create answered ${r.status}: ${JSON.stringify(r.body)}`);
   t.after(() => svix(`/app/${r.body.id}`, { method: "DELETE", token }));
   return r.body;
+}
+
+// Runs the svix-server CLI inside the stack's Svix container.
+export function svixCli(args: string[]): string {
+  return execFileSync("docker", ["compose", "-f", "deploy/compose.yaml", "--env-file", ".env.local", "exec", "-T", "svix", "svix-server", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 }
