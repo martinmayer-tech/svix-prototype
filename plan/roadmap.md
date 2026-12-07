@@ -1,0 +1,28 @@
+---
+title: "Roadmap"
+north-star: "plan/north-star.md"
+---
+# Roadmap
+
+> The agent writes this file from `plan/north-star.md` and keeps it current. The human may read it, reorder rows, or drop rows at any time. The agent reads it again before each feature pick.
+
+## Features
+
+Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the first `planned` row in order.
+
+| Order | Feature id | Title | Outcome towards the north star | Status | PR |
+|-------|-----------|-------|-------------------------------|--------|----|
+| 1 | 0000001-core-api-skeleton | Core API skeleton | A TypeScript CRUD API for one resource, with an OpenAPI spec, an in-memory store, and system API tests | planned | - |
+| 2 | 0000002-observability | Observability | A lightweight local OpenTelemetry backend, and the core API sends it traces, metrics, and logs | planned | - |
+| 3 | 0000003-kafka-to-svix | Kafka to Svix | The API publishes events to Kafka, and a relay turns each event into a Svix message with its own payload schema | planned | - |
+| 4 | 0000004-partner-receiver | Partner receiver | A partner webhook API checks the Svix signature and the payload shape of each event type | planned | - |
+| 5 | 0000005-partner-portal | Partner portal | A portal website where partners register endpoints, choose event types, and set auth options | planned | - |
+| 6 | 0000006-partner-bff-site | Partner BFF and site | A BFF and website for each of two partners that show their received webhooks | planned | - |
+| 7 | 0000007-full-crud-api | Full CRUD API | The partner API grows to several related resources with paging, filters, validation, and one event per change | planned | - |
+| 8 | 0000008-e2e-and-mac-run | End to end and Mac run | Playwright drives the whole flow, and a guide lists what the Mac run must still prove | planned | - |
+
+## Change log
+
+One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
+
+- 2026-12-07T19:09:27Z: roadmap written from the north star. Kafka carries the API events, as the human asked in chat (ADR-0001, ADR-0002).
