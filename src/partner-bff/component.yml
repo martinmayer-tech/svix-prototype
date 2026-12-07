@@ -1,0 +1,44 @@
+# RAVINTIO Component Manifest
+id: "partner-bff"
+name: "Partner BFF"
+feature: "0000006-partner-bff-site"
+version: "0.7.0"
+status: "active"
+type: "microservice"
+domain: "partner"
+summary: "One partner's backend for frontend. It reads the partner's receiver, builds a product mirror, checks it against the core API, and serves the partner site."
+systemContext: "One BFF runs next to each partner receiver. The partner site calls only its own BFF (ADR-0008)."
+
+responsibilities:
+  - "Shape the received webhooks into a feed and a summary for the site"
+  - "Build the product mirror in event time order and drop deleted products"
+  - "Mark each mirrored product in sync, different, missing, or unknown against core-api"
+  - "Serve the partner-site files with a strict Content Security Policy"
+  - "Answer 502 with a problem body when the receiver fails or takes over 2 s"
+
+exceptions:
+  - "Stores nothing. It reads the receiver on each call"
+  - "No sign-in. The site suits the partner's own network only"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "fastify"
+  frontend: "partner-site"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test, Playwright, axe-core"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  http:
+    port: 3400
+  upstream:
+    receiver: "GET /v1/webhooks"
+    coreApi: "GET /v1/products/{id}"
+  otlp:
+    via: "telemetry"

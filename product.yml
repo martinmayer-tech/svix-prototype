@@ -1,8 +1,8 @@
 # product.yml: product-level manifest.
 id: "svix-prototype"
 name: "Svix Prototype"
-version: "0.6.0"
-feature: "0000005-partner-portal"
+version: "0.7.0"
+feature: "0000006-partner-bff-site"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
