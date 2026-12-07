@@ -105,3 +105,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Deviation: the docs ship check flagged the Mac run guide. It now lists npm run test:lab (2026-12-07T23:16:53Z)
