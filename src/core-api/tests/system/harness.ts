@@ -1,9 +1,9 @@
 // Starts core-api on a random local port for one test file.
 import type { TestContext } from "node:test";
-import { buildApp } from "../../src/app.ts";
+import { buildApp, type AppDeps } from "../../src/app.ts";
 
-export async function start(t: TestContext): Promise<string> {
-  const app = await buildApp({ logger: false });
+export async function start(t: TestContext, deps: AppDeps = {}): Promise<string> {
+  const app = await buildApp({ logger: false }, deps);
   const url = await app.listen({ host: "127.0.0.1", port: 0 });
   t.after(() => app.close());
   return url;

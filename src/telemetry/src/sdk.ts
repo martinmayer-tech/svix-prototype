@@ -7,6 +7,7 @@ import { PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
 import { BatchLogRecordProcessor } from "@opentelemetry/sdk-logs";
 import { HttpInstrumentation } from "@opentelemetry/instrumentation-http";
 import { PinoInstrumentation } from "@opentelemetry/instrumentation-pino";
+import { KafkaJsInstrumentation } from "@opentelemetry/instrumentation-kafkajs";
 import { FastifyOtelInstrumentation } from "@fastify/otel";
 
 export function startTelemetry(): NodeSDK {
@@ -19,6 +20,7 @@ export function startTelemetry(): NodeSDK {
       new HttpInstrumentation(),
       new FastifyOtelInstrumentation({ registerOnInitialization: true }),
       new PinoInstrumentation(),
+      new KafkaJsInstrumentation(),
     ],
   });
   sdk.start();

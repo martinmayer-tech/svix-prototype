@@ -26,7 +26,7 @@
   - `otel-collector`: `otel/opentelemetry-collector:0.140.0`. It takes OTLP gRPC from Svix and exports OTLP HTTP to OpenObserve with Basic auth.
 - `stack-env.mjs` adds any missing key to an existing `.env.local` and keeps the others.
 - Events, owned by `core-api`:
-  - Envelope: `id` (`evt_` plus 16 characters), `type`, `occurredAt`, and `data`.
+  - Envelope: `id` (`evt_` plus 12 characters), `type`, `occurredAt`, and `data`.
   - `product.created`: `data.product`.
   - `product.updated`: `data.product` and `data.changed`, the list of changed fields.
   - `product.deleted`: `data.id` and `data.sku`.
