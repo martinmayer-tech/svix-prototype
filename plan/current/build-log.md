@@ -82,3 +82,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2-experiments (2026-12-07T23:11:26Z)
 - Learned: PUT on a missing app ignores the path value, so each call without a body uid makes a new app. E-014 proves it (2026-12-07T23:12:06Z)
 - GREEN: U2-experiments (2026-12-07T23:12:06Z)
+- Done: U2-experiments (code, inline, none, 2026-12-07T23:12:08Z)
