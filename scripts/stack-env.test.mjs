@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -43,7 +43,8 @@ test("writes a private env file once and never prints the password", () => {
 });
 
 test("git ignores the env file", () => {
-  const root = join(here, "..");
-  const out = execFileSync("git", ["check-ignore", ".env.local"], { cwd: root, encoding: "utf8" });
+  const root = resolve(here, "..");
+  // CI checks out as another user. The flag trusts this repo for the one command.
+  const out = execFileSync("git", ["-c", `safe.directory=${root}`, "check-ignore", ".env.local"], { cwd: root, encoding: "utf8" });
   assert.equal(out.trim(), ".env.local");
 });
