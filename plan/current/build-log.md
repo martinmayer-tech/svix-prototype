@@ -49,11 +49,28 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T21:39:15Z` |
+| End | `2026-12-07T21:40:17Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `62` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Consistency: clean. ADR-0009 proposed, with six requirements, six units, and an additive migration proposal (2026-12-07T21:40:17Z)
+- Complete: P1 (2026-12-07T21:40:17Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T21:40:17Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-plan |
+| Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
