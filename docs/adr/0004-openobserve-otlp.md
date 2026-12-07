@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: OpenObserve as the local OpenTelemetry backend"
 summary: "Every service sends traces, metrics, and logs over OTLP HTTP to a local OpenObserve, with a random login in a git-ignored file."
-status: "proposed"
+status: "accepted"
 component: "telemetry"
 version: "0.3.0"
 ---
