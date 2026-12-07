@@ -131,3 +131,28 @@ jobs:
 
       - name: Check the living docs against their manifests
         run: node ravintio-north-star/scripts/docs-check.mjs check
+
+  # Runs the type check and the system API tests of every service (0000001 ADR-0003).
+  # The node:22 container gives the Node.js version that strips TypeScript types.
+  app-tests:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    container: node:22
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Show the Node version
+        run: node --version
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run the system API tests
+        run: npm test
