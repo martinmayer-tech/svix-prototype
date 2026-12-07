@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API with an OpenAPI 3.1 spec. `core-api` publishes each product change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. Svix delivers signed webhooks to each partner's `partner-receiver`, which checks auth, signature, and payload shape. Partners register their endpoints and auth options in `partner-portal`, a server-rendered website over the Svix API. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
+The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API with an OpenAPI 3.1 spec. `core-api` publishes each product change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. Svix delivers signed webhooks to each partner's `partner-receiver`, which checks auth, signature, and payload shape. Partners register their endpoints and auth options in `partner-portal`, a server-rendered website over the Svix API. Each partner also runs `partner-bff`, which reads its receiver, builds a product mirror, and serves `partner-site`. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
 
 ## Components
 
@@ -13,6 +13,8 @@ The Svix prototype proves Svix for partner webhooks. `core-api` serves the partn
 | core-api | microservice | Products CRUD, OpenAPI spec at `/openapi.json`, problem details | active |
 | event-relay | microservice | Kafka consumer that sends each event to Svix | active |
 | partner-receiver | microservice | One partner's webhook API with auth, signature, and schema checks | active |
+| partner-bff | microservice | One partner's BFF: feed, summary, and product mirror with a sync check against core-api, on port 3400 | active |
+| partner-site | web app | One partner's website, served by its BFF, that polls the feed and the mirror | active |
 | partner-portal | web app | Partner sign-in, endpoint registration with auth options, and the event type catalogue on port 3300 | active |
 | telemetry | library | Starts OpenTelemetry in each service and exports over OTLP HTTP | active |
 | OpenObserve | backend, Docker | Stores traces, logs, and metrics on `127.0.0.1:5080` | active |
@@ -34,6 +36,10 @@ flowchart LR
     B[Partner browser] -->|HTML forms| PP[partner-portal]
     PP -->|Svix SDK, partner app only| S
     PP -->|OTLP HTTP via telemetry| O
+    PB[Partner site in browser] -->|fetch /api| BF[partner-bff per partner]
+    BF -->|GET /v1/webhooks| PR
+    BF -->|GET /v1/products/id| A
+    BF -->|OTLP HTTP via telemetry| O
     S -->|OTLP gRPC| C[Collector]
     C --> O
     A -->|OTLP HTTP via telemetry| O[OpenObserve]
@@ -46,7 +52,7 @@ flowchart LR
 |------------|-------|-----------|
 | products, in memory | core-api | none yet |
 | product events, topic `core-api.product-events` | core-api | event-relay |
-| received webhooks, in memory | partner-receiver | the partner |
+| received webhooks, in memory | partner-receiver | partner-bff |
 | applications, endpoints, event types, messages, attempts | Svix server, in its own Postgres | event-relay, partner-portal |
 | portal sessions, signed cookies | partner-portal | the partner's browser |
 | telemetry, `openobserve-data` volume | OpenObserve | the operator |
@@ -73,3 +79,4 @@ flowchart LR
 - ADR-0005: the Kafka to Svix event path, with a Collector for Svix traces.
 - ADR-0006: partner receiver checks and auth options.
 - ADR-0007: a server-rendered partner portal over the Svix API.
+- ADR-0008: a partner BFF with a product mirror and a static site.

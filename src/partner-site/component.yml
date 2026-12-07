@@ -1,0 +1,39 @@
+# RAVINTIO Component Manifest
+id: "partner-site"
+name: "Partner Site"
+feature: "0000006-partner-bff-site"
+version: "0.7.0"
+status: "active"
+type: "web-app"
+domain: "partner"
+summary: "The partner's website. It shows the received webhooks, a summary, and the product mirror with its sync state."
+systemContext: "The partner BFF serves these static files. The script calls only that BFF (ADR-0008)."
+
+responsibilities:
+  - "Show the partner name, the webhook summary, the product mirror, and the webhook feed"
+  - "Refresh every two seconds and announce new webhooks in a live region"
+  - "Show an alert when the BFF answers with an error"
+  - "Build every element with DOM calls and textContent"
+
+exceptions:
+  - "No browser telemetry"
+  - "Polls instead of a server push"
+
+stack:
+  language: "javascript"
+  runtime: "browser"
+  framework: "none"
+  frontend: "static HTML and one script module"
+  styling: "plain CSS"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "Playwright, axe-core"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  http:
+    servedBy: "partner-bff"
+    calls: ["/api/partner", "/api/summary", "/api/products", "/api/feed"]
