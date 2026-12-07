@@ -112,12 +112,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:17:35Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:17:40Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `5` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 1. The log processor took an options object in SDK 0.302.0 (2026-12-07T20:17:40Z)
+- Complete: P4 (2026-12-07T20:17:40Z)
