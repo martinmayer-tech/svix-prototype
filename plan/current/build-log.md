@@ -92,12 +92,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:29:09Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:32:02Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `173` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: 79 of 79 tests pass in a clean clone. Baseline, consistency, docs, ship docs, prose, and backlog checks clean (2026-12-07T23:32:02Z)
+- Live: 28 experiments, 3 stack tests, and 4 browser tests pass (2026-12-07T23:32:02Z)
+- Complete: P3 (2026-12-07T23:32:02Z)
