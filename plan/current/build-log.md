@@ -106,3 +106,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Checks: clean-clone typecheck and npm test 11 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and workflow YAML all pass (2026-12-07T20:17:16Z)
 - Live: OpenObserve held the core-api trace, request logs, and products_created metric after one create (2026-12-07T20:17:16Z)
 - Complete: P3 (2026-12-07T20:17:16Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:17:35Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
