@@ -3,6 +3,7 @@ import Fastify from "fastify";
 import { metrics } from "@opentelemetry/api";
 import { getJson, UpstreamError } from "./upstream.ts";
 import { summarise, summary, type StoredWebhook } from "./feed.ts";
+import { buildMirror, syncState } from "./mirror.ts";
 
 export interface BffConfig {
   partnerId: string;
@@ -46,6 +47,13 @@ export async function buildApp(config: BffConfig, opts: { logger?: boolean } = {
   app.get("/api/partner", async () => ({ id: config.partnerId, name: config.partnerName }));
   app.get("/api/feed", async () => ({ items: (await webhooks()).map(summarise) }));
   app.get("/api/summary", async () => summary(await webhooks()));
+  app.get("/api/products", async () => {
+    const mirror = buildMirror(await webhooks());
+    const states = await Promise.all(mirror.map((m) => syncState(config.coreApiUrl, m.product, timeoutMs)));
+    const failed = states.filter((s) => s === "unknown").length;
+    if (config.coreApiUrl && failed) upstreamErrors.add(failed, { upstream: "core API" });
+    return { items: mirror.map((m, i) => ({ ...m, sync: states[i] })) };
+  });
 
   return app;
 }
