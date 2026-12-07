@@ -66,9 +66,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:09:52Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:14:10Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `258` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -88,3 +88,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3-bank (code, inline, none, 2026-12-07T23:13:11Z)
 - RED: U4-ci-docs (2026-12-07T23:13:41Z)
 - GREEN: U4-ci-docs (2026-12-07T23:14:08Z)
+- Done: U4-ci-docs (docs, inline, none, 2026-12-07T23:14:10Z)
+- Complete: P2 (2026-12-07T23:14:10Z)
