@@ -6,6 +6,8 @@
 
 | ADR | Title | Status |
 |-----|-------|--------|
+| [ADR-0001](adr/0001-roadmap-svix-partner-webhooks.md) | Eight-feature roadmap for the Svix partner webhooks prototype | accepted |
+| [ADR-0002](adr/0002-platform-choices.md) | Platform choices for the Svix prototype | accepted |
 
 ## Status key
 
