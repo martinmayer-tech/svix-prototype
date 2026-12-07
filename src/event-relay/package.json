@@ -1,0 +1,23 @@
+{
+  "name": "@svix-prototype/event-relay",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./testing": "./tests/fake-svix.ts"
+  },
+  "scripts": {
+    "start": "node --import @svix-prototype/telemetry/register src/main.ts",
+    "test": "node --test 'tests/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@svix-prototype/core-api": "^0.3.0",
+    "@svix-prototype/telemetry": "^0.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "kafkajs": "^2.2.4",
+    "pino": "^10.4.0",
+    "svix": "^2.11.2"
+  }
+}
