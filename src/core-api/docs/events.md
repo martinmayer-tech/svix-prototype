@@ -2,7 +2,7 @@
 title: "Event catalogue: Core API"
 summary: "The product events that core-api publishes, and the webhook payload of each."
 status: "active"
-version: "0.4.0"
+version: "0.5.0"
 ---
 # Event catalogue - Core API
 
@@ -11,6 +11,7 @@ version: "0.4.0"
 - Kafka topic: `core-api.product-events`, keyed by product id, so each product's events stay in order.
 - Schemas: `src/core-api/src/events/schemas.ts`. Svix holds each one as version `1` of its event type.
 - Svix message `eventId`: the event `id`. Svix keeps one message per id.
+- OpenAPI: `/openapi.json` lists each event type under `webhooks`, with its schema.
 
 ## Envelope
 

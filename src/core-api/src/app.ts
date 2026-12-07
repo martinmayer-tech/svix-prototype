@@ -39,7 +39,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
   await app.register(swagger, {
     openapi: {
       openapi: "3.1.0",
-      info: { title: "Core API", version: "0.4.0", description: "The partner-facing API whose changes become webhooks." },
+      info: { title: "Core API", version: "0.5.0", description: "The partner-facing API whose changes become webhooks." },
       tags: [{ name: "products", description: "Products that partners sell" }],
     },
     refResolver: { buildLocalReference: (json, _base, _fragment, i) => String(json.$id ?? `def-${i}`) },
