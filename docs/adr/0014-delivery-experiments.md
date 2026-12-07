@@ -1,7 +1,7 @@
 ---
 title: "ADR 0014: Prove delivery outcomes and the first retries with a planned endpoint"
 summary: "A capture server answers by plan, so experiments prove success rules, retries, the timeout, and recovery within one test run."
-status: "proposed"
+status: "accepted"
 component: "svix-lab"
 version: "0.12.0"
 ---
