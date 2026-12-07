@@ -1,7 +1,7 @@
 ---
 title: "ADR 0013: Prove signatures by hand, with Ed25519, and with the SDK"
 summary: "The lab captures real deliveries and checks each signature three ways: by hand with HMAC, with Ed25519 for asymmetric keys, and with the JS SDK."
-status: "proposed"
+status: "accepted"
 component: "svix-lab"
 version: "0.11.0"
 ---
