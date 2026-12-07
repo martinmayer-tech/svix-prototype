@@ -3,6 +3,7 @@
 import { product } from "../products/schemas.ts";
 import { category } from "../categories/schemas.ts";
 import { customer } from "../customers/schemas.ts";
+import { order, orderStatus } from "../orders/schemas.ts";
 
 // Every resource's events share this topic. The name predates the other resources (ADR-0009).
 export const PRODUCT_EVENTS_TOPIC = "core-api.product-events";
@@ -54,6 +55,7 @@ function deleted(type: string, ids: Record<string, object>, description: string)
 const productData = closed(product);
 const categoryData = closed(category);
 const customerData = closed(customer);
+const orderData = closed(order);
 
 export const eventTypes = {
   "product.created": created("product.created", "product", productData, "A partner-visible product was created. The payload holds the new product."),
@@ -65,6 +67,16 @@ export const eventTypes = {
   "customer.created": created("customer.created", "customer", customerData, "A customer was created. The payload holds the new customer."),
   "customer.updated": updated("customer.updated", "customer", customerData, "A customer changed. The payload holds the customer after the change and the names of the changed fields."),
   "customer.deleted": deleted("customer.deleted", { id: customer.properties.id }, "A customer was deleted. The payload holds its id only."),
+  "order.created": created("order.created", "order", orderData, "A customer placed an order. The payload holds the order with its priced lines."),
+  "order.status_changed": {
+    description: "An order moved one status step. The payload holds the order after the step, and the old and new status.",
+    schema: envelope("order.status_changed", {
+      type: "object",
+      additionalProperties: false,
+      required: ["order", "from", "to"],
+      properties: { order: orderData, from: orderStatus, to: orderStatus },
+    }),
+  },
 } as const;
 
 export type EventType = keyof typeof eventTypes;

@@ -6,6 +6,11 @@ import { start, call } from "./harness.ts";
 const ROUTES: Array<[string, string]> = [
   ["/v1/products", "post"], ["/v1/products", "get"],
   ["/v1/products/{id}", "get"], ["/v1/products/{id}", "patch"], ["/v1/products/{id}", "delete"],
+  ["/v1/categories", "post"], ["/v1/categories", "get"],
+  ["/v1/categories/{id}", "get"], ["/v1/categories/{id}", "patch"], ["/v1/categories/{id}", "delete"],
+  ["/v1/customers", "post"], ["/v1/customers", "get"],
+  ["/v1/customers/{id}", "get"], ["/v1/customers/{id}", "patch"], ["/v1/customers/{id}", "delete"],
+  ["/v1/orders", "post"], ["/v1/orders", "get"], ["/v1/orders/{id}", "get"], ["/v1/orders/{id}/status", "post"],
 ];
 
 test("REQ-002: /openapi.json is OpenAPI 3.1 and lists every route", async (t) => {
@@ -24,6 +29,10 @@ test("REQ-002: /openapi.json is OpenAPI 3.1 and lists every route", async (t) =>
   assert.ok(spec.paths["/v1/products"].post.requestBody, "create has a request body");
   assert.ok(spec.components.schemas.Product, "Product is a named schema");
   assert.ok(spec.components.schemas.Problem, "Problem is a named schema");
+  for (const name of ["Category", "Customer", "Order"]) assert.ok(spec.components.schemas[name], `${name} is a named schema`);
+  assert.deepEqual(spec.tags.map((t: any) => t.name), ["products", "categories", "customers", "orders"]);
+  assert.equal(spec.paths["/v1/orders/{id}"].patch, undefined, "orders have no PATCH");
+  assert.deepEqual(spec.paths["/v1/orders"].get.parameters.map((p: any) => p.name).sort(), ["cursor", "customerId", "limit", "status"]);
   assert.equal(spec.paths["/health"], undefined, "health stays out of the partner spec");
 });
 

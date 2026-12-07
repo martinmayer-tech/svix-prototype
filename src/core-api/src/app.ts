@@ -4,9 +4,11 @@ import Fastify, { type FastifyServerOptions } from "fastify";
 import { productRoutes } from "./products/routes.ts";
 import { categoryRoutes } from "./categories/routes.ts";
 import { customerRoutes } from "./customers/routes.ts";
+import { orderRoutes } from "./orders/routes.ts";
 import { product, problem } from "./products/schemas.ts";
 import { category } from "./categories/schemas.ts";
 import { customer } from "./customers/schemas.ts";
+import { order } from "./orders/schemas.ts";
 import { sendProblem } from "./problem.ts";
 import { ConflictError, RuleError } from "./collection.ts";
 import { newDb } from "./db.ts";
@@ -35,6 +37,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
   app.addSchema(product);
   app.addSchema(category);
   app.addSchema(customer);
+  app.addSchema(order);
   app.addSchema(problem);
 
   app.setErrorHandler((err: { validation?: unknown; statusCode?: number; message: string }, _req, reply) => {
@@ -54,6 +57,7 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
         { name: "products", description: "Products that partners sell" },
         { name: "categories", description: "Groups of products" },
         { name: "customers", description: "People who place orders" },
+        { name: "orders", description: "Orders with priced lines and status steps" },
       ],
     },
     refResolver: { buildLocalReference: (json, _base, _fragment, i) => String(json.$id ?? `def-${i}`) },
@@ -67,5 +71,6 @@ export async function buildApp(opts: FastifyServerOptions = {}, deps: AppDeps = 
   await app.register(productRoutes, { db, emit });
   await app.register(categoryRoutes, { db, emit });
   await app.register(customerRoutes, { db, emit });
+  await app.register(orderRoutes, { db, emit });
   return app;
 }
