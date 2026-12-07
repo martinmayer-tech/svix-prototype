@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-harness (2026-12-07T23:10:09Z)
 - GREEN: U1-harness (2026-12-07T23:10:32Z)
+- Done: U1-harness (code, inline, none, 2026-12-07T23:10:33Z)
