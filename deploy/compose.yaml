@@ -60,6 +60,9 @@ services:
       SVIX_OPENTELEMETRY_SERVICE_NAME: svix-server
     ports:
       - "127.0.0.1:8071:8071"
+    # Partner receivers run on the host. This name reaches the host on Linux, as Docker Desktop does on a Mac.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       svix-db:
         condition: service_healthy
