@@ -4,7 +4,7 @@
 
 ## System Summary
 
-The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API for products, categories, customers, and orders, with an OpenAPI 3.1 spec. `core-api` publishes each change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. Svix delivers signed webhooks to each partner's `partner-receiver`, which checks auth, signature, and payload shape. Partners register their endpoints and auth options in `partner-portal`, a server-rendered website over the Svix API. Each partner also runs `partner-bff`, which reads its receiver, builds a product mirror, and serves `partner-site`. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
+The Svix prototype proves Svix for partner webhooks. `core-api` serves the partner-facing CRUD API for products, categories, customers, and orders, with an OpenAPI 3.1 spec. `core-api` publishes each change to Kafka. `event-relay` sends each event to a self-hosted Svix server for every partner application. Svix delivers signed webhooks to each partner's `partner-receiver`, which checks auth, signature, and payload shape. Partners register their endpoints and auth options in `partner-portal`, a server-rendered website over the Svix API. Each partner also runs `partner-bff`, which reads its receiver, builds a product mirror, and serves `partner-site`. The `svix-lab` component proves Svix behaviour with live experiments, and holds a knowledge base and a quiz bank that cite them. The `telemetry` library sends traces, logs, and metrics to a local OpenObserve. The `ravintio-north-star/` folder holds the RAVINTIO North Star pack, a tooling dependency. Its source lives in the `RAVINTIO/north-star` repo. The pack runs the pipeline and holds no product code.
 
 ## Components
 
@@ -16,6 +16,7 @@ The Svix prototype proves Svix for partner webhooks. `core-api` serves the partn
 | partner-bff | microservice | One partner's BFF: feed, summary, and product mirror with a sync check against core-api, on port 3400 | active |
 | partner-site | web app | One partner's website, served by its BFF, that polls the feed and the mirror | active |
 | partner-portal | web app | Partner sign-in, endpoint registration with auth options, and the event type catalogue on port 3300 | active |
+| svix-lab | library | Live Svix experiments with a cited knowledge base and quiz bank, run by `npm run test:lab` | active |
 | telemetry | library | Starts OpenTelemetry in each service and exports over OTLP HTTP | active |
 | OpenObserve | backend, Docker | Stores traces, logs, and metrics on `127.0.0.1:5080` | active |
 | Kafka | broker, Docker | Topic `core-api.product-events` on `127.0.0.1:9092` | active |
@@ -55,6 +56,7 @@ flowchart LR
 | received webhooks, in memory | partner-receiver | partner-bff |
 | applications, endpoints, event types, messages, attempts | Svix server, in its own Postgres | event-relay, partner-portal |
 | portal sessions, signed cookies | partner-portal | the partner's browser |
+| knowledge base and quiz bank files | svix-lab | the human and the agent |
 | telemetry, `openobserve-data` volume | OpenObserve | the operator |
 
 ## External Dependencies
@@ -82,3 +84,5 @@ flowchart LR
 - ADR-0008: a partner BFF with a product mirror and a static site.
 - ADR-0009: related resources, order status steps, and one event per change.
 - ADR-0010: one journey test, and a guide for the Mac run.
+- ADR-0011: eight features to learn Svix through live experiments.
+- ADR-0012: a lab of live experiments as the source of Svix knowledge.
