@@ -41,6 +41,7 @@
 ## Component Paths
 - src/svix-lab/
 - package.json
+- tsconfig.json
 - package-lock.json
 - .github/workflows/
 - README.md
