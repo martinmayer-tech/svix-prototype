@@ -101,12 +101,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:47:25Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:48:32Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `67` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: clean-clone typecheck and npm test 22 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and workflow YAML all pass (2026-12-07T20:48:32Z)
+- Live: test:stack passed with a 119 ms warm path. OpenObserve traces span core-api and event-relay (2026-12-07T20:48:32Z)
+- Complete: P3 (2026-12-07T20:48:32Z)
