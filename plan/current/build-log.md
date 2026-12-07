@@ -76,3 +76,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-crud (code, 2026-12-07T19:12:23Z)
+- GREEN: U1-crud (code, 2026-12-07T19:12:59Z)
+- Tests run: core-api products.test.ts, 2 pass, 0 fail. tsc --noEmit clean (2026-12-07T19:12:59Z)
+- Done: U1-crud (code, inline, none, 2026-12-07T19:12:59Z)
