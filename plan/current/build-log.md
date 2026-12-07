@@ -96,9 +96,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T23:14:14Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T23:17:31Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `197` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
@@ -106,3 +106,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Deviation: the docs ship check flagged the Mac run guide. It now lists npm run test:lab (2026-12-07T23:16:53Z)
+- Checks: 78 of 78 tests pass in a clean clone. Baseline, consistency, docs, ship docs, prose, and backlog checks clean (2026-12-07T23:17:31Z)
+- Live: 18 experiments, 3 stack tests, and 4 browser tests pass (2026-12-07T23:17:31Z)
+- Complete: P3 (2026-12-07T23:17:31Z)
