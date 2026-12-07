@@ -66,9 +66,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:53:50Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:59:20Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `330` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -87,3 +87,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3-live (code, inline, none, 2026-12-07T20:58:01Z)
 - RED: U4-docs (docs, 2026-12-07T20:58:01Z)
 - U4: the core-api bump to 0.5.0 needs the relay's dependency range, so design.md gained src/event-relay/package.json (2026-12-07T20:58:29Z)
+- GREEN: U4-docs (docs, 2026-12-07T20:59:19Z)
+- Done: U4-docs (docs, inline, none, 2026-12-07T20:59:20Z)
+- Complete: P2 (2026-12-07T20:59:20Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:59:20Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
