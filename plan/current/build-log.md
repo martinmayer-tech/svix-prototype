@@ -96,12 +96,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:59:20Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T21:00:16Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `56` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Checks: clean-clone typecheck and npm test 27 pass, baseline check, consistency, docs, ship docs, backlog, archetype, PR route, prose, and workflow YAML all pass (2026-12-07T21:00:16Z)
+- Live: both stack tests pass. Svix delivered to two receivers and recorded 401 for the wrong token (2026-12-07T21:00:16Z)
+- Complete: P3 (2026-12-07T21:00:16Z)
