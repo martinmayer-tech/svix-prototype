@@ -15,8 +15,8 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 1 | 0000001-core-api-skeleton | Core API skeleton | A TypeScript CRUD API for one resource, with an OpenAPI spec, an in-memory store, and system API tests | shipped | [#29](https://github.com/martinmayer-tech/svix-prototype/pull/29) |
 | 2 | 0000002-observability | Observability | A lightweight local OpenTelemetry backend, and the core API sends it traces, metrics, and logs | shipped | [#30](https://github.com/martinmayer-tech/svix-prototype/pull/30) |
 | 3 | 0000003-kafka-to-svix | Kafka to Svix | The API publishes events to Kafka, and a relay turns each event into a Svix message with its own payload schema | shipped | [#31](https://github.com/martinmayer-tech/svix-prototype/pull/31) |
-| 4 | 0000004-partner-receiver | Partner receiver | A partner webhook API checks the Svix signature and the payload shape of each event type | active | - |
-| 5 | 0000005-partner-portal | Partner portal | A portal website where partners register endpoints, choose event types, and set auth options | planned | - |
+| 4 | 0000004-partner-receiver | Partner receiver | A partner webhook API checks the Svix signature and the payload shape of each event type | shipped | [#32](https://github.com/martinmayer-tech/svix-prototype/pull/32) |
+| 5 | 0000005-partner-portal | Partner portal | A portal website where partners register endpoints, choose event types, and set auth options | active | - |
 | 6 | 0000006-partner-bff-site | Partner BFF and site | A BFF and website for each of two partners that show their received webhooks | planned | - |
 | 7 | 0000007-full-crud-api | Full CRUD API | The partner API grows to several related resources with paging, filters, validation, and one event per change | planned | - |
 | 8 | 0000008-e2e-and-mac-run | End to end and Mac run | Playwright drives the whole flow, and a guide lists what the Mac run must still prove | planned | - |
@@ -33,3 +33,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T20:31:04Z: 0000003-kafka-to-svix set to active (first planned row).
 - 2026-12-07T20:50:58Z: 0000003-kafka-to-svix set to shipped (PR 31 squashed into main).
 - 2026-12-07T20:51:31Z: 0000004-partner-receiver set to active (first planned row).
+- 2026-12-07T21:02:30Z: 0000004-partner-receiver set to shipped (PR 32 squashed into main).
+- 2026-12-07T21:03:54Z: 0000005-partner-portal set to active (first planned row).

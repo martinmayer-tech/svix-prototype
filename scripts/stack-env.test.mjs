@@ -21,7 +21,8 @@ function parse(text) {
   );
 }
 
-const secrets = (env) => [env.ZO_ROOT_USER_PASSWORD, env.SVIX_JWT_SECRET, env.SVIX_API_TOKEN, env.SVIX_DB_PASSWORD, env.O2_AUTH_HEADER];
+const secrets = (env) => [env.ZO_ROOT_USER_PASSWORD, env.SVIX_JWT_SECRET, env.SVIX_API_TOKEN, env.SVIX_DB_PASSWORD, env.O2_AUTH_HEADER,
+  env.PORTAL_SESSION_SECRET, env.PORTAL_PASSWORD_PARTNER_A, env.PORTAL_PASSWORD_PARTNER_B];
 
 test("writes a private env file once and never prints a secret", () => {
   const dir = mkdtempSync(join(tmpdir(), "stack-env-"));
@@ -60,6 +61,17 @@ test("signs a Svix token that the secret verifies", () => {
   assert.equal(claims.iss, "svix-server");
   assert.equal(claims.sub, "org_23rb8YdGqMT0qIzpgGwdXfHirMu");
   assert.ok(claims.exp > Date.now() / 1000 + 3600 * 24 * 365);
+});
+
+test("adds two portal partners with their own passwords and a session secret", () => {
+  const dir = mkdtempSync(join(tmpdir(), "stack-env-"));
+  run(dir);
+  const env = parse(readFileSync(join(dir, ".env.local"), "utf8"));
+  assert.equal(env.PORTAL_PARTNERS, "partner-a:Partner A,partner-b:Partner B");
+  assert.ok(env.PORTAL_PASSWORD_PARTNER_A.length >= 16);
+  assert.ok(env.PORTAL_PASSWORD_PARTNER_B.length >= 16);
+  assert.notEqual(env.PORTAL_PASSWORD_PARTNER_A, env.PORTAL_PASSWORD_PARTNER_B);
+  assert.ok(env.PORTAL_SESSION_SECRET.length >= 32);
 });
 
 test("adds missing keys to an older file and keeps the rest", () => {

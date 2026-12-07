@@ -1,0 +1,44 @@
+# RAVINTIO Component Manifest
+id: "partner-portal"
+name: "Partner Portal"
+feature: "0000005-partner-portal"
+version: "0.6.0"
+status: "active"
+type: "web-app"
+domain: "partner"
+summary: "The website where partners sign in, register webhook endpoints with an auth option, and read each event type's payload shape."
+systemContext: "Partners use the portal in a browser. The portal calls the Svix API with each partner's own application uid (ADR-0007)."
+
+responsibilities:
+  - "Sign partners in from local settings, with a signed session cookie and CSRF tokens"
+  - "Create, list, show, and delete a partner's Svix endpoints"
+  - "Store the endpoint auth option in Svix as custom headers: none, bearer, API key, or basic"
+  - "Show each endpoint's signing secret and its last 20 delivery attempts"
+  - "Show the event type catalogue with each payload schema"
+
+exceptions:
+  - "Partners and passwords come from settings, with no sign-up"
+  - "No secret rotation and no message replay"
+  - "Serves plain HTTP on localhost, so cookies omit the Secure flag"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "fastify"
+  frontend: "server-rendered HTML, no client script"
+  styling: "plain CSS"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test, Playwright, axe-core"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  http:
+    port: 3300
+  svix:
+    via: "svix SDK"
+  otlp:
+    via: "telemetry"

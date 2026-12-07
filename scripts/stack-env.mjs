@@ -41,6 +41,11 @@ const defaults = [
   ["SVIX_DB_PASSWORD", () => randomBytes(16).toString("hex")],
   ["SVIX_JWT_SECRET", () => randomBytes(32).toString("hex")],
   ["SVIX_API_TOKEN", (e) => svixToken(e.SVIX_JWT_SECRET)],
+  // The partner portal's seeded partners, their passwords, and the session key (0000005).
+  ["PORTAL_PARTNERS", () => "partner-a:Partner A,partner-b:Partner B"],
+  ["PORTAL_PASSWORD_PARTNER_A", () => randomBytes(12).toString("base64url")],
+  ["PORTAL_PASSWORD_PARTNER_B", () => randomBytes(12).toString("base64url")],
+  ["PORTAL_SESSION_SECRET", () => randomBytes(32).toString("hex")],
 ];
 
 const added = [];
