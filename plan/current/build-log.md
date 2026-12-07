@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T21:59:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T22:01:03Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `70` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.8.0 to 0.9.0, a minor bump (2026-12-07T22:01:03Z)
 - Probe: no test drives the portal, the API, and the site in one journey. OpenObserve search API answers by service (2026-12-07T22:01:03Z)
 - Self-check: expected behaviour, acceptance check AC-1 to AC-5, and a minor bump to 0.9.0. [source: agent] (2026-12-07T22:01:03Z)
+- Design confirmed: agent (2026-12-07T22:01:03Z)
+- Run speed: standard (2026-12-07T22:01:03Z)
+- Complete: P0 (2026-12-07T22:01:03Z)
