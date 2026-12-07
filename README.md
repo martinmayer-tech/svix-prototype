@@ -13,7 +13,8 @@ This repo holds a Svix prototype that the RAVINTIO North Star pack builds. The h
 3. Run `npm test` for the system API tests.
 4. Run `npm run test:stack` for the whole event path, from the API to partner receivers, for product and order events.
 5. Run `npm run test:e2e` to drive the partner portal, two partner sites, and the whole partner journey in Chromium against the stack.
-6. Run the local checks in the [Mac run guide](docs/mac-run-guide.md). They cover what the cloud run could not prove.
+6. Run `npm run test:lab` to prove each Svix fact in the knowledge base against the live server.
+7. Run the local checks in the [Mac run guide](docs/mac-run-guide.md). They cover what the cloud run could not prove.
 
 ## Guides
 
@@ -25,3 +26,5 @@ This repo holds a Svix prototype that the RAVINTIO North Star pack builds. The h
 - [Partner BFF guide](src/partner-bff/docs/bff-guide.md)
 - [Partner site guide](src/partner-site/docs/site-guide.md)
 - [Mac run guide](docs/mac-run-guide.md)
+- [Svix lab guide](src/svix-lab/docs/lab-guide.md)
+- [Svix knowledge base](src/svix-lab/docs/knowledge/README.md)

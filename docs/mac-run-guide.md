@@ -15,6 +15,7 @@ The cloud session ran every test that a Linux container can run. This guide list
 | The portal, two partner sites, and the whole journey in Chromium | `npm run test:e2e` in CI |
 | Traces from six services in OpenObserve | `tests/e2e/journey.spec.ts`, through the search API |
 | No serious or critical axe finding on any page in the tests | `npm run test:e2e` |
+| Each Svix fact in the knowledge base | `npm run test:lab` in CI |
 
 ## Before you start
 
@@ -32,7 +33,7 @@ The cloud session ran every test that a Linux container can run. This guide list
 
 ### M-2: the automated suites on the Mac
 
-1. Run `npm test`, then `npm run test:stack`, then `npm run test:e2e`.
+1. Run `npm test`, then `npm run test:stack`, then `npm run test:lab`, then `npm run test:e2e`.
 2. Expected: every test passes. Docker Desktop resolves `host.docker.internal` with no extra setting.
 
 ### M-3: a headed browser run

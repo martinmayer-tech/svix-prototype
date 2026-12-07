@@ -1,0 +1,39 @@
+# RAVINTIO Component Manifest
+id: "svix-lab"
+name: "Svix lab"
+feature: "0000009-svix-lab"
+version: "0.1.0"
+status: "active"
+type: "library"
+domain: "learning"
+summary: "Live experiments that prove how the self-hosted Svix server behaves, with a knowledge base and a quiz bank that cite each experiment."
+systemContext: "The lab calls the stack's Svix server and its CLI. It ships no service (ADR-0011, ADR-0012)."
+
+responsibilities:
+  - "Prove each Svix fact with a live experiment titled with an id such as E-007"
+  - "Hold the knowledge base, where each fact cites its experiments"
+  - "Hold the quiz bank, where each answer cites its experiments"
+  - "Check every citation in npm test, with no stack"
+
+exceptions:
+  - "Creates Svix apps under a lab- uid and deletes each one when its test ends"
+  - "Signs lab tokens with SVIX_JWT_SECRET in memory and never prints one"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  upstream:
+    svix: "REST API under /api/v1 on SVIX_SERVER_URL"
+    svixCli: "svix-server through docker compose exec"

@@ -175,6 +175,17 @@ jobs:
       - name: Run the stack tests
         run: docker run --rm --network host -v "$PWD:/w" -w /w node:22 sh -c "npm ci && npm run test:stack"
 
+      # The Svix lab proves each Svix fact live (ADR-0012). Some experiments run the svix-server CLI,
+      # so the container borrows the host Docker CLI, its compose plugin, and the socket.
+      - name: Run the Svix lab
+        run: >-
+          docker run --rm --network host
+          -v /usr/bin/docker:/usr/bin/docker:ro
+          -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro
+          -v /usr/local/lib/docker/cli-plugins:/usr/local/lib/docker/cli-plugins:ro
+          -v /var/run/docker.sock:/var/run/docker.sock
+          -v "$PWD:/w" -w /w node:22 sh -c "npm ci && npm run test:lab"
+
       # The browser tests drive the partner portal and the partner sites in Chromium (ADR-0007, ADR-0008).
       # The image matches the pinned @playwright/test version, so its browsers match too.
       - name: Run the browser tests
