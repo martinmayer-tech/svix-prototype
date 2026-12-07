@@ -49,7 +49,7 @@ test("E-030: 4xx and 5xx answers both fail and get a retry", async (t) => {
 });
 
 test("E-031: Svix does not follow a redirect, and records it as a failure", async (t) => {
-  const { c, send, attempts } = await setup(t, { status: 301, location: "/moved" });
+  const { c, send, attempts } = await setup(t, () => ({ status: 301, location: "/moved" }));
   await send();
   await c.waitFor(1);
   const [a] = await until(async () => (await attempts()).length >= 1 && attempts());
@@ -84,7 +84,7 @@ test("E-033: a success on a retry ends the retries", async (t) => {
 });
 
 test("E-034: a request that hangs fails after 30 s with status code 0", async (t) => {
-  const { c, send, attempts } = await setup(t, { status: 200, delayMs: 45_000 });
+  const { c, send, attempts } = await setup(t, () => ({ status: 200, delayMs: 45_000 }));
   await send();
   await c.waitFor(1);
   const [a] = await until(async () => (await attempts()).length >= 1 && attempts(), 40_000);
