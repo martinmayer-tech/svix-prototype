@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./register": "./src/register.ts"
+    "./register": "./src/register.ts",
+    "./testing": "./src/testing/otlp-receiver.ts"
   },
   "scripts": {
     "test": "node --test 'tests/**/*.test.ts'"
