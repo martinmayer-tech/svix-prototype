@@ -14,3 +14,6 @@ plan/.initiative-ack
 plan/.run-speed
 plan/.orchestrator-loaded
 node_modules/
+
+# Local stack login (0000002). Written by scripts/stack-env.mjs, never committed.
+.env.local
