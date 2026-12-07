@@ -23,7 +23,7 @@ Status takes `planned`, `active`, `shipped`, or `dropped`. The agent picks the f
 | 9 | 0000009-svix-lab | Svix lab | A lab workspace runs live Svix experiments as tests, with a knowledge base and a quiz bank that cites them. First topics: the API surface, auth tokens, and applications | shipped | [#38](https://github.com/martinmayer-tech/svix-prototype/pull/38) |
 | 10 | 0000010-svix-signatures | Svix signatures | Experiments prove the signing scheme by hand, secret rotation, custom secrets, and timestamp checks | shipped | [#39](https://github.com/martinmayer-tech/svix-prototype/pull/39) |
 | 11 | 0000011-svix-delivery | Svix delivery and retries | Experiments prove the retry schedule, attempt states, resend, recover, timeouts, and endpoint failure rules | shipped | [#40](https://github.com/martinmayer-tech/svix-prototype/pull/40) |
-| 12 | 0000012-svix-routing | Svix routing | Experiments prove event types and schemas, filters, channels, tags, idempotency, and payload expunge | planned | - |
+| 12 | 0000012-svix-routing | Svix routing | Experiments prove event types and schemas, filters, channels, tags, idempotency, and payload expunge | active | - |
 | 13 | 0000013-svix-endpoints | Svix endpoint options | Experiments prove headers, rate limits, metadata, disable, stats, send-example, and app portal access | planned | - |
 | 14 | 0000014-svix-server-config | Svix server config | A lab Svix instance proves the server settings: queue and cache types, the SSRF allowlist, operational webhooks, and telemetry | planned | - |
 | 15 | 0000015-svix-bridge | Svix Bridge | Svix Bridge reads Kafka and sends to Svix, compared with the custom relay | planned | - |
@@ -57,3 +57,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-07T23:37:20Z: 0000010-svix-signatures set to shipped (PR 39 squashed into main).
 - 2026-12-07T23:37:21Z: 0000011-svix-delivery set to active (first planned row).
 - 2026-12-07T23:55:37Z: 0000011-svix-delivery set to shipped (PR 40 squashed into main).
+- 2026-12-07T23:55:40Z: 0000012-svix-routing set to active (first planned row).
