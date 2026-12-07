@@ -6,4 +6,4 @@ feature: "none"
 versionPolicy: "explicit"
 
 # The command that P0, P2, and P3 run for the baseline and the full suite.
-baselineCommand: "true"
+baselineCommand: "npm test"

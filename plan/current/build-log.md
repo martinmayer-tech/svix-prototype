@@ -88,3 +88,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3-errors (code, 2026-12-07T19:13:47Z)
 - Tests run: core-api, 5 pass, 0 fail. tsc --noEmit clean (2026-12-07T19:13:47Z)
 - Done: U3-errors (code, inline, none, 2026-12-07T19:13:47Z)
+- RED: U4-harness (code, 2026-12-07T19:13:55Z)
+- GREEN: U4-harness (code, 2026-12-07T19:14:09Z)
+- Tests run: clean clone, npm ci, typecheck, and npm test: 5 pass, 0 fail. CI job app-tests added (2026-12-07T19:14:09Z)
+- Done: U4-harness (code, inline, none, 2026-12-07T19:14:09Z)
