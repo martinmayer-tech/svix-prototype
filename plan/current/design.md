@@ -42,6 +42,7 @@
 ## Component Paths
 - src/partner-receiver/
 - src/core-api/
+- src/event-relay/package.json
 - deploy/
 - tests/
 - package.json
