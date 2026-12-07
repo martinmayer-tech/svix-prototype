@@ -1,7 +1,7 @@
 ---
 title: "ADR 0009: Related resources, order steps, and one event per change"
 summary: "core-api adds categories, customers, and orders on a generic in-memory collection, with link checks, order status steps, and one event per change on the existing topic."
-status: "proposed"
+status: "accepted"
 component: "core-api"
 version: "0.8.0"
 ---
