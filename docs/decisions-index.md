@@ -15,6 +15,7 @@
 | [ADR-0007](adr/0007-partner-portal-design.md) | Server-rendered partner portal over the Svix API | accepted |
 | [ADR-0008](adr/0008-partner-bff-and-site.md) | Partner BFF with a product mirror and a static site | accepted |
 | [ADR-0009](adr/0009-core-api-resources.md) | Related resources, order steps, and one event per change | accepted |
+| [ADR-0010](adr/0010-journey-test-and-mac-run.md) | One journey test, and a guide for the Mac run | proposed |
 
 ## Status key
 
