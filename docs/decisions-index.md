@@ -19,6 +19,7 @@
 | [ADR-0011](adr/0011-roadmap-svix-learning.md) | Eight-feature roadmap to learn Svix through live experiments | accepted |
 | [ADR-0012](adr/0012-svix-lab.md) | A lab of live experiments as the source of Svix knowledge | accepted |
 | [ADR-0013](adr/0013-signature-experiments.md) | Prove signatures by hand, with Ed25519, and with the SDK | accepted |
+| [ADR-0014](adr/0014-delivery-experiments.md) | Prove delivery outcomes and the first retries with a planned endpoint | proposed |
 
 ## Status key
 
