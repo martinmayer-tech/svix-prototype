@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:31:04Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:34:36Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `212` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -36,3 +36,25 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 11 tests, 0 failures in a clean clone (2026-12-07T20:31:37Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds two runs (2026-12-07T20:34:36Z)
+- Version: 0.3.0 to 0.4.0, a minor bump (2026-12-07T20:34:36Z)
+- Probes: Svix took a Node-signed token, Kafka round trip in 3.4 s, Svix exported spans only to a Collector (2026-12-07T20:34:36Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-4, and a minor bump to 0.4.0. [source: agent] (2026-12-07T20:34:36Z)
+- Design confirmed: agent (2026-12-07T20:34:36Z)
+- Run speed: standard (2026-12-07T20:34:36Z)
+- Complete: P0 (2026-12-07T20:34:36Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:34:36Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
