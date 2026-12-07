@@ -11,7 +11,7 @@ This repo holds a Svix prototype that the RAVINTIO North Star pack builds. The h
 1. Run `npm ci`.
 2. Run `npm run stack:up`. It writes a git-ignored `.env.local` with random secrets, then starts OpenObserve, Kafka, Svix, and a Collector.
 3. Run `npm test` for the system API tests.
-4. Run `npm run test:stack` for the whole event path, from the API to partner receivers.
+4. Run `npm run test:stack` for the whole event path, from the API to partner receivers, for product and order events.
 5. Run `npm run test:e2e` to drive the partner portal and two partner sites in Chromium against the stack.
 
 ## Guides

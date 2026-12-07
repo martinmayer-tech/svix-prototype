@@ -2,7 +2,7 @@
 id: "partner-site"
 name: "Partner Site"
 feature: "0000006-partner-bff-site"
-version: "0.7.0"
+version: "0.8.0"
 status: "active"
 type: "web-app"
 domain: "partner"

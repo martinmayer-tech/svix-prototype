@@ -1,86 +1,61 @@
-// /v1/products CRUD routes.
+// /v1/products CRUD routes. The app error handler turns a ConflictError into 409.
 import type {} from "@fastify/swagger";
-import type { FastifyBaseLogger, FastifyInstance } from "fastify";
+import type { FastifyInstance } from "fastify";
 import { metrics } from "@opentelemetry/api";
-import { ProductStore, ConflictError, type ProductInput } from "./store.ts";
-import { productInput, productPatch, idParams, listQuery, productPage } from "./schemas.ts";
-import { encodeCursor, decodeCursor } from "../cursor.ts";
+import type { Db } from "../db.ts";
+import type { Emit } from "../events/emit.ts";
 import { sendProblem } from "../problem.ts";
-import { newEvent, type EventPublisher } from "../events/publisher.ts";
-import type { EventType } from "../events/schemas.ts";
+import { contains, sendPage } from "../lists.ts";
+import { createProduct, updateProduct, type ProductInput } from "./store.ts";
+import { productInput, productPatch, idParams, productQuery, productPage } from "./schemas.ts";
 
 const ref = (id: string) => ({ $ref: `${id}#` });
 const errors = { 400: ref("Problem"), 404: ref("Problem"), 409: ref("Problem") };
+const tags = ["products"];
 
-export async function productRoutes(app: FastifyInstance, opts: { store: ProductStore; publisher: EventPublisher }) {
-  const { store, publisher } = opts;
-  const meter = metrics.getMeter("core-api");
-  const createdCounter = meter.createCounter("products.created", { description: "Products created" });
-  const publishFailed = meter.createCounter("events.publish_failed", { description: "Product events that failed to publish" });
+interface ProductListQuery { limit: number; cursor?: string; status?: string; categoryId?: string; q?: string }
 
-  // Publishes after the store write. A failure goes to the log and a counter, and the call still succeeds (ADR-0005).
-  async function publish(log: FastifyBaseLogger, key: string, type: EventType, data: object) {
-    const event = newEvent(type, data);
-    try {
-      await publisher.publish(key, event);
-    } catch (err) {
-      publishFailed.add(1, { "event.type": type });
-      log.error({ err, eventId: event.id, eventType: type }, "event publish failed");
-    }
-  }
+export async function productRoutes(app: FastifyInstance, opts: { db: Db; emit: Emit }) {
+  const { db, emit } = opts;
+  const createdCounter = metrics.getMeter("core-api").createCounter("products.created", { description: "Products created" });
 
   app.post<{ Body: ProductInput }>("/v1/products", {
-    schema: { tags: ["products"], operationId: "createProduct", body: productInput, response: { 201: ref("Product"), 400: errors[400], 409: errors[409] } },
+    schema: { tags, operationId: "createProduct", body: productInput, response: { 201: ref("Product"), 400: errors[400], 409: errors[409] } },
   }, async (req, reply) => {
-    try {
-      const created = store.create(req.body);
-      createdCounter.add(1);
-      await publish(req.log, created.id, "product.created", { product: created });
-      return reply.code(201).header("location", `/v1/products/${created.id}`).send(created);
-    } catch (err) {
-      if (err instanceof ConflictError) return sendProblem(reply, 409, err.message);
-      throw err;
-    }
+    const created = createProduct(db, req.body);
+    createdCounter.add(1);
+    await emit(req.log, created.id, "product.created", { product: created });
+    return reply.code(201).header("location", `/v1/products/${created.id}`).send(created);
   });
 
-  app.get<{ Querystring: { limit: number; cursor?: string } }>("/v1/products", {
-    schema: { tags: ["products"], operationId: "listProducts", querystring: listQuery, response: { 200: productPage, 400: errors[400] } },
+  app.get<{ Querystring: ProductListQuery }>("/v1/products", {
+    schema: { tags, operationId: "listProducts", querystring: productQuery, response: { 200: productPage, 400: errors[400] } },
   }, async (req, reply) => {
-    const after = req.query.cursor === undefined ? 0 : decodeCursor(req.query.cursor);
-    if (after === null) return sendProblem(reply, 400, "The cursor is not valid.");
-    const page = store.page(req.query.limit, after);
-    return { items: page.items, nextCursor: page.last === null ? null : encodeCursor(page.last) };
+    const { status, categoryId, q } = req.query;
+    return sendPage(reply, db.products, req.query, (p) =>
+      (status === undefined || p.status === status) && (categoryId === undefined || p.categoryId === categoryId) && contains(p.name, q));
   });
 
   app.get<{ Params: { id: string } }>("/v1/products/:id", {
-    schema: { tags: ["products"], operationId: "getProduct", params: idParams, response: { 200: ref("Product"), 404: errors[404] } },
+    schema: { tags, operationId: "getProduct", params: idParams, response: { 200: ref("Product"), 404: errors[404] } },
+  }, async (req, reply) => db.products.get(req.params.id) ?? sendProblem(reply, 404, `No product ${req.params.id}.`));
+
+  app.patch<{ Params: { id: string }; Body: Record<string, unknown> }>("/v1/products/:id", {
+    schema: { tags, operationId: "updateProduct", params: idParams, body: productPatch, response: { 200: ref("Product"), ...errors } },
   }, async (req, reply) => {
-    const found = store.get(req.params.id);
-    return found ?? sendProblem(reply, 404, `No product ${req.params.id}.`);
+    const result = updateProduct(db, req.params.id, req.body);
+    if (!result) return sendProblem(reply, 404, `No product ${req.params.id}.`);
+    if (result.changed.length > 0) await emit(req.log, result.product.id, "product.updated", { product: result.product, changed: result.changed });
+    return result.product;
   });
 
-  app.patch<{ Params: { id: string }; Body: Partial<ProductInput> }>("/v1/products/:id", {
-    schema: { tags: ["products"], operationId: "updateProduct", params: idParams, body: productPatch, response: { 200: ref("Product"), ...errors } },
-  }, async (req, reply) => {
-    try {
-      const before = store.get(req.params.id);
-      const updated = store.update(req.params.id, req.body);
-      if (!before || !updated) return sendProblem(reply, 404, `No product ${req.params.id}.`);
-      const changed = Object.keys(req.body).filter((k) => before[k as keyof ProductInput] !== updated[k as keyof ProductInput]);
-      if (changed.length > 0) await publish(req.log, updated.id, "product.updated", { product: updated, changed });
-      return updated;
-    } catch (err) {
-      if (err instanceof ConflictError) return sendProblem(reply, 409, err.message);
-      throw err;
-    }
-  });
-
+  // Orders copy each line's price, so deleting a product leaves past orders intact.
   app.delete<{ Params: { id: string } }>("/v1/products/:id", {
-    schema: { tags: ["products"], operationId: "deleteProduct", params: idParams, response: { 204: { type: "null" }, 404: errors[404] } },
+    schema: { tags, operationId: "deleteProduct", params: idParams, response: { 204: { type: "null" }, 404: errors[404] } },
   }, async (req, reply) => {
-    const found = store.get(req.params.id);
-    if (!found || !store.delete(found.id)) return sendProblem(reply, 404, `No product ${req.params.id}.`);
-    await publish(req.log, found.id, "product.deleted", { id: found.id, sku: found.sku });
+    const found = db.products.get(req.params.id);
+    if (!found || !db.products.delete(found.id)) return sendProblem(reply, 404, `No product ${req.params.id}.`);
+    await emit(req.log, found.id, "product.deleted", { id: found.id, sku: found.sku });
     return reply.code(204).send();
   });
 }

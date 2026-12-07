@@ -31,8 +31,9 @@ test("REQ-003: start registers each event type with its schema, and a restart up
     assert.equal(svix.eventTypes.get(name).description, def.description);
   }
   await relay.start();
-  assert.equal(svix.calls.filter((c) => c.startsWith("PUT /api/v1/event-type/")).length, 6);
-  assert.equal(svix.eventTypes.size, 3);
+  const n = Object.keys(eventTypes).length;
+  assert.equal(svix.calls.filter((c) => c.startsWith("PUT /api/v1/event-type/")).length, 2 * n);
+  assert.equal(svix.eventTypes.size, n);
 });
 
 test("REQ-003: a valid event reaches each application once, even when delivered twice", async (t) => {

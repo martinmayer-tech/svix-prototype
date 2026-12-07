@@ -2,7 +2,7 @@
 id: "partner-bff"
 name: "Partner BFF"
 feature: "0000006-partner-bff-site"
-version: "0.7.0"
+version: "0.8.0"
 status: "active"
 type: "microservice"
 domain: "partner"
@@ -10,7 +10,7 @@ summary: "One partner's backend for frontend. It reads the partner's receiver, b
 systemContext: "One BFF runs next to each partner receiver. The partner site calls only its own BFF (ADR-0008)."
 
 responsibilities:
-  - "Shape the received webhooks into a feed and a summary for the site"
+  - "Shape the received webhooks of any event type into a feed and a summary for the site"
   - "Build the product mirror in event time order and drop deleted products"
   - "Mark each mirrored product in sync, different, missing, or unknown against core-api"
   - "Serve the partner-site files with a strict Content Security Policy"

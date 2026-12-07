@@ -36,7 +36,11 @@ function price(p) {
 const time = (iso) => (iso ? new Date(iso).toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC") : "Never");
 
 function renderSummary(s) {
-  const cards = [["Webhooks", s.total], ["Created", s.byType["product.created"]], ["Updated", s.byType["product.updated"]], ["Deleted", s.byType["product.deleted"]], ["Last received", time(s.lastReceivedAt)]];
+  const productEvents = ["product.created", "product.updated", "product.deleted"].reduce((n, t) => n + (s.byType[t] ?? 0), 0);
+  const cards = [
+    ["Webhooks", s.total], ["Products created", s.byType["product.created"]], ["Products updated", s.byType["product.updated"]],
+    ["Products deleted", s.byType["product.deleted"]], ["Other events", s.total - productEvents], ["Last received", time(s.lastReceivedAt)],
+  ];
   $("summary").replaceChildren(...cards.map(([label, value]) => {
     const div = document.createElement("div");
     div.append(el("dt", label), el("dd", value));
@@ -57,7 +61,7 @@ function renderProducts(items) {
 
 function renderFeed(items) {
   $("feed").querySelector("tbody").replaceChildren(...items.map((w) =>
-    row([time(w.receivedAt), w.eventType, [w.product.sku, w.product.name].filter(Boolean).join(" "), (w.changed ?? []).join(", "), el("code", w.svixId)])));
+    row([time(w.receivedAt), w.eventType, w.subject?.label ?? "", (w.changed ?? []).join(", "), el("code", w.svixId)])));
   $("feed").hidden = items.length === 0;
   $("feed-empty").hidden = items.length > 0;
   if (seen !== null && items.length > seen) {

@@ -31,12 +31,16 @@ For a second partner, start another receiver and BFF on other ports.
 | Call | Answer |
 |------|--------|
 | `GET /api/partner` | The partner id and name |
-| `GET /api/feed` | The received webhooks, newest first, each with `svixId`, `eventId`, `eventType`, `occurredAt`, `receivedAt`, `product`, and `changed` for updates |
-| `GET /api/summary` | `total`, `byType` counts, and `lastReceivedAt` |
+| `GET /api/feed` | The received webhooks of any event type, newest first, each with `svixId`, `eventId`, `eventType`, `occurredAt`, `receivedAt`, `subject`, `product` for product events, and `changed` for updates |
+| `GET /api/summary` | `total`, `byType` counts for the product types and every other type received, and `lastReceivedAt` |
 | `GET /api/products` | The mirror, sorted by sku. Each item holds `product`, `lastEvent`, and `sync`. |
 | `GET /health` | `{"status":"ok"}` |
 
 If the receiver fails or takes over 2 s, each `/api` call answers 502 with a problem body.
+
+## Subjects
+
+Each feed item has a `subject` with `kind`, `id`, and `label`. The label names the record in a few words, such as a product's sku and name, or an order's step and total. A customer label shows the name only.
 
 ## Product mirror
 
