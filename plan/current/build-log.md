@@ -66,9 +66,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-07T20:35:16Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-07T20:47:25Z` |
+| Wall clock | `12` |
+| Wall clock (s) | `729` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -91,3 +91,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4-path (2026-12-07T20:46:06Z)
 - U4: the SDK lists messages and event types without content unless withContent is true. Warm path 117 ms. Topics now get created only when missing, to drop a false kafkajs error (2026-12-07T20:46:06Z)
 - Done: U4-path (code, inline, none, 2026-12-07T20:46:07Z)
+- RED: U5-docs (docs, 2026-12-07T20:46:49Z)
+- GREEN: U5-docs (docs, 2026-12-07T20:47:24Z)
+- Done: U5-docs (docs, inline, none, 2026-12-07T20:47:25Z)
+- Complete: P2 (2026-12-07T20:47:25Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-07T20:47:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
