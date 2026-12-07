@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-capture (2026-12-07T23:27:04Z)
 - GREEN: U1-capture (2026-12-07T23:27:20Z)
+- Done: U1-capture (code, inline, none, 2026-12-07T23:27:21Z)
