@@ -53,7 +53,10 @@ test("REQ-002: a failed publish still returns the API result", async (t) => {
 
 test("REQ-002: every event type has a distinct schema and the topic name", () => {
   assert.equal(PRODUCT_EVENTS_TOPIC, "core-api.product-events");
-  assert.deepEqual(Object.keys(eventTypes).sort(), ["product.created", "product.deleted", "product.updated"]);
+  assert.deepEqual(Object.keys(eventTypes).sort(), [
+    "category.created", "category.deleted", "category.updated",
+    "product.created", "product.deleted", "product.updated",
+  ]);
   for (const [name, t] of Object.entries(eventTypes)) {
     assert.equal(t.schema.properties.type.const, name);
     assert.ok(t.description.length > 0);

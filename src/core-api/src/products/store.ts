@@ -1,5 +1,8 @@
-// In-memory product store. Data resets on restart (no database, per the north star).
-import { randomBytes } from "node:crypto";
+// Product rules over the shared in-memory collections.
+import { ConflictError, applyPatch, newId } from "../collection.ts";
+import type { Db } from "../db.ts";
+
+export { ConflictError, newId } from "../collection.ts";
 
 export interface ProductInput {
   sku: string;
@@ -8,6 +11,7 @@ export interface ProductInput {
   priceMinor: number;
   currency: string;
   status: "draft" | "active" | "archived";
+  categoryId?: string;
 }
 
 export interface Product extends ProductInput {
@@ -16,66 +20,27 @@ export interface Product extends ProductInput {
   updatedAt: string;
 }
 
-export class ConflictError extends Error {}
-
-const ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz";
-export function newId(prefix: string): string {
-  const bytes = randomBytes(12);
-  let out = "";
-  for (const b of bytes) out += ALPHABET[b % ALPHABET.length];
-  return `${prefix}_${out}`;
+function assertSkuFree(db: Db, sku: string) {
+  if (db.products.find((p) => p.sku === sku)) throw new ConflictError(`A product with sku ${sku} exists.`);
 }
 
-export class ProductStore {
-  #items = new Map<string, Product>();
-  #seq = new Map<string, number>();
-  #next = 1;
+function assertCategory(db: Db, categoryId: string | undefined | null) {
+  if (categoryId && !db.categories.get(categoryId)) throw new ConflictError(`No category ${categoryId}.`);
+}
 
-  create(input: ProductInput): Product {
-    this.#assertSkuFree(input.sku);
-    const now = new Date().toISOString();
-    const product: Product = { id: newId("prd"), ...input, createdAt: now, updatedAt: now };
-    this.#items.set(product.id, product);
-    this.#seq.set(product.id, this.#next++);
-    return product;
-  }
+export function createProduct(db: Db, input: ProductInput): Product {
+  assertSkuFree(db, input.sku);
+  assertCategory(db, input.categoryId);
+  const now = new Date().toISOString();
+  return db.products.insert({ id: newId("prd"), ...input, createdAt: now, updatedAt: now });
+}
 
-  get(id: string): Product | undefined {
-    return this.#items.get(id);
-  }
-
-  update(id: string, changes: Partial<ProductInput>): Product | undefined {
-    const current = this.#items.get(id);
-    if (!current) return undefined;
-    if (changes.sku !== undefined && changes.sku !== current.sku) this.#assertSkuFree(changes.sku);
-    const next: Product = { ...current, ...changes, updatedAt: new Date().toISOString() };
-    this.#items.set(id, next);
-    return next;
-  }
-
-  delete(id: string): boolean {
-    this.#seq.delete(id);
-    return this.#items.delete(id);
-  }
-
-  // Returns up to `limit` products created after position `after`, in creation order.
-  page(limit: number, after = 0): { items: Product[]; last: number | null } {
-    const items: Product[] = [];
-    let last = 0;
-    let more = false;
-    for (const [id, product] of this.#items) {
-      const seq = this.#seq.get(id)!;
-      if (seq <= after) continue;
-      if (items.length === limit) { more = true; break; }
-      items.push(product);
-      last = seq;
-    }
-    return { items, last: more ? last : null };
-  }
-
-  #assertSkuFree(sku: string): void {
-    for (const p of this.#items.values()) {
-      if (p.sku === sku) throw new ConflictError(`A product with sku ${sku} exists.`);
-    }
-  }
+export function updateProduct(db: Db, id: string, changes: Record<string, unknown>): { product: Product; changed: string[] } | undefined {
+  const current = db.products.get(id);
+  if (!current) return undefined;
+  if (typeof changes.sku === "string" && changes.sku !== current.sku) assertSkuFree(db, changes.sku);
+  assertCategory(db, changes.categoryId as string | null | undefined);
+  const { next, changed } = applyPatch(current, changes);
+  if (changed.length === 0) return { product: current, changed };
+  return { product: db.products.replace({ ...next, updatedAt: new Date().toISOString() })!, changed };
 }

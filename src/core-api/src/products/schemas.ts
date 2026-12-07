@@ -1,4 +1,6 @@
 // JSON Schemas for products. Fastify validates with them, and @fastify/swagger publishes them.
+import { listQuery, pageOf, nameQuery } from "../lists.ts";
+
 export const productInput = {
   type: "object",
   additionalProperties: false,
@@ -10,13 +12,19 @@ export const productInput = {
     priceMinor: { type: "integer", minimum: 0, description: "Price in the currency's minor unit" },
     currency: { type: "string", pattern: "^[A-Z]{3}$" },
     status: { type: "string", enum: ["draft", "active", "archived"] },
+    categoryId: { type: "string", pattern: "^cat_[0-9a-z]{12}$", description: "The product's category. Optional." },
   },
 } as const;
 
+// A PATCH body: any field, at least one. `categoryId: null` removes the category.
 export const productPatch = {
   ...productInput,
   required: [],
   minProperties: 1,
+  properties: {
+    ...productInput.properties,
+    categoryId: { type: ["string", "null"], pattern: "^cat_[0-9a-z]{12}$", description: "A category id, or null to remove it" },
+  },
 } as const;
 
 export const product = {
@@ -51,20 +59,10 @@ export const idParams = {
   properties: { id: { type: "string" } },
 } as const;
 
-export const listQuery = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    limit: { type: "integer", minimum: 1, maximum: 100, default: 20 },
-    cursor: { type: "string", description: "Opaque token from nextCursor" },
-  },
-} as const;
+export const productQuery = listQuery({
+  status: { type: "string", enum: ["draft", "active", "archived"] },
+  categoryId: { type: "string" },
+  ...nameQuery,
+});
 
-export const productPage = {
-  type: "object",
-  required: ["items", "nextCursor"],
-  properties: {
-    items: { type: "array", items: { $ref: "Product#" } },
-    nextCursor: { type: ["string", "null"] },
-  },
-} as const;
+export const productPage = pageOf("Product");
