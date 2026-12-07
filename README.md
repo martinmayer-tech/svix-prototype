@@ -5,3 +5,11 @@ This repo holds a Svix prototype that the RAVINTIO North Star pack builds. The h
 - Pack: [ravintio-north-star/](ravintio-north-star/README.md), a tooling dependency. Its source lives in [RAVINTIO/north-star](https://github.com/RAVINTIO/north-star).
 - Architecture: [docs/architecture-overview.md](docs/architecture-overview.md)
 - Decisions: [docs/decisions-index.md](docs/decisions-index.md)
+
+## Run the local stack
+
+1. Run `npm ci`.
+2. Run `npm run stack:up`. It writes a git-ignored `.env.local` with a random login, then starts OpenObserve.
+3. Run `npm test` for the system API tests.
+
+See the [telemetry usage guide](src/telemetry/docs/usage.md) for the settings.

@@ -1,0 +1,39 @@
+# RAVINTIO Component Manifest
+id: "telemetry"
+name: "Telemetry"
+feature: "0000002-observability"
+version: "0.3.0"
+status: "active"
+type: "library"
+domain: "platform"
+summary: "Starts OpenTelemetry in each service and sends traces, metrics, and logs to the local OpenObserve."
+systemContext: "Every service loads it with node --import. It exports over OTLP HTTP with JSON (ADR-0004)."
+
+responsibilities:
+  - "Register the ESM hook and start the Node SDK before the service code loads"
+  - "Export traces, metrics, and logs over OTLP HTTP, set by the standard OTEL_* variables"
+  - "Instrument HTTP, Fastify routes, and Pino logs"
+  - "Offer a fake OTLP receiver for system tests"
+
+exceptions:
+  - "Stores no telemetry itself"
+  - "Turns off with OTEL_SDK_DISABLED=true"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "opentelemetry-js"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "docker-compose"
+  cloud: "none"
+  compute: "none"
+
+interfaces:
+  otlp:
+    protocol: "http/json"
+    endpoint: "OTEL_EXPORTER_OTLP_ENDPOINT"

@@ -1,6 +1,7 @@
 // /v1/products CRUD routes.
 import type {} from "@fastify/swagger";
 import type { FastifyInstance } from "fastify";
+import { metrics } from "@opentelemetry/api";
 import { ProductStore, ConflictError, type ProductInput } from "./store.ts";
 import { productInput, productPatch, idParams, listQuery, productPage } from "./schemas.ts";
 import { encodeCursor, decodeCursor } from "../cursor.ts";
@@ -11,12 +12,14 @@ const errors = { 400: ref("Problem"), 404: ref("Problem"), 409: ref("Problem") }
 
 export async function productRoutes(app: FastifyInstance, opts: { store: ProductStore }) {
   const { store } = opts;
+  const createdCounter = metrics.getMeter("core-api").createCounter("products.created", { description: "Products created" });
 
   app.post<{ Body: ProductInput }>("/v1/products", {
     schema: { tags: ["products"], operationId: "createProduct", body: productInput, response: { 201: ref("Product"), 400: errors[400], 409: errors[409] } },
   }, async (req, reply) => {
     try {
       const created = store.create(req.body);
+      createdCounter.add(1);
       return reply.code(201).header("location", `/v1/products/${created.id}`).send(created);
     } catch (err) {
       if (err instanceof ConflictError) return sendProblem(reply, 409, err.message);

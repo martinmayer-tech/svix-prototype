@@ -1,0 +1,29 @@
+{
+  "name": "@svix-prototype/telemetry",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./register": "./src/register.ts",
+    "./testing": "./src/testing/otlp-receiver.ts"
+  },
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "pino": "^10.4.0"
+  },
+  "dependencies": {
+    "@fastify/otel": "^1.0.2",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.302.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/instrumentation": "^0.302.0",
+    "@opentelemetry/instrumentation-http": "^0.302.0",
+    "@opentelemetry/instrumentation-pino": "^0.72.1",
+    "@opentelemetry/sdk-logs": "^3.1.2",
+    "@opentelemetry/sdk-metrics": "^3.1.2",
+    "@opentelemetry/sdk-node": "^0.302.0"
+  }
+}

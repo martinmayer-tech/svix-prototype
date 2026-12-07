@@ -2,7 +2,7 @@
 id: "core-api"
 name: "Core API"
 feature: "0000001-core-api-skeleton"
-version: "0.2.0"
+version: "0.3.0"
 status: "active"
 type: "microservice"
 domain: "commerce"
@@ -13,6 +13,7 @@ responsibilities:
   - "Serve CRUD for products under /v1/products"
   - "Publish an OpenAPI 3.1 spec at /openapi.json built from the route schemas"
   - "Return RFC 9457 problem details for every error"
+  - "Send traces, logs, and metrics through the telemetry package, with a products.created counter"
 
 exceptions:
   - "Stores nothing outside process memory"
@@ -36,3 +37,5 @@ interfaces:
   http:
     spec: "/openapi.json"
     port: 3000
+  otlp:
+    via: "telemetry"
