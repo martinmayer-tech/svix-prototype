@@ -36,3 +36,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 79 tests, 0 failures in a clean clone (2026-12-07T23:38:40Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds ten runs (2026-12-07T23:38:41Z)
+- Version: 0.11.0 to 0.12.0, a minor bump (2026-12-07T23:38:41Z)
+- Probe: 2xx success, 4xx and 5xx retried, no redirects, 5 s then 5 min retries, 30 s timeout, resend and recover as manual attempts (2026-12-07T23:38:41Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.12.0. [source: agent] (2026-12-07T23:38:41Z)
