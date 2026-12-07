@@ -36,3 +36,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: 71 tests, 0 failures in a clean clone (2026-12-07T23:09:03Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds eight runs (2026-12-07T23:09:09Z)
+- Version: 0.9.0 to 0.10.0, a minor bump (2026-12-07T23:09:09Z)
+- Probe: Svix 1.105.0, API 1.1.1, 27 routes. Token leeway 900 s. iss unchecked. get_if_exists, PUT upsert, and idempotency replay seen live (2026-12-07T23:09:09Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.10.0. [source: agent] (2026-12-07T23:09:09Z)
