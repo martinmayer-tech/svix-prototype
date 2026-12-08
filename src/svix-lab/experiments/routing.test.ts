@@ -138,14 +138,16 @@ test("E-046: a repeated idempotency-key replays the first message, and a repeate
 test("E-047: message lists filter by event type, channel, and time, and with_content=false hides the payload", async (t) => {
   const [a, b] = [await tempType(t), await tempType(t)];
   const app = await tempApp(t);
-  await post(app.id, { eventType: a, payload: { t: "a" } });
-  await post(app.id, { eventType: b, payload: { t: "b" }, channels: ["blue"] });
+  const ida = (await post(app.id, { eventType: a, payload: { t: "a" } })).body.id as string;
+  const idb = (await post(app.id, { eventType: b, payload: { t: "b" }, channels: ["blue"] })).body.id as string;
   const list = async (q: string) => (await svix(`/app/${app.id}/msg?${q}`)).body.data.map((m: { payload: { t?: string } }) => m.payload.t ?? "{}");
-  assert.deepEqual(await list(""), ["b", "a"], "newest first");
+  // Lists sort by KSUID id, newest first. Two messages sent in one second keep no fixed order.
+  const byId = idb > ida ? ["b", "a"] : ["a", "b"];
+  assert.deepEqual(await list(""), byId, "the highest id first");
   assert.deepEqual(await list(`event_types=${a}`), ["a"]);
   assert.deepEqual(await list("channel=blue"), ["b"]);
   const later = encodeURIComponent(new Date(Date.now() + 2000).toISOString());
-  assert.deepEqual([await list(`after=${later}`), await list(`before=${later}`)], [[], ["b", "a"]]);
+  assert.deepEqual([await list(`after=${later}`), await list(`before=${later}`)], [[], byId]);
   assert.deepEqual(await list("with_content=false"), ["{}", "{}"]);
   const hidden = (await post(app.id, { eventType: a, payload: { t: "kept" } }, {})).body;
   const lean = await svix(`/app/${app.id}/msg?with_content=false`, { method: "POST", body: { eventType: a, payload: { t: "lean" } } });
