@@ -25,3 +25,4 @@ The facts hold for `svix/svix-server:v1.105.0`, the open-source server. Svix Clo
 | Signatures, secrets, and rotation | [signatures.md](signatures.md) |
 | Delivery, retries, and recovery | [delivery.md](delivery.md) |
 | Event types, filters, channels, and content | [routing.md](routing.md) |
+| Endpoint options and portal access | [endpoints.md](endpoints.md) |

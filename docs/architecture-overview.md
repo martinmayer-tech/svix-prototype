@@ -89,3 +89,4 @@ flowchart LR
 - ADR-0013: signatures proved by hand, with Ed25519, and with the SDK.
 - ADR-0014: delivery proved with a capture server that answers by plan.
 - ADR-0015: routing proved with throwaway event types and a control endpoint.
+- ADR-0016: endpoint options and portal scope proved with tokens kept in memory.

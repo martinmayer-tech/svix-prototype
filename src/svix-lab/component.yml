@@ -1,8 +1,8 @@
 # RAVINTIO Component Manifest
 id: "svix-lab"
 name: "Svix lab"
-feature: "0000012-svix-routing"
-version: "0.4.0"
+feature: "0000013-svix-endpoints"
+version: "0.5.0"
 status: "active"
 type: "library"
 domain: "learning"

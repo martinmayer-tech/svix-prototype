@@ -694,5 +694,145 @@
     "cites": [
       "E-051"
     ]
+  },
+  {
+    "id": "Q-070",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "Which URL schemes does Svix accept for an endpoint?",
+    "answer": "Only http and https. Any other scheme gets 422.",
+    "cites": [
+      "E-052"
+    ]
+  },
+  {
+    "id": "Q-071",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "What does a new endpoint start with for `version`, `disabled`, and `description`?",
+    "answer": "`version` 1, `disabled` false, and an empty description.",
+    "cites": [
+      "E-052"
+    ]
+  },
+  {
+    "id": "Q-072",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "How do you make Svix send a partner's own auth header with each webhook?",
+    "answer": "Set it with `PUT .../endpoint/{id}/headers`, such as `Authorization`. Svix adds it to each delivery.",
+    "cites": [
+      "E-053"
+    ]
+  },
+  {
+    "id": "Q-073",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "What does `GET .../endpoint/{id}/headers` show for an `Authorization` header?",
+    "answer": "It hides the value and names the header in `sensitive`. Svix still sends it.",
+    "cites": [
+      "E-053"
+    ]
+  },
+  {
+    "id": "Q-074",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "Which custom headers does Svix refuse?",
+    "answer": "Any header with the `svix-` prefix, `Content-Type`, and `User-Agent`. Each gets 422.",
+    "cites": [
+      "E-054"
+    ]
+  },
+  {
+    "id": "Q-075",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "How do you remove one custom header without resetting the rest?",
+    "answer": "`PATCH .../headers` with that header set to `null`.",
+    "cites": [
+      "E-055"
+    ]
+  },
+  {
+    "id": "Q-076",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "Does Svix send the messages a disabled endpoint missed once you enable it again?",
+    "answer": "No. Use `recover` or `resend` for those messages.",
+    "cites": [
+      "E-056"
+    ]
+  },
+  {
+    "id": "Q-077",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "Does the OSS server 1.105.0 space deliveries by `throttleRate`?",
+    "answer": "No. It stores the rate and mirrors it as `rateLimit`, but five messages at a rate of 1 arrived within 1 s.",
+    "cites": [
+      "E-057"
+    ]
+  },
+  {
+    "id": "Q-078",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "What does `PUT` on an endpoint do to its description, uid, metadata, and custom headers?",
+    "answer": "It clears the description, uid, metadata, and channels unless named. It keeps the custom headers.",
+    "cites": [
+      "E-058"
+    ]
+  },
+  {
+    "id": "Q-079",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "What does `send-example` need, and what does the receiver get?",
+    "answer": "An event type whose schema has `examples`. The receiver gets the first example. Without examples, it gets 400 `invalid_scheme`.",
+    "cites": [
+      "E-059"
+    ]
+  },
+  {
+    "id": "Q-080",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "What URL does the OSS server return from app portal access, and why?",
+    "answer": "`https://docs.svix.com/app-portal/oss`, because the OSS server has no hosted portal.",
+    "cites": [
+      "E-060"
+    ]
+  },
+  {
+    "id": "Q-081",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "What does an app portal token hold, and how long does it last?",
+    "answer": "A JWT with `sub` set to the app id, plus `iat`, `nbf`, `exp`, `iss`, and `org`. It lasts 672 h, which is 28 days.",
+    "cites": [
+      "E-060"
+    ]
+  },
+  {
+    "id": "Q-082",
+    "topic": "endpoints",
+    "level": "core",
+    "question": "What can a portal token do, and what does it get on the app list or another app?",
+    "answer": "It reads its own app, lists and creates its endpoints, and reads event types. It gets 403 on the app list and 404 on another app.",
+    "cites": [
+      "E-061"
+    ]
+  },
+  {
+    "id": "Q-083",
+    "topic": "endpoints",
+    "level": "expert",
+    "question": "Can you revoke a portal token with `/auth/logout` on the OSS server?",
+    "answer": "No. Logout answers 501 `not_implemented`, and the token keeps working until it expires.",
+    "cites": [
+      "E-062"
+    ]
   }
 ]
