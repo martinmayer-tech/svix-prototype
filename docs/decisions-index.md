@@ -21,7 +21,7 @@
 | [ADR-0013](adr/0013-signature-experiments.md) | Prove signatures by hand, with Ed25519, and with the SDK | accepted |
 | [ADR-0014](adr/0014-delivery-experiments.md) | Prove delivery outcomes and the first retries with a planned endpoint | accepted |
 | [ADR-0015](adr/0015-routing-experiments.md) | Prove routing with throwaway event types and a control endpoint | accepted |
-| [ADR-0016](adr/0016-endpoint-experiments.md) | Prove endpoint options and portal scope with tokens kept in memory | proposed |
+| [ADR-0016](adr/0016-endpoint-experiments.md) | Prove endpoint options and portal scope with tokens kept in memory | accepted |
 
 ## Status key
 

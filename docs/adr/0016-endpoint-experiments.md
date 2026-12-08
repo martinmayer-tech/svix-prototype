@@ -1,7 +1,7 @@
 ---
 title: "ADR 0016: Prove endpoint options and portal scope with tokens kept in memory"
 summary: "Experiments prove each endpoint option on live deliveries, and test a portal token by its answers only."
-status: "proposed"
+status: "accepted"
 component: "svix-lab"
 version: "0.14.0"
 ---
