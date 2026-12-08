@@ -42,7 +42,7 @@ test("req-010-housekeeping: setup writes a prose-clean feature-structure.md", (t
 test("req-009-pack-tests: baseline-command prints the pack suite command", () => {
   const r = runScript("scripts/baseline-command.mjs", [], { cwd: ROOT });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(r.stdout.trim(), "node --test 'ravintio-north-star/tests/*.test.mjs'");
+  assert.equal(r.stdout.trim(), "node --test --test-reporter=tap 'ravintio-north-star/tests/*.test.mjs'");
 });
 
 test("req-010-housekeeping: product template describes the no-suite result", () => {
@@ -58,10 +58,10 @@ test("req-001-local-copy: P0 gate names .claude/, P2 copies pack edits, P3 diffs
   const para = rule.slice(0, rule.indexOf("\n\n", rule.indexOf("-->")));
   assert.match(para, /`\.claude\/`/);
   assert.doesNotMatch(para, /The two trees hold the same files/);
-  const impl = readFileSync(join(PACK, "skills/ravintio-implement/SKILL.md"), "utf8");
+  const impl = readFileSync(join(PACK, "skills/ravintio-implement/references/implement-pack-edits.md"), "utf8");
   assert.match(impl, /<!-- rule: implement-local-copy -->/);
   assert.match(impl, /same path under `\.claude\/`/);
-  const p3 = readFileSync(join(PACK, "skills/ravintio-validate-and-accept/SKILL.md"), "utf8");
+  const p3 = readFileSync(join(PACK, "skills/ravintio-validate-and-accept/references/validate-pack-edits.md"), "utf8");
   assert.match(p3, /<!-- rule: p3-local-copy-diff -->/);
   assert.match(p3, /diff -rq ravintio-north-star\/skills \.claude\/skills/);
 });

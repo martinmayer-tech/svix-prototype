@@ -7,7 +7,7 @@
 Conventions for every downstream phase:
 
 - <!-- rule: phase-build-log-first --> **Build log first:** run `node ravintio-north-star/scripts/build-log-phase.mjs open {n} --skills {skills}` before any phase work (Hard Limit 9). It writes the `### P<n>: {Phase Name}` block and refuses while another block is open. Add a log line with `build-log-phase.mjs line {text}`.
-- <!-- rule: phase-load-skill --> **Load the phase skill before acting.** Read it in full first.
+- <!-- rule: phase-load-skill --> **Load the phase skill before acting.** Read it in full first. Load it in the same response as the `open` command, because the skill load needs no output from that command.
 - <!-- rule: phase-commit-artifacts --> **Commit** all new artifacts before the phase ends.
 - <!-- rule: phase-push-cadence --> **Push cadence:** push the feature branch at each phase end. A failed push is an exception stop (see Exception Stops).
 - <!-- rule: phase-skills-inbox --> **Skills inbox:** re-check at each transition.

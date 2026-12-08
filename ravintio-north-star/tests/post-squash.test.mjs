@@ -16,8 +16,8 @@ const CLOSED = "2026-12-06T04:16:53Z";
 const ARCHIVE = `plan/_archive/${FID}-2026-12-06`;
 const CHANGELOG = `plan/changelog/${FID}-2026-12-06.md`;
 
-// A build log with an open P4 close: the archived 0000029 log, less its post-squash lines.
-const LOG = readFileSync(join(PACK, "..", ARCHIVE, "build-log.md"), "utf8")
+// A build log with an open P4 close: the 0000029 fixture log, less its post-squash lines.
+const LOG = readFileSync(join(PACK, "tests/fixtures/0000029-build-log.md"), "utf8")
   .split("\n").filter((l) => !/^- (P4 closed|CI duration|Merged):/.test(l)).join("\n");
 
 function fixture(rowStatus = "active") {

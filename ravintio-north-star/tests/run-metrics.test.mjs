@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { PACK, runScript, tempDir } from "./helpers.mjs";
 
 const ROOT = join(PACK, "..");
-const SAMPLE = join(ROOT, "plan/_archive/0000014-pack-housekeeping-2026-12-06/build-log.md");
+const SAMPLE = join(PACK, "tests/fixtures/0000014-build-log.md");
 
 const field = (text, block, name) => {
   const body = text.slice(text.indexOf(block));
@@ -42,15 +42,11 @@ test("req-001-p4-close: an end before the P4 start exits 2 and changes nothing",
   assert.equal(readFileSync(log, "utf8"), before);
 });
 
-test("req-001-p4-close: Step 5 runs the close script with the merge time", () => {
+test("req-001-p4-close: Step 5 runs the post-squash script, which closes P4", () => {
   const t = readFileSync(join(PACK, "skills/ravintio-north-star/SKILL.md"), "utf8");
   const step5 = t.slice(t.indexOf("### Step 5"), t.indexOf("### Step 6"));
-  assert.match(step5, /build-log-close\.mjs/);
-  // A command that names merged_at trips merge-guard, so Step 5 reads closed_at.
-  assert.match(step5, /`closed_at`/);
+  assert.match(step5, /post-squash\.mjs/);
   assert.doesNotMatch(step5, /`merged_at`/);
-  const ship = readFileSync(join(PACK, "skills/ravintio-ship/SKILL.md"), "utf8");
-  assert.match(ship, /provisional/);
 });
 
 function dispatch(t, lines) {
