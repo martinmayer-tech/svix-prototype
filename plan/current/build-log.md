@@ -66,9 +66,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:00:24Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:03:00Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `156` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -81,3 +81,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U2-knowledge (2026-12-08T00:01:32Z)
 - GREEN: U2-knowledge (2026-12-08T00:02:59Z)
 - Deviation: the experiments prove a missing delivery against an unfiltered control endpoint, not a sentinel message. ADR-0015, the design, and the risk register now say so (2026-12-08T00:02:59Z)
+- Done: U2-knowledge (docs, inline, none, 2026-12-08T00:03:00Z)
+- Complete: P2 (2026-12-08T00:03:00Z)
