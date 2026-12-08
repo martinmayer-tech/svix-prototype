@@ -101,3 +101,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Checks: 80 of 80 tests pass in a clean clone. Baseline, consistency, docs, ship docs, prose, and backlog checks clean (2026-12-08T00:17:35Z)
 - Live: 51 experiments, 3 stack tests, and 4 browser tests pass, after a Docker daemon restart (2026-12-08T00:17:35Z)
 - Complete: P3 (2026-12-08T00:17:35Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-08T00:17:35Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
