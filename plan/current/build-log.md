@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-08T00:23:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-08T00:25:13Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `127` |
 | Model tier | primary |
 | Skills loaded | ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -40,3 +40,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: 0.13.0 to 0.14.0, a minor bump (2026-12-08T00:25:12Z)
 - Probe: custom and forbidden headers, disable without backfill, no throttle spacing, send-example needs schema examples, and a portal token scoped to one app (2026-12-08T00:25:12Z)
 - Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.14.0. [source: agent] (2026-12-08T00:25:12Z)
+- Design confirmed: agent (2026-12-08T00:25:13Z)
+- Run speed: standard (2026-12-08T00:25:13Z)
+- Complete: P0 (2026-12-08T00:25:13Z)
