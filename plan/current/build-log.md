@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - RED: U1-routing (2026-12-08T00:00:24Z)
 - GREEN: U1-routing (2026-12-08T00:01:30Z)
+- Done: U1-routing (code, inline, none, 2026-12-08T00:01:31Z)
