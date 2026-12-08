@@ -56,10 +56,14 @@ test("req-001-merged-skip: a log with no Merged: line keeps check 13", (t) => {
   assert.doesNotMatch(r.stdout, /skipped/);
 });
 
+// The fixture logs always run. Archived logs join them once the repo ships a feature.
 test("req-001-merged-skip: every archived log passes the check", () => {
+  const fixtures = join(PACK, "tests/fixtures");
   const archive = join(ROOT, "plan/_archive");
-  const logs = readdirSync(archive).map((d) => join(archive, d, "build-log.md")).filter((f) => existsSync(f));
-  assert.ok(logs.length > 0, "the repo has archived logs");
+  const archived = existsSync(archive) ? readdirSync(archive).map((d) => join(archive, d, "build-log.md")) : [];
+  const logs = [...readdirSync(fixtures).filter((f) => f.endsWith("build-log.md")).map((f) => join(fixtures, f)), ...archived]
+    .filter((f) => existsSync(f));
+  assert.ok(logs.length > 0, "the check has logs to read");
   for (const log of logs) {
     const r = runScript("scripts/build-log-check.mjs", [log]);
     assert.equal(r.status, 0, `${log}\n${r.stdout}`);

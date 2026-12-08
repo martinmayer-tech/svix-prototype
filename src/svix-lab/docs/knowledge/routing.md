@@ -48,7 +48,8 @@ Svix server 1.105.0, the open-source server.
 
 ## Lists and content
 
-- Message lists sort newest first. They filter by `event_types`, `channel`, `before`, and `after`. [E-047]
+- Message lists sort by id, highest first. They filter by `event_types`, `channel`, `before`, and `after`. [E-047]
+- A message id is a KSUID that holds only the creation second. Two messages sent in one second can list in either order. [E-047, E-017]
 - `with_content=false` returns `{}` as the payload on a list, a get, or a create. Svix still stores the payload. [E-047]
 - The payload must be a JSON object. An array or a string gets 422. [E-048]
 - `payloadRetentionPeriod` takes 5 to 90 days. Values outside that range get 422. [E-048]

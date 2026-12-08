@@ -85,7 +85,7 @@ scope:
     - "Standards, templates, and schemas, read by full path from ravintio-north-star/"
     - "Templates for the north star, the roadmap, and the final report"
     - "Archetypes: archetypes/ catalogue and protected.json, scripts/archetype.mjs, scripts/resolve-override.mjs, scripts/archetype-gates.mjs"
-    - "Scripts: baseline-command, baseline-failures, branch-reset, build-log-check, build-log-close, build-log-mark, check-attribution, check-pr-into-main, ci-wait, clean-clone-test, consistency-check, docs-check, github-settings, hook-check, install-lifecycle, post-squash, product-version, prose-check, reserve-id, resume-detect, version-files, workflow-metrics, writing-style, backlog-index"
+    - "Scripts: baseline-command, baseline-failures, branch-reset, build-log-check, build-log-close, build-log-mark, check-attribution, check-pr-into-main, ci-wait, clean-clone-test, consistency-check, docs-check, github-settings, hook-check, install-lifecycle, post-squash, product-version, prose-check, reserve-id, resume-detect, token-meter, version-files, workflow-metrics, writing-style, backlog-index"
     - "Tests: tests/*.test.mjs on node:test"
     - "setup.sh and setup.ps1 for Claude Code registration"
   outOfScope:

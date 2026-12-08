@@ -23,7 +23,7 @@ Svix server 1.105.0, with the default retry schedule.
 
 ## Attempt records
 
-- `GET .../attempt/endpoint/{endpoint_id}` lists attempts newest first. `GET .../attempt/msg/{msg_id}` lists the same attempts by message. [E-035, E-033]
+- `GET .../attempt/endpoint/{endpoint_id}` lists attempts by id, highest first. Attempts made in one second can list in either order. `GET .../attempt/msg/{msg_id}` lists the same attempts by message. [E-035, E-033]
 - An attempt holds `id`, `msgId`, `endpointId`, `url`, `status`, `statusText`, `response`, `responseStatusCode`, `responseDurationMs`, `timestamp`, and `triggerType`. [E-035]
 - Attempt ids start `atmpt_`. [E-035]
 - `response` holds the receiver's answer body, such as `lab answer 503`. [E-035]

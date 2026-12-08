@@ -113,7 +113,9 @@ test("E-036: resend answers 202, adds a manual attempt, and keeps the svix-id", 
   const [again] = (await c.waitFor(2)).slice(1);
   assert.equal(again.headers["svix-id"], msg.id);
   const list = await until(async () => (await attempts()).length >= 2 && attempts());
-  assert.deepEqual(list.map((a) => [a.status, a.triggerType]), [[0, 1], [0, 0]]);
+  // The manual attempt (triggerType 1) is newer, but both can share one KSUID second, so check the set and the id order.
+  assert.deepEqual(list.map((a) => [a.status, a.triggerType]).sort(), [[0, 0], [0, 1]]);
+  assert.deepEqual(list.map((a) => a.id), list.map((a) => a.id as string).sort().reverse(), "the list sorts by id, highest first");
 });
 
 test("E-037: recover resends each failed message since a time as manual attempts, through a background task", async (t) => {
