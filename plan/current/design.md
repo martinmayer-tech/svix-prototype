@@ -54,7 +54,7 @@
 
 ## Risks
 - Event types pile up in the shared org. Likelihood medium, impact low. Mitigation: each test expunges its types.
-- A delivery check flakes on timing. Likelihood low, impact low. Mitigation: wait for a sentinel message before counting.
+- A delivery check flakes on timing. Likelihood low, impact low. Mitigation: wait until an unfiltered control endpoint has every message before counting.
 
 ## Dependencies
 - Upstream: 0000011 capture server and harness.

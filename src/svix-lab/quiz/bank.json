@@ -543,5 +543,156 @@
     "cites": [
       "E-039"
     ]
+  },
+  {
+    "id": "Q-055",
+    "topic": "routing",
+    "level": "core",
+    "question": "What does Svix require to create an event type, and what answers a duplicate name?",
+    "answer": "A `name` that matches `[a-zA-Z0-9-_.]` and a `description`. A duplicate gets 409 `event_type_exists`.",
+    "cites": [
+      "E-040"
+    ]
+  },
+  {
+    "id": "Q-056",
+    "topic": "routing",
+    "level": "expert",
+    "question": "What does `PUT /event-type/{name}` do when the name does not exist?",
+    "answer": "It creates the type and answers 201.",
+    "cites": [
+      "E-041"
+    ]
+  },
+  {
+    "id": "Q-057",
+    "topic": "routing",
+    "level": "expert",
+    "question": "Does the OSS Svix server reject a payload that breaks the event type's JSON schema?",
+    "answer": "No. It stores the schema but accepts the payload with 202. It also accepts an event type that does not exist.",
+    "cites": [
+      "E-042"
+    ]
+  },
+  {
+    "id": "Q-058",
+    "topic": "routing",
+    "level": "core",
+    "question": "Which messages does an endpoint with an `eventTypes` filter receive?",
+    "answer": "Only messages of the listed types. An endpoint without the filter receives every message.",
+    "cites": [
+      "E-043"
+    ]
+  },
+  {
+    "id": "Q-059",
+    "topic": "routing",
+    "level": "expert",
+    "question": "What happens when an endpoint filter names an event type that does not exist, or an archived one?",
+    "answer": "Svix answers 422 `The following event types don't exist`.",
+    "cites": [
+      "E-043",
+      "E-050"
+    ]
+  },
+  {
+    "id": "Q-060",
+    "topic": "routing",
+    "level": "core",
+    "question": "Which messages reach an endpoint that sets `channels`?",
+    "answer": "Only messages that share at least one channel with it. A message without channels skips it.",
+    "cites": [
+      "E-044"
+    ]
+  },
+  {
+    "id": "Q-061",
+    "topic": "routing",
+    "level": "core",
+    "question": "How many channels can a message carry, and how many can an endpoint filter on?",
+    "answer": "A message takes up to 5. An endpoint takes up to 10.",
+    "cites": [
+      "E-044"
+    ]
+  },
+  {
+    "id": "Q-062",
+    "topic": "routing",
+    "level": "expert",
+    "question": "How do you see which endpoints a message routes to?",
+    "answer": "`GET /app/{app_id}/msg/{msg_id}/endpoint` lists only the endpoints the message reaches.",
+    "cites": [
+      "E-045"
+    ]
+  },
+  {
+    "id": "Q-063",
+    "topic": "routing",
+    "level": "core",
+    "question": "A sender retries a message with the same `idempotency-key`. What does Svix return?",
+    "answer": "The first message, with its id and its first payload.",
+    "cites": [
+      "E-046"
+    ]
+  },
+  {
+    "id": "Q-064",
+    "topic": "routing",
+    "level": "expert",
+    "question": "What happens when two messages in one app share an `eventId`?",
+    "answer": "The second gets 409 `conflict`. `GET /msg/{eventId}` returns the first.",
+    "cites": [
+      "E-046"
+    ]
+  },
+  {
+    "id": "Q-065",
+    "topic": "routing",
+    "level": "core",
+    "question": "What does `with_content=false` change on a message call?",
+    "answer": "The answer shows `{}` as the payload. Svix still stores the payload.",
+    "cites": [
+      "E-047"
+    ]
+  },
+  {
+    "id": "Q-066",
+    "topic": "routing",
+    "level": "expert",
+    "question": "Which payload shapes and retention periods does Svix accept on a message?",
+    "answer": "Only a JSON object. `payloadRetentionPeriod` takes 5 to 90 days, and other values get 422.",
+    "cites": [
+      "E-048"
+    ]
+  },
+  {
+    "id": "Q-067",
+    "topic": "routing",
+    "level": "expert",
+    "question": "How do you remove a delivered payload, and what does Svix show after?",
+    "answer": "`DELETE /msg/{msg_id}/content` answers 204, and the payload reads `{\"expired\":true}`. Deleting attempt content makes `response` read `EXPUNGED`.",
+    "cites": [
+      "E-049"
+    ]
+  },
+  {
+    "id": "Q-068",
+    "topic": "routing",
+    "level": "expert",
+    "question": "What does `DELETE /event-type/{name}` do, and how do you remove a type for good?",
+    "answer": "It archives the type, which hides it from lists without `include_archived`. `?expunge=true` removes it, and `GET` then answers 404.",
+    "cites": [
+      "E-050"
+    ]
+  },
+  {
+    "id": "Q-069",
+    "topic": "routing",
+    "level": "expert",
+    "question": "How can one call send a message and create the app it belongs to?",
+    "answer": "Post the message with an `application` body to the new app's uid. Without it, a missing app gets 404.",
+    "cites": [
+      "E-051"
+    ]
   }
 ]

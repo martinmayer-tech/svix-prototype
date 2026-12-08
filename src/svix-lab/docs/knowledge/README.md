@@ -14,7 +14,7 @@ Each fact here comes from a live experiment on the self-hosted Svix server in th
 
 ## Scope
 
-The facts hold for `svix/svix-server:v1.105.0`, the open-source server. Svix Cloud offers more, such as transformations and the hosted app portal. A fact about Svix Cloud enters this base only with an experiment that proves it.
+The facts hold for `svix/svix-server:v1.105.0`, the open-source server. Svix Cloud offers more, such as transformations and the hosted app portal. A fact about Svix Cloud enters this base only with an experiment that proves it. The OSS spec has no message `tags` field, so the base holds no tag facts.
 
 ## Topics
 
@@ -24,3 +24,4 @@ The facts hold for `svix/svix-server:v1.105.0`, the open-source server. Svix Clo
 | Applications | [applications.md](applications.md) |
 | Signatures, secrets, and rotation | [signatures.md](signatures.md) |
 | Delivery, retries, and recovery | [delivery.md](delivery.md) |
+| Event types, filters, channels, and content | [routing.md](routing.md) |

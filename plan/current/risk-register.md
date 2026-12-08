@@ -16,4 +16,4 @@ version: "0.13.0"
 | ID | Category | Description | Likelihood | Impact | Mitigation | Status |
 |----|----------|------------|------------|--------|-----------|--------|
 | R-001 | operational | Event types pile up in the shared org | medium | low | Each test expunges its types | open |
-| R-002 | operational | A delivery check flakes on timing | low | low | Wait for a sentinel message before counting | open |
+| R-002 | operational | A delivery check flakes on timing | low | low | Wait until an unfiltered control endpoint has every message | open |

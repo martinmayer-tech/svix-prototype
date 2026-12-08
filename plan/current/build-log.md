@@ -78,3 +78,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1-routing (2026-12-08T00:00:24Z)
 - GREEN: U1-routing (2026-12-08T00:01:30Z)
 - Done: U1-routing (code, inline, none, 2026-12-08T00:01:31Z)
+- RED: U2-knowledge (2026-12-08T00:01:32Z)
+- GREEN: U2-knowledge (2026-12-08T00:02:59Z)
+- Deviation: the experiments prove a missing delivery against an unfiltered control endpoint, not a sentinel message. ADR-0015, the design, and the risk register now say so (2026-12-08T00:02:59Z)
