@@ -75,3 +75,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1-endpoints (2026-12-08T00:25:46Z)
+- GREEN: U1-endpoints (2026-12-08T00:26:35Z)
+- Self-correction: E-058 expected an undefined uid after PUT. The endpoint answers null (2026-12-08T00:26:35Z)
