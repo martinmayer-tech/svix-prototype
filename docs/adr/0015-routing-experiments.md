@@ -1,7 +1,7 @@
 ---
 title: "ADR 0015: Prove routing with throwaway event types and a control endpoint"
 summary: "Each routing experiment makes its own event types, proves a missing delivery against an unfiltered control endpoint, and expunges the types after."
-status: "proposed"
+status: "accepted"
 component: "svix-lab"
 version: "0.13.0"
 ---
