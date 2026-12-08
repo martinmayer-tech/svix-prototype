@@ -245,8 +245,8 @@
     "id": "Q-025",
     "topic": "apps",
     "level": "expert",
-    "question": "What is the default list order, and how do you reverse it?",
-    "answer": "Oldest first. Pass `order=descending`.",
+    "question": "What decides the default list order, and why can two apps made together list out of creation order?",
+    "answer": "Lists sort by id, ascending, and `order=descending` reverses it. Ids are KSUIDs that start with the creation second, so two apps made in one second can list in either order.",
     "cites": [
       "E-017"
     ]

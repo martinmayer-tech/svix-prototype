@@ -82,17 +82,26 @@ test("E-016: a repeated idempotency-key returns the first response", async (t) =
   assert.equal(second.body.name, "Idem A");
 });
 
-test("E-017: lists cap limit at 250, sort oldest first by default, and page with iterators", async (t) => {
-  const prefix = labId("page");
-  for (let i = 0; i < 3; i++) await tempApp(t, { name: `${prefix} ${i}` });
+// Svix ids are KSUIDs: base62 of a 4-byte second count from 1400000000, then a 16-byte payload.
+const ksuidSeconds = (id: string) => {
+  const digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  let n = 0n;
+  for (const ch of id.slice(id.indexOf("_") + 1)) n = n * 62n + BigInt(digits.indexOf(ch));
+  return Number(n >> 128n) + 1_400_000_000;
+};
+
+test("E-017: lists cap limit at 250, sort by id, which starts with the creation second, and page with iterators", async (t) => {
+  const made: string[] = [];
+  for (let i = 0; i < 3; i++) made.push((await tempApp(t)).id);
+  for (const id of made) assert.ok(Math.abs(ksuidSeconds(id) - Date.now() / 1000) < 60, "the id holds the creation second");
   assert.equal((await svix("/app?limit=251")).status, 422);
-  const desc = await svix("/app?limit=3&order=descending");
-  assert.deepEqual(desc.body.data.map((a: { name: string }) => a.name), [`${prefix} 2`, `${prefix} 1`, `${prefix} 0`]);
+  const desc = (await svix("/app?limit=3&order=descending")).body.data.map((a: { id: string }) => a.id);
+  assert.deepEqual(desc, [...made].sort().reverse(), "order follows the id, so apps made in one second may not keep their creation order");
   const page = await svix("/app?limit=2&order=descending");
   assert.deepEqual(Object.keys(page.body).sort(), ["data", "done", "iterator", "prevIterator"]);
   assert.equal(page.body.done, false);
   const next = await svix(`/app?limit=2&order=descending&iterator=${page.body.iterator}`);
-  assert.equal(next.body.data[0].name, `${prefix} 0`);
+  assert.equal(next.body.data[0].id, desc[2]);
   const asc = await svix("/app?limit=250");
   const dates = asc.body.data.map((a: { createdAt: string }) => a.createdAt);
   assert.deepEqual(dates, [...dates].sort(), "the default order is ascending");

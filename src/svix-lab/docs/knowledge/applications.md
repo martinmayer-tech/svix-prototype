@@ -29,7 +29,9 @@ An application holds the endpoints and messages of one consumer, such as one par
 
 - Lists take `limit` from 1 to 250. A higher limit gets 422. [E-017]
 - A list reply holds `data`, `iterator`, `prevIterator`, and `done`. Pass `iterator` back to read the next page. [E-017]
-- Lists sort oldest first by default. `order=descending` reverses it. [E-017]
+- Lists sort by id, ascending by default. `order=descending` reverses it. [E-017]
+- Svix ids are KSUIDs. The base62 part starts with the creation time in whole seconds, so id order is time order to the second. [E-017]
+- Two objects made in the same second can list in either order. Sort by your own field when order matters. [E-017]
 - An iterator with the wrong id prefix gets 422. [E-017]
 
 ## Errors

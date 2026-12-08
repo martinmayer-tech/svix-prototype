@@ -135,3 +135,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `1` |
 | Phases skipped | `none` |
+- Rework: CI failed E-017 on list order within one second. E-017 now asserts KSUID id order (2026-12-08T00:34:56Z)
