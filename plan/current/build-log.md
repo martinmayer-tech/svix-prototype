@@ -35,3 +35,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: 80 tests, 0 failures in a clean clone (2026-12-08T00:25:12Z)
+- Adoption mode: standard iterative. Signal: plan/_archive/ holds twelve runs (2026-12-08T00:25:12Z)
+- Version: 0.13.0 to 0.14.0, a minor bump (2026-12-08T00:25:12Z)
+- Probe: custom and forbidden headers, disable without backfill, no throttle spacing, send-example needs schema examples, and a portal token scoped to one app (2026-12-08T00:25:12Z)
+- Self-check: expected behaviour, acceptance check AC-1 to AC-6, and a minor bump to 0.14.0. [source: agent] (2026-12-08T00:25:12Z)
