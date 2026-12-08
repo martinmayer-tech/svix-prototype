@@ -83,3 +83,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: the experiments prove a missing delivery against an unfiltered control endpoint, not a sentinel message. ADR-0015, the design, and the risk register now say so (2026-12-08T00:02:59Z)
 - Done: U2-knowledge (docs, inline, none, 2026-12-08T00:03:00Z)
 - Complete: P2 (2026-12-08T00:03:00Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-08T00:03:01Z` |
+| End | `2026-12-08T00:17:35Z` |
+| Wall clock | `14` |
+| Wall clock (s) | `874` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Checks: 80 of 80 tests pass in a clean clone. Baseline, consistency, docs, ship docs, prose, and backlog checks clean (2026-12-08T00:17:35Z)
+- Live: 51 experiments, 3 stack tests, and 4 browser tests pass, after a Docker daemon restart (2026-12-08T00:17:35Z)
+- Complete: P3 (2026-12-08T00:17:35Z)
